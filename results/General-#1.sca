@@ -1,0 +1,1230 @@
+version 3
+run General-1-20260528-23:05:21-20516
+attr configname General
+attr datetime 20260528-23:05:21
+attr datetimef 20260528-230521
+attr experiment General
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network meshdtn.MeshNetwork
+attr processid 20516
+attr repetition 1
+attr replication #1
+attr resultdir results
+attr runnumber 1
+attr seedset 1
+config network meshdtn.MeshNetwork
+config sim-time-limit 100s
+config repeat 3
+config seed-set 1
+config **.vector-recording true
+config **.scalar-recording true
+config **.statistic-recording true
+config *.m*.battery 3000
+config *.m*.sendInterval 8s
+config *.m*.isDrone false
+config *.m*.areaWidth 600
+config *.m*.areaHeight 400
+config *.m*.droneSpeed 0mps
+config *.drone*.battery 15000
+config *.drone*.sendInterval 2s
+config *.drone*.isDrone true
+config *.drone*.droneSpeed 15mps
+config *.drone*.areaWidth 600
+config *.drone*.areaHeight 400
+
+par MeshNetwork.m0 typename "\"meshdtn.NetNode\""
+par MeshNetwork.m0 nodeId 0
+par MeshNetwork.m0 nodeType "\"mobile\""
+par MeshNetwork.m0 isDrone false
+par MeshNetwork.m0 battery 3000
+par MeshNetwork.m0 sendInterval 8s
+attr unit s
+par MeshNetwork.m0 routingMode 0
+par MeshNetwork.m0 areaWidth 600
+par MeshNetwork.m0 areaHeight 400
+par MeshNetwork.m0 droneSpeed 0mps
+attr unit mps
+scalar MeshNetwork.m0 generated 13
+scalar MeshNetwork.m0 delivered 23
+scalar MeshNetwork.m0 dropped 32
+scalar MeshNetwork.m0 stored 246
+scalar MeshNetwork.m0 PDR_% 176.92307692307693
+scalar MeshNetwork.m0 avgDelay_s 0
+scalar MeshNetwork.m0 avgHops 1
+scalar MeshNetwork.m0 batteryLeft 2525.9500000001
+scalar MeshNetwork.m0 delay:mean 0
+attr interpolationmode none
+attr recordingmode mean
+attr source delay
+attr title "End-to-End Delay, mean"
+scalar MeshNetwork.m0 delay:max 0
+attr interpolationmode none
+attr recordingmode max
+attr source delay
+attr title "End-to-End Delay, max"
+scalar MeshNetwork.m0 hopCount:mean 1
+attr interpolationmode none
+attr recordingmode mean
+attr source hopCount
+attr title "Hop Count, mean"
+scalar MeshNetwork.m0 hopCount:max 2
+attr interpolationmode none
+attr recordingmode max
+attr source hopCount
+attr title "Hop Count, max"
+scalar MeshNetwork.m0 stored:count 246
+attr interpolationmode none
+attr recordingmode count
+attr source stored
+attr title "Packets Stored, count"
+scalar MeshNetwork.m0 stored:sum 246
+attr interpolationmode none
+attr recordingmode sum
+attr source stored
+attr title "Packets Stored, sum"
+scalar MeshNetwork.m0 dropped:count 32
+attr interpolationmode none
+attr recordingmode count
+attr source dropped
+attr title "Packets Dropped, count"
+scalar MeshNetwork.m0 dropped:sum 32
+attr interpolationmode none
+attr recordingmode sum
+attr source dropped
+attr title "Packets Dropped, sum"
+scalar MeshNetwork.m0 delivered:count 23
+attr interpolationmode none
+attr recordingmode count
+attr source delivered
+attr title "Packets Delivered, count"
+scalar MeshNetwork.m0 delivered:sum 23
+attr interpolationmode none
+attr recordingmode sum
+attr source delivered
+attr title "Packets Delivered, sum"
+par MeshNetwork.m1 typename "\"meshdtn.NetNode\""
+par MeshNetwork.m1 nodeId 1
+par MeshNetwork.m1 nodeType "\"mobile\""
+par MeshNetwork.m1 isDrone false
+par MeshNetwork.m1 battery 3000
+par MeshNetwork.m1 sendInterval 8s
+attr unit s
+par MeshNetwork.m1 routingMode 0
+par MeshNetwork.m1 areaWidth 600
+par MeshNetwork.m1 areaHeight 400
+par MeshNetwork.m1 droneSpeed 0mps
+attr unit mps
+scalar MeshNetwork.m1 generated 13
+scalar MeshNetwork.m1 delivered 14
+scalar MeshNetwork.m1 dropped 25
+scalar MeshNetwork.m1 stored 255
+scalar MeshNetwork.m1 PDR_% 107.6923076923077
+scalar MeshNetwork.m1 avgDelay_s 0
+scalar MeshNetwork.m1 avgHops 0.7857142857142857
+scalar MeshNetwork.m1 batteryLeft 2417.2000000000494
+scalar MeshNetwork.m1 delay:mean 0
+attr interpolationmode none
+attr recordingmode mean
+attr source delay
+attr title "End-to-End Delay, mean"
+scalar MeshNetwork.m1 delay:max 0
+attr interpolationmode none
+attr recordingmode max
+attr source delay
+attr title "End-to-End Delay, max"
+scalar MeshNetwork.m1 hopCount:mean 0.7857142857142857
+attr interpolationmode none
+attr recordingmode mean
+attr source hopCount
+attr title "Hop Count, mean"
+scalar MeshNetwork.m1 hopCount:max 2
+attr interpolationmode none
+attr recordingmode max
+attr source hopCount
+attr title "Hop Count, max"
+scalar MeshNetwork.m1 stored:count 255
+attr interpolationmode none
+attr recordingmode count
+attr source stored
+attr title "Packets Stored, count"
+scalar MeshNetwork.m1 stored:sum 255
+attr interpolationmode none
+attr recordingmode sum
+attr source stored
+attr title "Packets Stored, sum"
+scalar MeshNetwork.m1 dropped:count 25
+attr interpolationmode none
+attr recordingmode count
+attr source dropped
+attr title "Packets Dropped, count"
+scalar MeshNetwork.m1 dropped:sum 25
+attr interpolationmode none
+attr recordingmode sum
+attr source dropped
+attr title "Packets Dropped, sum"
+scalar MeshNetwork.m1 delivered:count 14
+attr interpolationmode none
+attr recordingmode count
+attr source delivered
+attr title "Packets Delivered, count"
+scalar MeshNetwork.m1 delivered:sum 14
+attr interpolationmode none
+attr recordingmode sum
+attr source delivered
+attr title "Packets Delivered, sum"
+par MeshNetwork.m2 typename "\"meshdtn.NetNode\""
+par MeshNetwork.m2 nodeId 2
+par MeshNetwork.m2 nodeType "\"mobile\""
+par MeshNetwork.m2 isDrone false
+par MeshNetwork.m2 battery 3000
+par MeshNetwork.m2 sendInterval 8s
+attr unit s
+par MeshNetwork.m2 routingMode 0
+par MeshNetwork.m2 areaWidth 600
+par MeshNetwork.m2 areaHeight 400
+par MeshNetwork.m2 droneSpeed 0mps
+attr unit mps
+scalar MeshNetwork.m2 generated 13
+scalar MeshNetwork.m2 delivered 16
+scalar MeshNetwork.m2 dropped 43
+scalar MeshNetwork.m2 stored 253
+scalar MeshNetwork.m2 PDR_% 123.07692307692308
+scalar MeshNetwork.m2 avgDelay_s 0
+scalar MeshNetwork.m2 avgHops 0.4375
+scalar MeshNetwork.m2 batteryLeft 2314.2499999999964
+scalar MeshNetwork.m2 delay:mean 0
+attr interpolationmode none
+attr recordingmode mean
+attr source delay
+attr title "End-to-End Delay, mean"
+scalar MeshNetwork.m2 delay:max 0
+attr interpolationmode none
+attr recordingmode max
+attr source delay
+attr title "End-to-End Delay, max"
+scalar MeshNetwork.m2 hopCount:mean 0.4375
+attr interpolationmode none
+attr recordingmode mean
+attr source hopCount
+attr title "Hop Count, mean"
+scalar MeshNetwork.m2 hopCount:max 1
+attr interpolationmode none
+attr recordingmode max
+attr source hopCount
+attr title "Hop Count, max"
+scalar MeshNetwork.m2 stored:count 253
+attr interpolationmode none
+attr recordingmode count
+attr source stored
+attr title "Packets Stored, count"
+scalar MeshNetwork.m2 stored:sum 253
+attr interpolationmode none
+attr recordingmode sum
+attr source stored
+attr title "Packets Stored, sum"
+scalar MeshNetwork.m2 dropped:count 43
+attr interpolationmode none
+attr recordingmode count
+attr source dropped
+attr title "Packets Dropped, count"
+scalar MeshNetwork.m2 dropped:sum 43
+attr interpolationmode none
+attr recordingmode sum
+attr source dropped
+attr title "Packets Dropped, sum"
+scalar MeshNetwork.m2 delivered:count 16
+attr interpolationmode none
+attr recordingmode count
+attr source delivered
+attr title "Packets Delivered, count"
+scalar MeshNetwork.m2 delivered:sum 16
+attr interpolationmode none
+attr recordingmode sum
+attr source delivered
+attr title "Packets Delivered, sum"
+par MeshNetwork.m3 typename "\"meshdtn.NetNode\""
+par MeshNetwork.m3 nodeId 3
+par MeshNetwork.m3 nodeType "\"mobile\""
+par MeshNetwork.m3 isDrone false
+par MeshNetwork.m3 battery 3000
+par MeshNetwork.m3 sendInterval 8s
+attr unit s
+par MeshNetwork.m3 routingMode 0
+par MeshNetwork.m3 areaWidth 600
+par MeshNetwork.m3 areaHeight 400
+par MeshNetwork.m3 droneSpeed 0mps
+attr unit mps
+scalar MeshNetwork.m3 generated 13
+scalar MeshNetwork.m3 delivered 23
+scalar MeshNetwork.m3 dropped 15
+scalar MeshNetwork.m3 stored 246
+scalar MeshNetwork.m3 PDR_% 176.92307692307693
+scalar MeshNetwork.m3 avgDelay_s 0
+scalar MeshNetwork.m3 avgHops 1.0434782608695652
+scalar MeshNetwork.m3 batteryLeft 2429.8500000000486
+scalar MeshNetwork.m3 delay:mean 0
+attr interpolationmode none
+attr recordingmode mean
+attr source delay
+attr title "End-to-End Delay, mean"
+scalar MeshNetwork.m3 delay:max 0
+attr interpolationmode none
+attr recordingmode max
+attr source delay
+attr title "End-to-End Delay, max"
+scalar MeshNetwork.m3 hopCount:mean 1.0434782608695652
+attr interpolationmode none
+attr recordingmode mean
+attr source hopCount
+attr title "Hop Count, mean"
+scalar MeshNetwork.m3 hopCount:max 2
+attr interpolationmode none
+attr recordingmode max
+attr source hopCount
+attr title "Hop Count, max"
+scalar MeshNetwork.m3 stored:count 246
+attr interpolationmode none
+attr recordingmode count
+attr source stored
+attr title "Packets Stored, count"
+scalar MeshNetwork.m3 stored:sum 246
+attr interpolationmode none
+attr recordingmode sum
+attr source stored
+attr title "Packets Stored, sum"
+scalar MeshNetwork.m3 dropped:count 15
+attr interpolationmode none
+attr recordingmode count
+attr source dropped
+attr title "Packets Dropped, count"
+scalar MeshNetwork.m3 dropped:sum 15
+attr interpolationmode none
+attr recordingmode sum
+attr source dropped
+attr title "Packets Dropped, sum"
+scalar MeshNetwork.m3 delivered:count 23
+attr interpolationmode none
+attr recordingmode count
+attr source delivered
+attr title "Packets Delivered, count"
+scalar MeshNetwork.m3 delivered:sum 23
+attr interpolationmode none
+attr recordingmode sum
+attr source delivered
+attr title "Packets Delivered, sum"
+par MeshNetwork.m4 typename "\"meshdtn.NetNode\""
+par MeshNetwork.m4 nodeId 4
+par MeshNetwork.m4 nodeType "\"mobile\""
+par MeshNetwork.m4 isDrone false
+par MeshNetwork.m4 battery 3000
+par MeshNetwork.m4 sendInterval 8s
+attr unit s
+par MeshNetwork.m4 routingMode 0
+par MeshNetwork.m4 areaWidth 600
+par MeshNetwork.m4 areaHeight 400
+par MeshNetwork.m4 droneSpeed 0mps
+attr unit mps
+scalar MeshNetwork.m4 generated 13
+scalar MeshNetwork.m4 delivered 13
+scalar MeshNetwork.m4 dropped 26
+scalar MeshNetwork.m4 stored 256
+scalar MeshNetwork.m4 PDR_% 100
+scalar MeshNetwork.m4 avgDelay_s 0
+scalar MeshNetwork.m4 avgHops 1.3076923076923077
+scalar MeshNetwork.m4 batteryLeft 2612.9000000000224
+scalar MeshNetwork.m4 delay:mean 0
+attr interpolationmode none
+attr recordingmode mean
+attr source delay
+attr title "End-to-End Delay, mean"
+scalar MeshNetwork.m4 delay:max 0
+attr interpolationmode none
+attr recordingmode max
+attr source delay
+attr title "End-to-End Delay, max"
+scalar MeshNetwork.m4 hopCount:mean 1.3076923076923077
+attr interpolationmode none
+attr recordingmode mean
+attr source hopCount
+attr title "Hop Count, mean"
+scalar MeshNetwork.m4 hopCount:max 2
+attr interpolationmode none
+attr recordingmode max
+attr source hopCount
+attr title "Hop Count, max"
+scalar MeshNetwork.m4 stored:count 256
+attr interpolationmode none
+attr recordingmode count
+attr source stored
+attr title "Packets Stored, count"
+scalar MeshNetwork.m4 stored:sum 256
+attr interpolationmode none
+attr recordingmode sum
+attr source stored
+attr title "Packets Stored, sum"
+scalar MeshNetwork.m4 dropped:count 26
+attr interpolationmode none
+attr recordingmode count
+attr source dropped
+attr title "Packets Dropped, count"
+scalar MeshNetwork.m4 dropped:sum 26
+attr interpolationmode none
+attr recordingmode sum
+attr source dropped
+attr title "Packets Dropped, sum"
+scalar MeshNetwork.m4 delivered:count 13
+attr interpolationmode none
+attr recordingmode count
+attr source delivered
+attr title "Packets Delivered, count"
+scalar MeshNetwork.m4 delivered:sum 13
+attr interpolationmode none
+attr recordingmode sum
+attr source delivered
+attr title "Packets Delivered, sum"
+par MeshNetwork.m5 typename "\"meshdtn.NetNode\""
+par MeshNetwork.m5 nodeId 5
+par MeshNetwork.m5 nodeType "\"mobile\""
+par MeshNetwork.m5 isDrone false
+par MeshNetwork.m5 battery 3000
+par MeshNetwork.m5 sendInterval 8s
+attr unit s
+par MeshNetwork.m5 routingMode 0
+par MeshNetwork.m5 areaWidth 600
+par MeshNetwork.m5 areaHeight 400
+par MeshNetwork.m5 droneSpeed 0mps
+attr unit mps
+scalar MeshNetwork.m5 generated 12
+scalar MeshNetwork.m5 delivered 14
+scalar MeshNetwork.m5 dropped 41
+scalar MeshNetwork.m5 stored 256
+scalar MeshNetwork.m5 PDR_% 116.66666666666667
+scalar MeshNetwork.m5 avgDelay_s 0
+scalar MeshNetwork.m5 avgHops 0.7142857142857143
+scalar MeshNetwork.m5 batteryLeft 2515.450000000102
+scalar MeshNetwork.m5 delay:mean 0
+attr interpolationmode none
+attr recordingmode mean
+attr source delay
+attr title "End-to-End Delay, mean"
+scalar MeshNetwork.m5 delay:max 0
+attr interpolationmode none
+attr recordingmode max
+attr source delay
+attr title "End-to-End Delay, max"
+scalar MeshNetwork.m5 hopCount:mean 0.7142857142857143
+attr interpolationmode none
+attr recordingmode mean
+attr source hopCount
+attr title "Hop Count, mean"
+scalar MeshNetwork.m5 hopCount:max 2
+attr interpolationmode none
+attr recordingmode max
+attr source hopCount
+attr title "Hop Count, max"
+scalar MeshNetwork.m5 stored:count 256
+attr interpolationmode none
+attr recordingmode count
+attr source stored
+attr title "Packets Stored, count"
+scalar MeshNetwork.m5 stored:sum 256
+attr interpolationmode none
+attr recordingmode sum
+attr source stored
+attr title "Packets Stored, sum"
+scalar MeshNetwork.m5 dropped:count 41
+attr interpolationmode none
+attr recordingmode count
+attr source dropped
+attr title "Packets Dropped, count"
+scalar MeshNetwork.m5 dropped:sum 41
+attr interpolationmode none
+attr recordingmode sum
+attr source dropped
+attr title "Packets Dropped, sum"
+scalar MeshNetwork.m5 delivered:count 14
+attr interpolationmode none
+attr recordingmode count
+attr source delivered
+attr title "Packets Delivered, count"
+scalar MeshNetwork.m5 delivered:sum 14
+attr interpolationmode none
+attr recordingmode sum
+attr source delivered
+attr title "Packets Delivered, sum"
+par MeshNetwork.m6 typename "\"meshdtn.NetNode\""
+par MeshNetwork.m6 nodeId 6
+par MeshNetwork.m6 nodeType "\"mobile\""
+par MeshNetwork.m6 isDrone false
+par MeshNetwork.m6 battery 3000
+par MeshNetwork.m6 sendInterval 8s
+attr unit s
+par MeshNetwork.m6 routingMode 0
+par MeshNetwork.m6 areaWidth 600
+par MeshNetwork.m6 areaHeight 400
+par MeshNetwork.m6 droneSpeed 0mps
+attr unit mps
+scalar MeshNetwork.m6 generated 12
+scalar MeshNetwork.m6 delivered 20
+scalar MeshNetwork.m6 dropped 46
+scalar MeshNetwork.m6 stored 250
+scalar MeshNetwork.m6 PDR_% 166.66666666666666
+scalar MeshNetwork.m6 avgDelay_s 0
+scalar MeshNetwork.m6 avgHops 0.9
+scalar MeshNetwork.m6 batteryLeft 2240.0000000000746
+scalar MeshNetwork.m6 delay:mean 0
+attr interpolationmode none
+attr recordingmode mean
+attr source delay
+attr title "End-to-End Delay, mean"
+scalar MeshNetwork.m6 delay:max 0
+attr interpolationmode none
+attr recordingmode max
+attr source delay
+attr title "End-to-End Delay, max"
+scalar MeshNetwork.m6 hopCount:mean 0.9
+attr interpolationmode none
+attr recordingmode mean
+attr source hopCount
+attr title "Hop Count, mean"
+scalar MeshNetwork.m6 hopCount:max 2
+attr interpolationmode none
+attr recordingmode max
+attr source hopCount
+attr title "Hop Count, max"
+scalar MeshNetwork.m6 stored:count 250
+attr interpolationmode none
+attr recordingmode count
+attr source stored
+attr title "Packets Stored, count"
+scalar MeshNetwork.m6 stored:sum 250
+attr interpolationmode none
+attr recordingmode sum
+attr source stored
+attr title "Packets Stored, sum"
+scalar MeshNetwork.m6 dropped:count 46
+attr interpolationmode none
+attr recordingmode count
+attr source dropped
+attr title "Packets Dropped, count"
+scalar MeshNetwork.m6 dropped:sum 46
+attr interpolationmode none
+attr recordingmode sum
+attr source dropped
+attr title "Packets Dropped, sum"
+scalar MeshNetwork.m6 delivered:count 20
+attr interpolationmode none
+attr recordingmode count
+attr source delivered
+attr title "Packets Delivered, count"
+scalar MeshNetwork.m6 delivered:sum 20
+attr interpolationmode none
+attr recordingmode sum
+attr source delivered
+attr title "Packets Delivered, sum"
+par MeshNetwork.m7 typename "\"meshdtn.NetNode\""
+par MeshNetwork.m7 nodeId 7
+par MeshNetwork.m7 nodeType "\"mobile\""
+par MeshNetwork.m7 isDrone false
+par MeshNetwork.m7 battery 3000
+par MeshNetwork.m7 sendInterval 8s
+attr unit s
+par MeshNetwork.m7 routingMode 0
+par MeshNetwork.m7 areaWidth 600
+par MeshNetwork.m7 areaHeight 400
+par MeshNetwork.m7 droneSpeed 0mps
+attr unit mps
+scalar MeshNetwork.m7 generated 13
+scalar MeshNetwork.m7 delivered 16
+scalar MeshNetwork.m7 dropped 16
+scalar MeshNetwork.m7 stored 253
+scalar MeshNetwork.m7 PDR_% 123.07692307692308
+scalar MeshNetwork.m7 avgDelay_s 0
+scalar MeshNetwork.m7 avgHops 0.5625
+scalar MeshNetwork.m7 batteryLeft 2118.1000000000226
+scalar MeshNetwork.m7 delay:mean 0
+attr interpolationmode none
+attr recordingmode mean
+attr source delay
+attr title "End-to-End Delay, mean"
+scalar MeshNetwork.m7 delay:max 0
+attr interpolationmode none
+attr recordingmode max
+attr source delay
+attr title "End-to-End Delay, max"
+scalar MeshNetwork.m7 hopCount:mean 0.5625
+attr interpolationmode none
+attr recordingmode mean
+attr source hopCount
+attr title "Hop Count, mean"
+scalar MeshNetwork.m7 hopCount:max 1
+attr interpolationmode none
+attr recordingmode max
+attr source hopCount
+attr title "Hop Count, max"
+scalar MeshNetwork.m7 stored:count 253
+attr interpolationmode none
+attr recordingmode count
+attr source stored
+attr title "Packets Stored, count"
+scalar MeshNetwork.m7 stored:sum 253
+attr interpolationmode none
+attr recordingmode sum
+attr source stored
+attr title "Packets Stored, sum"
+scalar MeshNetwork.m7 dropped:count 16
+attr interpolationmode none
+attr recordingmode count
+attr source dropped
+attr title "Packets Dropped, count"
+scalar MeshNetwork.m7 dropped:sum 16
+attr interpolationmode none
+attr recordingmode sum
+attr source dropped
+attr title "Packets Dropped, sum"
+scalar MeshNetwork.m7 delivered:count 16
+attr interpolationmode none
+attr recordingmode count
+attr source delivered
+attr title "Packets Delivered, count"
+scalar MeshNetwork.m7 delivered:sum 16
+attr interpolationmode none
+attr recordingmode sum
+attr source delivered
+attr title "Packets Delivered, sum"
+par MeshNetwork.m8 typename "\"meshdtn.NetNode\""
+par MeshNetwork.m8 nodeId 8
+par MeshNetwork.m8 nodeType "\"mobile\""
+par MeshNetwork.m8 isDrone false
+par MeshNetwork.m8 battery 3000
+par MeshNetwork.m8 sendInterval 8s
+attr unit s
+par MeshNetwork.m8 routingMode 0
+par MeshNetwork.m8 areaWidth 600
+par MeshNetwork.m8 areaHeight 400
+par MeshNetwork.m8 droneSpeed 0mps
+attr unit mps
+scalar MeshNetwork.m8 generated 12
+scalar MeshNetwork.m8 delivered 14
+scalar MeshNetwork.m8 dropped 47
+scalar MeshNetwork.m8 stored 256
+scalar MeshNetwork.m8 PDR_% 116.66666666666667
+scalar MeshNetwork.m8 avgDelay_s 0
+scalar MeshNetwork.m8 avgHops 0.7857142857142857
+scalar MeshNetwork.m8 batteryLeft 2221.5500000000757
+scalar MeshNetwork.m8 delay:mean 0
+attr interpolationmode none
+attr recordingmode mean
+attr source delay
+attr title "End-to-End Delay, mean"
+scalar MeshNetwork.m8 delay:max 0
+attr interpolationmode none
+attr recordingmode max
+attr source delay
+attr title "End-to-End Delay, max"
+scalar MeshNetwork.m8 hopCount:mean 0.7857142857142857
+attr interpolationmode none
+attr recordingmode mean
+attr source hopCount
+attr title "Hop Count, mean"
+scalar MeshNetwork.m8 hopCount:max 2
+attr interpolationmode none
+attr recordingmode max
+attr source hopCount
+attr title "Hop Count, max"
+scalar MeshNetwork.m8 stored:count 256
+attr interpolationmode none
+attr recordingmode count
+attr source stored
+attr title "Packets Stored, count"
+scalar MeshNetwork.m8 stored:sum 256
+attr interpolationmode none
+attr recordingmode sum
+attr source stored
+attr title "Packets Stored, sum"
+scalar MeshNetwork.m8 dropped:count 47
+attr interpolationmode none
+attr recordingmode count
+attr source dropped
+attr title "Packets Dropped, count"
+scalar MeshNetwork.m8 dropped:sum 47
+attr interpolationmode none
+attr recordingmode sum
+attr source dropped
+attr title "Packets Dropped, sum"
+scalar MeshNetwork.m8 delivered:count 14
+attr interpolationmode none
+attr recordingmode count
+attr source delivered
+attr title "Packets Delivered, count"
+scalar MeshNetwork.m8 delivered:sum 14
+attr interpolationmode none
+attr recordingmode sum
+attr source delivered
+attr title "Packets Delivered, sum"
+par MeshNetwork.m9 typename "\"meshdtn.NetNode\""
+par MeshNetwork.m9 nodeId 9
+par MeshNetwork.m9 nodeType "\"mobile\""
+par MeshNetwork.m9 isDrone false
+par MeshNetwork.m9 battery 3000
+par MeshNetwork.m9 sendInterval 8s
+attr unit s
+par MeshNetwork.m9 routingMode 0
+par MeshNetwork.m9 areaWidth 600
+par MeshNetwork.m9 areaHeight 400
+par MeshNetwork.m9 droneSpeed 0mps
+attr unit mps
+scalar MeshNetwork.m9 generated 14
+scalar MeshNetwork.m9 delivered 20
+scalar MeshNetwork.m9 dropped 32
+scalar MeshNetwork.m9 stored 248
+scalar MeshNetwork.m9 PDR_% 142.85714285714286
+scalar MeshNetwork.m9 avgDelay_s 0
+scalar MeshNetwork.m9 avgHops 0.85
+scalar MeshNetwork.m9 batteryLeft 2424.850000000049
+scalar MeshNetwork.m9 delay:mean 0
+attr interpolationmode none
+attr recordingmode mean
+attr source delay
+attr title "End-to-End Delay, mean"
+scalar MeshNetwork.m9 delay:max 0
+attr interpolationmode none
+attr recordingmode max
+attr source delay
+attr title "End-to-End Delay, max"
+scalar MeshNetwork.m9 hopCount:mean 0.85
+attr interpolationmode none
+attr recordingmode mean
+attr source hopCount
+attr title "Hop Count, mean"
+scalar MeshNetwork.m9 hopCount:max 2
+attr interpolationmode none
+attr recordingmode max
+attr source hopCount
+attr title "Hop Count, max"
+scalar MeshNetwork.m9 stored:count 248
+attr interpolationmode none
+attr recordingmode count
+attr source stored
+attr title "Packets Stored, count"
+scalar MeshNetwork.m9 stored:sum 248
+attr interpolationmode none
+attr recordingmode sum
+attr source stored
+attr title "Packets Stored, sum"
+scalar MeshNetwork.m9 dropped:count 32
+attr interpolationmode none
+attr recordingmode count
+attr source dropped
+attr title "Packets Dropped, count"
+scalar MeshNetwork.m9 dropped:sum 32
+attr interpolationmode none
+attr recordingmode sum
+attr source dropped
+attr title "Packets Dropped, sum"
+scalar MeshNetwork.m9 delivered:count 20
+attr interpolationmode none
+attr recordingmode count
+attr source delivered
+attr title "Packets Delivered, count"
+scalar MeshNetwork.m9 delivered:sum 20
+attr interpolationmode none
+attr recordingmode sum
+attr source delivered
+attr title "Packets Delivered, sum"
+par MeshNetwork.m10 typename "\"meshdtn.NetNode\""
+par MeshNetwork.m10 nodeId 10
+par MeshNetwork.m10 nodeType "\"mobile\""
+par MeshNetwork.m10 isDrone false
+par MeshNetwork.m10 battery 3000
+par MeshNetwork.m10 sendInterval 8s
+attr unit s
+par MeshNetwork.m10 routingMode 0
+par MeshNetwork.m10 areaWidth 600
+par MeshNetwork.m10 areaHeight 400
+par MeshNetwork.m10 droneSpeed 0mps
+attr unit mps
+scalar MeshNetwork.m10 generated 13
+scalar MeshNetwork.m10 delivered 14
+scalar MeshNetwork.m10 dropped 27
+scalar MeshNetwork.m10 stored 255
+scalar MeshNetwork.m10 PDR_% 107.6923076923077
+scalar MeshNetwork.m10 avgDelay_s 0
+scalar MeshNetwork.m10 avgHops 1.0714285714285714
+scalar MeshNetwork.m10 batteryLeft 2611.4500000000226
+scalar MeshNetwork.m10 delay:mean 0
+attr interpolationmode none
+attr recordingmode mean
+attr source delay
+attr title "End-to-End Delay, mean"
+scalar MeshNetwork.m10 delay:max 0
+attr interpolationmode none
+attr recordingmode max
+attr source delay
+attr title "End-to-End Delay, max"
+scalar MeshNetwork.m10 hopCount:mean 1.0714285714285714
+attr interpolationmode none
+attr recordingmode mean
+attr source hopCount
+attr title "Hop Count, mean"
+scalar MeshNetwork.m10 hopCount:max 2
+attr interpolationmode none
+attr recordingmode max
+attr source hopCount
+attr title "Hop Count, max"
+scalar MeshNetwork.m10 stored:count 255
+attr interpolationmode none
+attr recordingmode count
+attr source stored
+attr title "Packets Stored, count"
+scalar MeshNetwork.m10 stored:sum 255
+attr interpolationmode none
+attr recordingmode sum
+attr source stored
+attr title "Packets Stored, sum"
+scalar MeshNetwork.m10 dropped:count 27
+attr interpolationmode none
+attr recordingmode count
+attr source dropped
+attr title "Packets Dropped, count"
+scalar MeshNetwork.m10 dropped:sum 27
+attr interpolationmode none
+attr recordingmode sum
+attr source dropped
+attr title "Packets Dropped, sum"
+scalar MeshNetwork.m10 delivered:count 14
+attr interpolationmode none
+attr recordingmode count
+attr source delivered
+attr title "Packets Delivered, count"
+scalar MeshNetwork.m10 delivered:sum 14
+attr interpolationmode none
+attr recordingmode sum
+attr source delivered
+attr title "Packets Delivered, sum"
+par MeshNetwork.m11 typename "\"meshdtn.NetNode\""
+par MeshNetwork.m11 nodeId 11
+par MeshNetwork.m11 nodeType "\"mobile\""
+par MeshNetwork.m11 isDrone false
+par MeshNetwork.m11 battery 3000
+par MeshNetwork.m11 sendInterval 8s
+attr unit s
+par MeshNetwork.m11 routingMode 0
+par MeshNetwork.m11 areaWidth 600
+par MeshNetwork.m11 areaHeight 400
+par MeshNetwork.m11 droneSpeed 0mps
+attr unit mps
+scalar MeshNetwork.m11 generated 13
+scalar MeshNetwork.m11 delivered 16
+scalar MeshNetwork.m11 dropped 35
+scalar MeshNetwork.m11 stored 253
+scalar MeshNetwork.m11 PDR_% 123.07692307692308
+scalar MeshNetwork.m11 avgDelay_s 0
+scalar MeshNetwork.m11 avgHops 0.9375
+scalar MeshNetwork.m11 batteryLeft 2517.3000000001016
+scalar MeshNetwork.m11 delay:mean 0
+attr interpolationmode none
+attr recordingmode mean
+attr source delay
+attr title "End-to-End Delay, mean"
+scalar MeshNetwork.m11 delay:max 0
+attr interpolationmode none
+attr recordingmode max
+attr source delay
+attr title "End-to-End Delay, max"
+scalar MeshNetwork.m11 hopCount:mean 0.9375
+attr interpolationmode none
+attr recordingmode mean
+attr source hopCount
+attr title "Hop Count, mean"
+scalar MeshNetwork.m11 hopCount:max 2
+attr interpolationmode none
+attr recordingmode max
+attr source hopCount
+attr title "Hop Count, max"
+scalar MeshNetwork.m11 stored:count 253
+attr interpolationmode none
+attr recordingmode count
+attr source stored
+attr title "Packets Stored, count"
+scalar MeshNetwork.m11 stored:sum 253
+attr interpolationmode none
+attr recordingmode sum
+attr source stored
+attr title "Packets Stored, sum"
+scalar MeshNetwork.m11 dropped:count 35
+attr interpolationmode none
+attr recordingmode count
+attr source dropped
+attr title "Packets Dropped, count"
+scalar MeshNetwork.m11 dropped:sum 35
+attr interpolationmode none
+attr recordingmode sum
+attr source dropped
+attr title "Packets Dropped, sum"
+scalar MeshNetwork.m11 delivered:count 16
+attr interpolationmode none
+attr recordingmode count
+attr source delivered
+attr title "Packets Delivered, count"
+scalar MeshNetwork.m11 delivered:sum 16
+attr interpolationmode none
+attr recordingmode sum
+attr source delivered
+attr title "Packets Delivered, sum"
+par MeshNetwork.m12 typename "\"meshdtn.NetNode\""
+par MeshNetwork.m12 nodeId 12
+par MeshNetwork.m12 nodeType "\"mobile\""
+par MeshNetwork.m12 isDrone false
+par MeshNetwork.m12 battery 3000
+par MeshNetwork.m12 sendInterval 8s
+attr unit s
+par MeshNetwork.m12 routingMode 0
+par MeshNetwork.m12 areaWidth 600
+par MeshNetwork.m12 areaHeight 400
+par MeshNetwork.m12 droneSpeed 0mps
+attr unit mps
+scalar MeshNetwork.m12 generated 13
+scalar MeshNetwork.m12 delivered 15
+scalar MeshNetwork.m12 dropped 42
+scalar MeshNetwork.m12 stored 254
+scalar MeshNetwork.m12 PDR_% 115.38461538461539
+scalar MeshNetwork.m12 avgDelay_s 0
+scalar MeshNetwork.m12 avgHops 0.6
+scalar MeshNetwork.m12 batteryLeft 2419.250000000049
+scalar MeshNetwork.m12 delay:mean 0
+attr interpolationmode none
+attr recordingmode mean
+attr source delay
+attr title "End-to-End Delay, mean"
+scalar MeshNetwork.m12 delay:max 0
+attr interpolationmode none
+attr recordingmode max
+attr source delay
+attr title "End-to-End Delay, max"
+scalar MeshNetwork.m12 hopCount:mean 0.6
+attr interpolationmode none
+attr recordingmode mean
+attr source hopCount
+attr title "Hop Count, mean"
+scalar MeshNetwork.m12 hopCount:max 1
+attr interpolationmode none
+attr recordingmode max
+attr source hopCount
+attr title "Hop Count, max"
+scalar MeshNetwork.m12 stored:count 254
+attr interpolationmode none
+attr recordingmode count
+attr source stored
+attr title "Packets Stored, count"
+scalar MeshNetwork.m12 stored:sum 254
+attr interpolationmode none
+attr recordingmode sum
+attr source stored
+attr title "Packets Stored, sum"
+scalar MeshNetwork.m12 dropped:count 42
+attr interpolationmode none
+attr recordingmode count
+attr source dropped
+attr title "Packets Dropped, count"
+scalar MeshNetwork.m12 dropped:sum 42
+attr interpolationmode none
+attr recordingmode sum
+attr source dropped
+attr title "Packets Dropped, sum"
+scalar MeshNetwork.m12 delivered:count 15
+attr interpolationmode none
+attr recordingmode count
+attr source delivered
+attr title "Packets Delivered, count"
+scalar MeshNetwork.m12 delivered:sum 15
+attr interpolationmode none
+attr recordingmode sum
+attr source delivered
+attr title "Packets Delivered, sum"
+par MeshNetwork.m13 typename "\"meshdtn.NetNode\""
+par MeshNetwork.m13 nodeId 13
+par MeshNetwork.m13 nodeType "\"mobile\""
+par MeshNetwork.m13 isDrone false
+par MeshNetwork.m13 battery 3000
+par MeshNetwork.m13 sendInterval 8s
+attr unit s
+par MeshNetwork.m13 routingMode 0
+par MeshNetwork.m13 areaWidth 600
+par MeshNetwork.m13 areaHeight 400
+par MeshNetwork.m13 droneSpeed 0mps
+attr unit mps
+scalar MeshNetwork.m13 generated 12
+scalar MeshNetwork.m13 delivered 14
+scalar MeshNetwork.m13 dropped 27
+scalar MeshNetwork.m13 stored 256
+scalar MeshNetwork.m13 PDR_% 116.66666666666667
+scalar MeshNetwork.m13 avgDelay_s 0
+scalar MeshNetwork.m13 avgHops 0.5714285714285714
+scalar MeshNetwork.m13 batteryLeft 2417.100000000049
+scalar MeshNetwork.m13 delay:mean 0
+attr interpolationmode none
+attr recordingmode mean
+attr source delay
+attr title "End-to-End Delay, mean"
+scalar MeshNetwork.m13 delay:max 0
+attr interpolationmode none
+attr recordingmode max
+attr source delay
+attr title "End-to-End Delay, max"
+scalar MeshNetwork.m13 hopCount:mean 0.5714285714285714
+attr interpolationmode none
+attr recordingmode mean
+attr source hopCount
+attr title "Hop Count, mean"
+scalar MeshNetwork.m13 hopCount:max 2
+attr interpolationmode none
+attr recordingmode max
+attr source hopCount
+attr title "Hop Count, max"
+scalar MeshNetwork.m13 stored:count 256
+attr interpolationmode none
+attr recordingmode count
+attr source stored
+attr title "Packets Stored, count"
+scalar MeshNetwork.m13 stored:sum 256
+attr interpolationmode none
+attr recordingmode sum
+attr source stored
+attr title "Packets Stored, sum"
+scalar MeshNetwork.m13 dropped:count 27
+attr interpolationmode none
+attr recordingmode count
+attr source dropped
+attr title "Packets Dropped, count"
+scalar MeshNetwork.m13 dropped:sum 27
+attr interpolationmode none
+attr recordingmode sum
+attr source dropped
+attr title "Packets Dropped, sum"
+scalar MeshNetwork.m13 delivered:count 14
+attr interpolationmode none
+attr recordingmode count
+attr source delivered
+attr title "Packets Delivered, count"
+scalar MeshNetwork.m13 delivered:sum 14
+attr interpolationmode none
+attr recordingmode sum
+attr source delivered
+attr title "Packets Delivered, sum"
+par MeshNetwork.m14 typename "\"meshdtn.NetNode\""
+par MeshNetwork.m14 nodeId 14
+par MeshNetwork.m14 nodeType "\"mobile\""
+par MeshNetwork.m14 isDrone false
+par MeshNetwork.m14 battery 3000
+par MeshNetwork.m14 sendInterval 8s
+attr unit s
+par MeshNetwork.m14 routingMode 0
+par MeshNetwork.m14 areaWidth 600
+par MeshNetwork.m14 areaHeight 400
+par MeshNetwork.m14 droneSpeed 0mps
+attr unit mps
+scalar MeshNetwork.m14 generated 12
+scalar MeshNetwork.m14 delivered 28
+scalar MeshNetwork.m14 dropped 39
+scalar MeshNetwork.m14 stored 242
+scalar MeshNetwork.m14 PDR_% 233.33333333333334
+scalar MeshNetwork.m14 avgDelay_s 0
+scalar MeshNetwork.m14 avgHops 0.9642857142857143
+scalar MeshNetwork.m14 batteryLeft 2534.3500000000995
+scalar MeshNetwork.m14 delay:mean 0
+attr interpolationmode none
+attr recordingmode mean
+attr source delay
+attr title "End-to-End Delay, mean"
+scalar MeshNetwork.m14 delay:max 0
+attr interpolationmode none
+attr recordingmode max
+attr source delay
+attr title "End-to-End Delay, max"
+scalar MeshNetwork.m14 hopCount:mean 0.9642857142857143
+attr interpolationmode none
+attr recordingmode mean
+attr source hopCount
+attr title "Hop Count, mean"
+scalar MeshNetwork.m14 hopCount:max 2
+attr interpolationmode none
+attr recordingmode max
+attr source hopCount
+attr title "Hop Count, max"
+scalar MeshNetwork.m14 stored:count 242
+attr interpolationmode none
+attr recordingmode count
+attr source stored
+attr title "Packets Stored, count"
+scalar MeshNetwork.m14 stored:sum 242
+attr interpolationmode none
+attr recordingmode sum
+attr source stored
+attr title "Packets Stored, sum"
+scalar MeshNetwork.m14 dropped:count 39
+attr interpolationmode none
+attr recordingmode count
+attr source dropped
+attr title "Packets Dropped, count"
+scalar MeshNetwork.m14 dropped:sum 39
+attr interpolationmode none
+attr recordingmode sum
+attr source dropped
+attr title "Packets Dropped, sum"
+scalar MeshNetwork.m14 delivered:count 28
+attr interpolationmode none
+attr recordingmode count
+attr source delivered
+attr title "Packets Delivered, count"
+scalar MeshNetwork.m14 delivered:sum 28
+attr interpolationmode none
+attr recordingmode sum
+attr source delivered
+attr title "Packets Delivered, sum"
+par MeshNetwork.drone0 typename "\"meshdtn.NetNode\""
+par MeshNetwork.drone0 nodeId 15
+par MeshNetwork.drone0 nodeType "\"mobile\""
+par MeshNetwork.drone0 isDrone true
+par MeshNetwork.drone0 battery 15000
+par MeshNetwork.drone0 sendInterval 2s
+attr unit s
+par MeshNetwork.drone0 routingMode 0
+par MeshNetwork.drone0 areaWidth 600
+par MeshNetwork.drone0 areaHeight 400
+par MeshNetwork.drone0 droneSpeed 15mps
+attr unit mps
+scalar MeshNetwork.drone0 generated 43
+scalar MeshNetwork.drone0 delivered 15
+scalar MeshNetwork.drone0 dropped 0
+scalar MeshNetwork.drone0 stored 224
+scalar MeshNetwork.drone0 PDR_% 34.883720930232556
+scalar MeshNetwork.drone0 avgDelay_s 0
+scalar MeshNetwork.drone0 avgHops 0.6666666666666666
+scalar MeshNetwork.drone0 batteryLeft 13937.9499999996
+scalar MeshNetwork.drone0 delay:mean 0
+attr interpolationmode none
+attr recordingmode mean
+attr source delay
+attr title "End-to-End Delay, mean"
+scalar MeshNetwork.drone0 delay:max 0
+attr interpolationmode none
+attr recordingmode max
+attr source delay
+attr title "End-to-End Delay, max"
+scalar MeshNetwork.drone0 hopCount:mean 0.6666666666666666
+attr interpolationmode none
+attr recordingmode mean
+attr source hopCount
+attr title "Hop Count, mean"
+scalar MeshNetwork.drone0 hopCount:max 1
+attr interpolationmode none
+attr recordingmode max
+attr source hopCount
+attr title "Hop Count, max"
+scalar MeshNetwork.drone0 stored:count 224
+attr interpolationmode none
+attr recordingmode count
+attr source stored
+attr title "Packets Stored, count"
+scalar MeshNetwork.drone0 stored:sum 224
+attr interpolationmode none
+attr recordingmode sum
+attr source stored
+attr title "Packets Stored, sum"
+scalar MeshNetwork.drone0 dropped:count 0
+attr interpolationmode none
+attr recordingmode count
+attr source dropped
+attr title "Packets Dropped, count"
+scalar MeshNetwork.drone0 dropped:sum 0
+attr interpolationmode none
+attr recordingmode sum
+attr source dropped
+attr title "Packets Dropped, sum"
+scalar MeshNetwork.drone0 delivered:count 15
+attr interpolationmode none
+attr recordingmode count
+attr source delivered
+attr title "Packets Delivered, count"
+scalar MeshNetwork.drone0 delivered:sum 15
+attr interpolationmode none
+attr recordingmode sum
+attr source delivered
+attr title "Packets Delivered, sum"
+par MeshNetwork.drone1 typename "\"meshdtn.NetNode\""
+par MeshNetwork.drone1 nodeId 16
+par MeshNetwork.drone1 nodeType "\"mobile\""
+par MeshNetwork.drone1 isDrone true
+par MeshNetwork.drone1 battery 15000
+par MeshNetwork.drone1 sendInterval 2s
+attr unit s
+par MeshNetwork.drone1 routingMode 0
+par MeshNetwork.drone1 areaWidth 600
+par MeshNetwork.drone1 areaHeight 400
+par MeshNetwork.drone1 droneSpeed 15mps
+attr unit mps
+scalar MeshNetwork.drone1 generated 48
+scalar MeshNetwork.drone1 delivered 7
+scalar MeshNetwork.drone1 dropped 0
+scalar MeshNetwork.drone1 stored 227
+scalar MeshNetwork.drone1 PDR_% 14.583333333333334
+scalar MeshNetwork.drone1 avgDelay_s 0
+scalar MeshNetwork.drone1 avgHops 0.42857142857142855
+scalar MeshNetwork.drone1 batteryLeft 13811.499999999829
+scalar MeshNetwork.drone1 delay:mean 0
+attr interpolationmode none
+attr recordingmode mean
+attr source delay
+attr title "End-to-End Delay, mean"
+scalar MeshNetwork.drone1 delay:max 0
+attr interpolationmode none
+attr recordingmode max
+attr source delay
+attr title "End-to-End Delay, max"
+scalar MeshNetwork.drone1 hopCount:mean 0.42857142857142855
+attr interpolationmode none
+attr recordingmode mean
+attr source hopCount
+attr title "Hop Count, mean"
+scalar MeshNetwork.drone1 hopCount:max 1
+attr interpolationmode none
+attr recordingmode max
+attr source hopCount
+attr title "Hop Count, max"
+scalar MeshNetwork.drone1 stored:count 227
+attr interpolationmode none
+attr recordingmode count
+attr source stored
+attr title "Packets Stored, count"
+scalar MeshNetwork.drone1 stored:sum 227
+attr interpolationmode none
+attr recordingmode sum
+attr source stored
+attr title "Packets Stored, sum"
+scalar MeshNetwork.drone1 dropped:count 0
+attr interpolationmode none
+attr recordingmode count
+attr source dropped
+attr title "Packets Dropped, count"
+scalar MeshNetwork.drone1 dropped:sum 0
+attr interpolationmode none
+attr recordingmode sum
+attr source dropped
+attr title "Packets Dropped, sum"
+scalar MeshNetwork.drone1 delivered:count 7
+attr interpolationmode none
+attr recordingmode count
+attr source delivered
+attr title "Packets Delivered, count"
+scalar MeshNetwork.drone1 delivered:sum 7
+attr interpolationmode none
+attr recordingmode sum
+attr source delivered
+attr title "Packets Delivered, sum"
+par MeshNetwork typename "\"meshdtn.MeshNetwork\""
+

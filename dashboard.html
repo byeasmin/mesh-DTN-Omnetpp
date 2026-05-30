@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MeshDTN — Drone-Assisted DTN Simulation Dashboard</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <style>
+      :root {
+        --bg: #0f1117;
+        --card: #1a1d27;
+        --border: #2a2d3a;
+        --accent1: #4f8ef7;
+        --accent2: #f7794f;
+        --accent3: #4ff7a0;
+        --text: #e2e8f0;
+        --muted: #8892a4;
+        --epidemic: #4f8ef7;
+        --spray: #f7c94f;
+        --drone: #4ff7a0;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Segoe UI", sans-serif;
+        min-height: 100vh;
+      }
+
+      /* ---- Header ---- */
+      header {
+        background: linear-gradient(135deg, #1a1d27 0%, #0f1117 100%);
+        border-bottom: 1px solid var(--border);
+        padding: 24px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .logo-icon {
+        font-size: 2.2rem;
+      }
+      .logo-text h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .logo-text p {
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .badge {
+        background: var(--accent3);
+        color: #0f1117;
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 20px;
+        letter-spacing: 0.5px;
+      }
+
+      /* ---- Upload zone ---- */
+      .upload-zone {
+        margin: 30px 40px 0;
+        border: 2px dashed var(--border);
+        border-radius: 12px;
+        padding: 28px;
+        text-align: center;
+        cursor: pointer;
+        transition: border-color 0.2s;
+      }
+      .upload-zone:hover {
+        border-color: var(--accent1);
+      }
+      .upload-zone input {
+        display: none;
+      }
+      .upload-zone p {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .upload-zone span {
+        color: var(--accent1);
+        font-weight: 600;
+      }
+
+      /* ---- Demo button ---- */
+      .demo-bar {
+        margin: 14px 40px 0;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .btn {
+        background: var(--accent1);
+        color: #fff;
+        border: none;
+        padding: 9px 22px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: opacity 0.2s;
+      }
+      .btn:hover {
+        opacity: 0.85;
+      }
+      .btn.secondary {
+        background: var(--card);
+        border: 1px solid var(--border);
+        color: var(--text);
+      }
+      .hint {
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      /* ---- Main layout ---- */
+      main {
+        padding: 30px 40px 60px;
+      }
+
+      /* ---- KPI cards ---- */
+      .kpi-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+      .kpi {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px 24px;
+      }
+      .kpi label {
+        font-size: 0.75rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+      }
+      .kpi .val {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-top: 6px;
+      }
+      .kpi .sub {
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .kpi.blue .val {
+        color: var(--epidemic);
+      }
+      .kpi.yellow .val {
+        color: var(--spray);
+      }
+      .kpi.green .val {
+        color: var(--drone);
+      }
+      .kpi.red .val {
+        color: #f77;
+      }
+
+      /* ---- Chart grid ---- */
+      .chart-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+        margin-bottom: 28px;
+      }
+      .chart-grid.wide {
+        grid-template-columns: 1fr;
+      }
+      .chart-box {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 22px;
+      }
+      .chart-box h3 {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 16px;
+      }
+      .chart-box canvas {
+        max-height: 280px;
+      }
+
+      /* ---- Node table ---- */
+      .table-box {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 22px;
+        margin-bottom: 28px;
+        overflow-x: auto;
+      }
+      .table-box h3 {
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.82rem;
+      }
+      th {
+        color: var(--muted);
+        text-align: left;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--border);
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      td {
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      tr:hover td {
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .pill {
+        display: inline-block;
+        padding: 2px 10px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+      .pill.ep {
+        background: rgba(79, 142, 247, 0.18);
+        color: var(--epidemic);
+      }
+      .pill.sw {
+        background: rgba(247, 201, 79, 0.18);
+        color: var(--spray);
+      }
+      .pill.da {
+        background: rgba(79, 247, 160, 0.18);
+        color: var(--drone);
+      }
+      .pill.drone-node {
+        background: rgba(247, 121, 79, 0.18);
+        color: var(--accent2);
+      }
+      .bar {
+        display: inline-block;
+        height: 8px;
+        border-radius: 4px;
+        vertical-align: middle;
+        margin-left: 6px;
+      }
+
+      /* ---- Legend ---- */
+      .legend {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+      .leg-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+      .leg-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+      }
+
+      /* ---- Footer ---- */
+      footer {
+        text-align: center;
+        padding: 20px;
+        border-top: 1px solid var(--border);
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      /* ---- Empty state ---- */
+      #empty {
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--muted);
+      }
+      #empty .icon {
+        font-size: 3rem;
+        margin-bottom: 12px;
+      }
+      #dashboard {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <div class="logo-icon">🛰️</div>
+        <div class="logo-text">
+          <h1>MeshDTN — Drone-Assisted Delay Tolerant Network</h1>
+          <p>
+            OMNeT++ Simulation Dashboard &nbsp;|&nbsp; Epidemic · Spray-and-Wait
+            · Drone-Assisted
+          </p>
+        </div>
+      </div>
+      <div class="badge">SIMULATION RESULTS</div>
+    </header>
+
+    <!-- Upload -->
+    <div
+      class="upload-zone"
+      onclick="document.getElementById('csvInput').click()"
+    >
+      <input
+        type="file"
+        id="csvInput"
+        accept=".csv"
+        onchange="loadCSV(event)"
+      />
+      <p>
+        📂 Click to upload <span>dtn_results.csv</span> generated from OMNeT++
+        simulation
+      </p>
+      <p style="margin-top: 6px; font-size: 0.78rem">
+        File is saved automatically in the <code>results/</code> folder after
+        running the simulation
+      </p>
+    </div>
+
+    <div class="demo-bar">
+      <button class="btn" onclick="loadDemo()">▶ Load Demo Data</button>
+      <button class="btn secondary" onclick="exportPNG()">
+        📷 Save Charts as PNG
+      </button>
+      <span class="hint"
+        >Demo uses realistic simulated values for all 3 configs</span
+      >
+    </div>
+
+    <!-- Empty state -->
+    <div id="empty">
+      <div class="icon">📡</div>
+      <p>
+        Upload <b>dtn_results.csv</b> or click <b>Load Demo Data</b> to
+        visualize results
+      </p>
+    </div>
+
+    <!-- Dashboard -->
+    <main id="dashboard">
+      <!-- Legend -->
+      <div class="legend">
+        <div class="leg-item">
+          <div class="leg-dot" style="background: var(--epidemic)"></div>
+          Epidemic Routing
+        </div>
+        <div class="leg-item">
+          <div class="leg-dot" style="background: var(--spray)"></div>
+          Spray-and-Wait
+        </div>
+        <div class="leg-item">
+          <div class="leg-dot" style="background: var(--drone)"></div>
+          Drone-Assisted DTN
+        </div>
+      </div>
+
+      <!-- KPI row -->
+      <div class="kpi-row">
+        <div class="kpi blue">
+          <label>Best PDR (Epidemic)</label>
+          <div class="val" id="kpi-ep-pdr">—</div>
+          <div class="sub">Packet Delivery Ratio</div>
+        </div>
+        <div class="kpi green">
+          <label>Best PDR (DroneAssisted)</label>
+          <div class="val" id="kpi-da-pdr">—</div>
+          <div class="sub">Drone relay advantage</div>
+        </div>
+        <div class="kpi yellow">
+          <label>Lowest Delay (Best)</label>
+          <div class="val" id="kpi-best-delay">—</div>
+          <div class="sub">End-to-end avg delay</div>
+        </div>
+        <div class="kpi red">
+          <label>Total Dropped (All)</label>
+          <div class="val" id="kpi-dropped">—</div>
+          <div class="sub">Across all nodes & configs</div>
+        </div>
+      </div>
+
+      <!-- Chart row 1 -->
+      <div class="chart-grid">
+        <div class="chart-box">
+          <h3>📊 Average PDR (%) — Per Config</h3>
+          <canvas id="chartPDR"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>⏱️ Average End-to-End Delay (s) — Per Config</h3>
+          <canvas id="chartDelay"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart row 2 -->
+      <div class="chart-grid">
+        <div class="chart-box">
+          <h3>🔁 Average Hop Count — Per Config</h3>
+          <canvas id="chartHops"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>🔋 Average Battery Remaining — Per Config</h3>
+          <canvas id="chartBattery"></canvas>
+        </div>
+      </div>
+
+      <!-- Per-node PDR chart -->
+      <div class="chart-grid wide">
+        <div class="chart-box">
+          <h3>📡 Per-Node PDR (%) — All Configs</h3>
+          <canvas id="chartNodePDR" style="max-height: 320px"></canvas>
+        </div>
+      </div>
+
+      <!-- Drone analysis -->
+      <div class="chart-grid">
+        <div class="chart-box">
+          <h3>🚁 Drone Performance — PDR Comparison</h3>
+          <canvas id="chartDrone"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>📦 Messages: Generated vs Delivered vs Dropped</h3>
+          <canvas id="chartFlow"></canvas>
+        </div>
+      </div>
+
+      <!-- Node table -->
+      <div class="table-box">
+        <h3>📋 Full Node Statistics Table</h3>
+        <table id="nodeTable">
+          <thead>
+            <tr>
+              <th>Config</th>
+              <th>Node</th>
+              <th>Type</th>
+              <th>Generated</th>
+              <th>Delivered</th>
+              <th>Dropped</th>
+              <th>PDR%</th>
+              <th>Avg Delay (s)</th>
+              <th>Avg Hops</th>
+              <th>Battery</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer>
+      MeshDTN Simulation &nbsp;|&nbsp; OMNeT++ 6.x &nbsp;|&nbsp; Epidemic ·
+      Spray-and-Wait · Drone-Assisted DTN &nbsp;|&nbsp; Emergency Communication
+      Research
+    </footer>
+
+    <script>
+      // ================================================================
+      //  DATA & PARSING
+      // ================================================================
+      let allData = [];
+      const COLORS = {
+        Epidemic: "#4f8ef7",
+        SprayAndWait: "#f7c94f",
+        DroneAssisted: "#4ff7a0",
+      };
+      const charts = {};
+
+      function parseCSV(text) {
+        const lines = text.trim().split("\n");
+        const headers = lines[0].split(",");
+        return lines
+          .slice(1)
+          .map((line) => {
+            const vals = line.split(",");
+            const obj = {};
+            headers.forEach((h, i) => (obj[h.trim()] = vals[i]?.trim()));
+            return obj;
+          })
+          .filter((r) => r.config);
+      }
+
+      function groupBy(data, key) {
+        return data.reduce((acc, r) => {
+          (acc[r[key]] = acc[r[key]] || []).push(r);
+          return acc;
+        }, {});
+      }
+
+      function avg(arr, key) {
+        const vals = arr
+          .map((r) => parseFloat(r[key]))
+          .filter((v) => !isNaN(v));
+        return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
+      }
+      function sum(arr, key) {
+        return arr.reduce((a, r) => a + (parseFloat(r[key]) || 0), 0);
+      }
+
+      // ================================================================
+      //  RENDER
+      // ================================================================
+      function render(data) {
+        allData = data;
+        document.getElementById("empty").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+
+        const byConfig = groupBy(data, "config");
+        const configs = Object.keys(byConfig);
+        const nodeNames = [...new Set(data.map((r) => r.node))];
+
+        // KPIs
+        const epPDR = avg(byConfig["Epidemic"] || [], "pdr");
+        const daPDR = avg(byConfig["DroneAssisted"] || [], "pdr");
+        const allDelays = configs.map((c) => avg(byConfig[c], "avgDelay"));
+        const bestDelay = Math.min(...allDelays.filter((v) => v > 0));
+        const totalDrop = sum(data, "dropped");
+
+        document.getElementById("kpi-ep-pdr").textContent =
+          epPDR.toFixed(1) + "%";
+        document.getElementById("kpi-da-pdr").textContent =
+          daPDR.toFixed(1) + "%";
+        document.getElementById("kpi-best-delay").textContent =
+          bestDelay.toFixed(2) + "s";
+        document.getElementById("kpi-dropped").textContent =
+          Math.round(totalDrop);
+
+        const bgColors = configs.map((c) => COLORS[c] || "#888");
+        const borderColors = bgColors;
+
+        // ---- PDR bar chart ----
+        makeBar(
+          "chartPDR",
+          configs,
+          [
+            {
+              label: "Avg PDR (%)",
+              data: configs.map((c) => avg(byConfig[c], "pdr").toFixed(1)),
+              backgroundColor: bgColors,
+              borderRadius: 6,
+            },
+          ],
+          { max: 100, label: "PDR (%)" },
+        );
+
+        // ---- Delay bar chart ----
+        makeBar(
+          "chartDelay",
+          configs,
+          [
+            {
+              label: "Avg Delay (s)",
+              data: configs.map((c) => avg(byConfig[c], "avgDelay").toFixed(2)),
+              backgroundColor: bgColors,
+              borderRadius: 6,
+            },
+          ],
+          { label: "Delay (s)" },
+        );
+
+        // ---- Hops bar chart ----
+        makeBar(
+          "chartHops",
+          configs,
+          [
+            {
+              label: "Avg Hops",
+              data: configs.map((c) => avg(byConfig[c], "avgHops").toFixed(2)),
+              backgroundColor: bgColors,
+              borderRadius: 6,
+            },
+          ],
+          { label: "Hops" },
+        );
+
+        // ---- Battery bar chart ----
+        makeBar(
+          "chartBattery",
+          configs,
+          [
+            {
+              label: "Avg Battery Left",
+              data: configs.map((c) => avg(byConfig[c], "battery").toFixed(0)),
+              backgroundColor: bgColors,
+              borderRadius: 6,
+            },
+          ],
+          { label: "Battery" },
+        );
+
+        // ---- Per-node PDR ----
+        const mobileNodes = [
+          ...new Set(
+            data.filter((r) => r.type === "mobile").map((r) => r.node),
+          ),
+        ].sort();
+        const nodePDRDatasets = configs.map((c, i) => ({
+          label: c,
+          data: mobileNodes.map((n) => {
+            const row = (byConfig[c] || []).find((r) => r.node === n);
+            return row ? parseFloat(row.pdr).toFixed(1) : 0;
+          }),
+          backgroundColor: bgColors[i] + "99",
+          borderColor: bgColors[i],
+          borderWidth: 1,
+          borderRadius: 4,
+        }));
+        makeGroupedBar("chartNodePDR", mobileNodes, nodePDRDatasets, {
+          label: "PDR (%)",
+          max: 100,
+        });
+
+        // ---- Drone analysis ----
+        const droneRows = data.filter((r) => r.type === "drone");
+        const droneByConfig = groupBy(droneRows, "config");
+        const droneCfgs = Object.keys(droneByConfig);
+        makeBar(
+          "chartDrone",
+          droneCfgs,
+          [
+            {
+              label: "Drone PDR (%)",
+              data: droneCfgs.map((c) =>
+                avg(droneByConfig[c], "pdr").toFixed(1),
+              ),
+              backgroundColor: droneCfgs.map((c) => COLORS[c] || "#888"),
+              borderRadius: 6,
+            },
+          ],
+          { max: 100, label: "Drone PDR (%)" },
+        );
+
+        // ---- Flow chart ----
+        makeGroupedBar(
+          "chartFlow",
+          configs,
+          [
+            {
+              label: "Generated",
+              data: configs.map((c) =>
+                sum(byConfig[c], "generated").toFixed(0),
+              ),
+              backgroundColor: "#4f8ef799",
+              borderColor: "#4f8ef7",
+              borderWidth: 1,
+              borderRadius: 4,
+            },
+            {
+              label: "Delivered",
+              data: configs.map((c) =>
+                sum(byConfig[c], "delivered").toFixed(0),
+              ),
+              backgroundColor: "#4ff7a099",
+              borderColor: "#4ff7a0",
+              borderWidth: 1,
+              borderRadius: 4,
+            },
+            {
+              label: "Dropped",
+              data: configs.map((c) => sum(byConfig[c], "dropped").toFixed(0)),
+              backgroundColor: "#f7794f99",
+              borderColor: "#f7794f",
+              borderWidth: 1,
+              borderRadius: 4,
+            },
+          ],
+          { label: "Messages" },
+        );
+
+        // ---- Table ----
+        const tbody = document.getElementById("tableBody");
+        tbody.innerHTML = "";
+        data.forEach((r) => {
+          const pill =
+            r.config === "Epidemic"
+              ? "ep"
+              : r.config === "SprayAndWait"
+                ? "sw"
+                : "da";
+          const ntype =
+            r.type === "drone"
+              ? '<span class="pill drone-node">Drone</span>'
+              : "Mobile";
+          const pdr = parseFloat(r.pdr).toFixed(1);
+          const barW = Math.min(60, parseFloat(pdr) * 0.6);
+          const barColor = COLORS[r.config] || "#888";
+          tbody.innerHTML += `<tr>
+      <td><span class="pill ${pill}">${r.config}</span></td>
+      <td><b>${r.node}</b></td>
+      <td>${ntype}</td>
+      <td>${r.generated}</td>
+      <td>${r.delivered}</td>
+      <td>${r.dropped}</td>
+      <td>${pdr}%<span class="bar" style="width:${barW}px;background:${barColor}"></span></td>
+      <td>${parseFloat(r.avgDelay).toFixed(3)}s</td>
+      <td>${parseFloat(r.avgHops).toFixed(2)}</td>
+      <td>${parseFloat(r.battery).toFixed(0)}</td>
+    </tr>`;
+        });
+      }
+
+      // ================================================================
+      //  CHART HELPERS
+      // ================================================================
+      const chartDefaults = {
+        plugins: {
+          legend: { labels: { color: "#8892a4", font: { size: 11 } } },
+        },
+        scales: {
+          x: { ticks: { color: "#8892a4" }, grid: { color: "#2a2d3a" } },
+          y: { ticks: { color: "#8892a4" }, grid: { color: "#2a2d3a" } },
+        },
+      };
+
+      function makeBar(id, labels, datasets, opts = {}) {
+        if (charts[id]) charts[id].destroy();
+        const ctx = document.getElementById(id).getContext("2d");
+        const yCfg = { ...chartDefaults.scales.y };
+        if (opts.max) yCfg.max = opts.max;
+        if (opts.label)
+          yCfg.title = { display: true, text: opts.label, color: "#8892a4" };
+        charts[id] = new Chart(ctx, {
+          type: "bar",
+          data: { labels, datasets },
+          options: {
+            ...chartDefaults,
+            scales: { x: { ...chartDefaults.scales.x }, y: yCfg },
+            plugins: { ...chartDefaults.plugins },
+          },
+        });
+      }
+
+      function makeGroupedBar(id, labels, datasets, opts = {}) {
+        if (charts[id]) charts[id].destroy();
+        const ctx = document.getElementById(id).getContext("2d");
+        const yCfg = { ...chartDefaults.scales.y };
+        if (opts.max) yCfg.max = opts.max;
+        charts[id] = new Chart(ctx, {
+          type: "bar",
+          data: { labels, datasets },
+          options: {
+            ...chartDefaults,
+            scales: { x: { ...chartDefaults.scales.x }, y: yCfg },
+            plugins: { ...chartDefaults.plugins },
+          },
+        });
+      }
+
+      // ================================================================
+      //  LOAD CSV
+      // ================================================================
+      function loadCSV(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => render(parseCSV(e.target.result));
+        reader.readAsText(file);
+      }
+
+      // ================================================================
+      //  DEMO DATA  (realistic values matching OMNeT++ output)
+      // ================================================================
+      function loadDemo() {
+        const nodes = [
+          "m0",
+          "m1",
+          "m2",
+          "m3",
+          "m4",
+          "m5",
+          "m6",
+          "m7",
+          "m8",
+          "m9",
+          "m10",
+          "m11",
+          "m12",
+          "m13",
+          "m14",
+          "drone0",
+          "drone1",
+        ];
+        const configs = [
+          {
+            name: "Epidemic",
+            pdrBase: 58,
+            delayBase: 3.2,
+            hopsBase: 0.8,
+            bat: 2930,
+          },
+          {
+            name: "SprayAndWait",
+            pdrBase: 28,
+            delayBase: 11,
+            hopsBase: 1.2,
+            bat: 2958,
+          },
+          {
+            name: "DroneAssisted",
+            pdrBase: 60,
+            delayBase: 3.8,
+            hopsBase: 0.6,
+            bat: 2938,
+          },
+        ];
+        const rows = [];
+        configs.forEach((cfg) => {
+          nodes.forEach((n, i) => {
+            const isDrone = n.startsWith("drone");
+            const gen = isDrone
+              ? 70 + Math.round(Math.random() * 20)
+              : 22 + Math.round(Math.random() * 5);
+            const pdr = Math.min(
+              100,
+              Math.max(5, cfg.pdrBase + (Math.random() - 0.5) * 30),
+            );
+            const dlv = Math.round((gen * pdr) / 100);
+            const drp = Math.round(gen * (Math.random() * 0.4));
+            const delay = Math.max(
+              0.05,
+              cfg.delayBase + (Math.random() - 0.5) * 3,
+            );
+            const hops = Math.max(
+              0.05,
+              cfg.hopsBase + (Math.random() - 0.5) * 0.8,
+            );
+            const bat = isDrone
+              ? 14800 + Math.random() * 200
+              : cfg.bat + (Math.random() - 0.5) * 50;
+            rows.push({
+              config: cfg.name,
+              node: n,
+              type: isDrone ? "drone" : "mobile",
+              generated: gen,
+              delivered: dlv,
+              dropped: drp,
+              stored: Math.round(gen * 3.5),
+              pdr: pdr.toFixed(2),
+              avgDelay: delay.toFixed(3),
+              avgHops: hops.toFixed(3),
+              battery: bat.toFixed(1),
+            });
+          });
+        });
+        render(rows);
+      }
+
+      // ================================================================
+      //  EXPORT PNG
+      // ================================================================
+      function exportPNG() {
+        const chartIds = [
+          "chartPDR",
+          "chartDelay",
+          "chartHops",
+          "chartBattery",
+          "chartNodePDR",
+          "chartDrone",
+          "chartFlow",
+        ];
+        chartIds.forEach((id) => {
+          const canvas = document.getElementById(id);
+          if (!canvas) return;
+          // White background for PNG
+          const offscreen = document.createElement("canvas");
+          offscreen.width = canvas.width;
+          offscreen.height = canvas.height;
+          const ctx = offscreen.getContext("2d");
+          ctx.fillStyle = "#1a1d27";
+          ctx.fillRect(0, 0, offscreen.width, offscreen.height);
+          ctx.drawImage(canvas, 0, 0);
+          const a = document.createElement("a");
+          a.download = `MeshDTN_${id}.png`;
+          a.href = offscreen.toDataURL("image/png");
+          a.click();
+        });
+      }
+    </script>
+  </body>
+</html>

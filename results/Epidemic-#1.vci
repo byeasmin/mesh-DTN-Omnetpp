@@ -1,0 +1,247 @@
+file 21750 1780045755                                           
+version 3
+run Epidemic-1-20260529-15:09:02-20396
+attr configname Epidemic
+attr datetime 20260529-15:09:02
+attr datetimef 20260529-150902
+attr experiment Epidemic
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network meshdtn.MeshNetwork
+attr processid 20396
+attr repetition 1
+attr replication #1
+attr resultdir results
+attr runnumber 1
+attr seedset 1
+config description "Epidemic Routing"
+config **.routingMode 0
+config *.m*.sendInterval 8s
+config network meshdtn.MeshNetwork
+config sim-time-limit 200s
+config repeat 3
+config seed-set 1
+config **.vector-recording true
+config **.scalar-recording true
+config **.statistic-recording true
+config *.m*.battery 3000
+config *.m*.sendInterval 8s
+config *.m*.isDrone false
+config *.m*.areaWidth 600
+config *.m*.areaHeight 400
+config *.m*.droneSpeed 0mps
+config *.drone*.battery 15000
+config *.drone*.sendInterval 2s
+config *.drone*.isDrone true
+config *.drone*.droneSpeed 15mps
+config *.drone*.areaWidth 600
+config *.drone*.areaHeight 400
+
+vector 0 MeshNetwork.m0 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 1 MeshNetwork.m0 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 2 MeshNetwork.m1 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 3 MeshNetwork.m1 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 4 MeshNetwork.m2 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 5 MeshNetwork.m2 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 6 MeshNetwork.m3 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 7 MeshNetwork.m3 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 8 MeshNetwork.m4 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 9 MeshNetwork.m4 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 10 MeshNetwork.m5 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 11 MeshNetwork.m5 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 12 MeshNetwork.m6 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 13 MeshNetwork.m6 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 14 MeshNetwork.m7 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 15 MeshNetwork.m7 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 16 MeshNetwork.m8 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 17 MeshNetwork.m8 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 18 MeshNetwork.m9 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 19 MeshNetwork.m9 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 20 MeshNetwork.m10 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 21 MeshNetwork.m10 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 22 MeshNetwork.m11 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 23 MeshNetwork.m11 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 24 MeshNetwork.m12 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 25 MeshNetwork.m12 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 26 MeshNetwork.m13 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 27 MeshNetwork.m13 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 28 MeshNetwork.m14 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 29 MeshNetwork.m14 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 30 MeshNetwork.drone0 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 31 MeshNetwork.drone0 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 32 MeshNetwork.drone1 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 33 MeshNetwork.drone1 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+0	6159 552 336 11874 7.595344167203 191.687935477587 21 1 5 29 63
+1	6711 718 336 11874 7.595344167203 191.687935477587 21 0.001 62.53024918399699 151.11258735231596 7879.689197218919
+2	7429 557 179 12288 3.879641077947 197.953722584992 21 1 2 23 27
+3	7986 688 179 12288 3.879641077947 197.953722584992 21 0.001 16.957687308312998 48.35051139211897 627.4410669463678
+4	8674 445 132 12186 3.018982535694 196.96728411247 17 1 2 20 26
+5	9119 572 132 12186 3.018982535694 196.96728411247 17 0.001 18.548240251839 64.31697255083297 955.4104062048671
+6	9691 381 3965 11861 66.54416447715 191.668498061832 14 1 1 14 14
+7	10072 469 3965 11861 66.54416447715 191.668498061832 14 0.001 9.53429636848 22.581234686599007 176.749852728511
+8	10541 158 1313 9502 23.450352862012 153.262409768302 6 1 2 7 9
+9	10699 205 1313 9502 23.450352862012 153.262409768302 6 0.001 12.910543372389 23.301268324997 274.5661894114672
+10	10904 518 711 11879 15.672723319614 191.974547379416 19 1 2 21 25
+11	11422 651 711 11879 15.672723319614 191.974547379416 19 0.001 16.330453501083 49.50789758309803 639.6669366235978
+12	12073 301 1563 9853 27.146076744189 159.193175248801 11 1 2 12 14
+13	12374 368 1563 9853 27.146076744189 159.193175248801 11 0.001 15.640825861135 18.845051041028995 254.844906568578
+14	12742 580 270 12077 6.670335412957 194.415922534652 21 1 4 27 47
+15	13322 700 270 12077 6.670335412957 194.415922534652 21 0.001 36.526858830593994 86.24485372876299 2751.8818792121597
+16	14022 445 500 12180 11.120998697821 196.922455810941 16 1 3 18 24
+17	14467 546 500 12180 11.120998697821 196.922455810941 16 0.001 33.21016423613699 56.88447367931598 1412.2239864257992
+18	15013 277 483 10565 10.998403697508 170.569569300163 10 1 4 15 31
+19	15290 369 483 10565 10.998403697508 170.569569300163 10 0.001 26.420456469989986 66.37434994913099 1238.8905819428976
+20	15659 191 1253 11936 22.848769359523 193.135851104743 7 1 1 7 7
+21	15850 256 1253 11936 22.848769359523 193.135851104743 7 0.001 8.452833604766994 16.243090729504992 126.38247026807376
+22	16106 379 235 11191 5.232900391333 181.175630430922 14 1 4 21 47
+23	16485 480 235 11191 5.232900391333 181.175630430922 14 0.001 34.413487101670995 77.965323838861 1943.9266127409219
+24	16965 417 325 12242 7.362923084526 197.521905902308 15 1 2 16 18
+25	17382 594 325 12242 7.362923084526 197.521905902308 15 0.001 15.897886092308994 84.78468501678496 1065.2919616603785
+26	17976 277 2140 12304 37.412335416767 198.00342951389 10 1 1 10 10
+27	18253 330 2140 12304 37.412335416767 198.00342951389 10 0.001 0.9306042646060035 0.9396042646060035 0.8660332973028807
+28	18583 465 460 11988 10.477582509862 193.668498061832 17 1 1 17 17
+29	19048 571 460 11988 10.477582509862 193.668498061832 17 0.001 11.308791286778002 23.368281440143008 201.58045332877626
+30	19619 385 623 12261 13.848174475366 197.612007322257 14 1 1 14 14
+31	20004 478 623 12261 13.848174475366 197.612007322257 14 0.001 6.23915453557801 11.705272655994005 56.09502598233467
+32	20482 579 109 11933 2.84232162172 193.129092573188 21 1 1 21 21
+33	21061 687 109 11933 2.84232162172 193.129092573188 21 0.001 6.251096094957973 10.767175214740968 59.29994199798701
+
