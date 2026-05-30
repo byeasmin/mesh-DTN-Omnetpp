@@ -1,0 +1,808 @@
+% ======================================================================
+%  Drone-Assisted Delay Tolerant Mesh Network Simulation using OMNeT++
+%  Academic Project Proposal — IIUC Format
+% ======================================================================
+\documentclass[12pt,a4paper]{article} 
+
+% ── Fonts & Encoding ─────────────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{microtype}
+
+% ── Page Layout ──────────────────────────────────────────────────
+\usepackage[
+  top=2.5cm, bottom=2.5cm,
+  left=3cm,  right=2.5cm
+]{geometry}
+
+% ── Line Spacing ─────────────────────────────────────────────────
+\usepackage{setspace}
+\setstretch{1.5}
+
+% ── Colors ───────────────────────────────────────────────────────
+\usepackage{xcolor}
+\definecolor{iiucblue}{RGB}{0,51,102}
+\definecolor{codeblue}{RGB}{30,100,180}
+\definecolor{codegray}{RGB}{245,245,245}
+\definecolor{codecomment}{RGB}{80,120,80}
+
+% ── Graphics & Tables ────────────────────────────────────────────
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+
+% ── Code Listings ────────────────────────────────────────────────
+\usepackage{listings}
+\lstdefinestyle{cppstyle}{
+  language=C++,
+  backgroundcolor=\color{codegray},
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{codeblue}\bfseries,
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{red!60!black},
+  numberstyle=\tiny\color{gray},
+  numbers=left,
+  numbersep=8pt,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{gray!50},
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=4,
+  xleftmargin=12pt,
+  aboveskip=6pt,
+  belowskip=6pt,
+}
+\lstdefinestyle{nestyle}{
+  language={},
+  backgroundcolor=\color{codegray},
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{codeblue}\bfseries,
+  morekeywords={simple,network,submodules,connections,gates,parameters,
+                inout,default,packet,int,output,input,numPackets,channels,allowed},
+  commentstyle=\color{codecomment}\itshape,
+  morecomment=[l]{//},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=8pt,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{gray!50},
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=4,
+  xleftmargin=12pt,
+  aboveskip=6pt,
+  belowskip=6pt,
+}
+\lstdefinestyle{inistyle}{
+  language={},
+  backgroundcolor=\color{codegray},
+  basicstyle=\ttfamily\footnotesize,
+  morecomment=[l]{\#},
+  commentstyle=\color{codecomment}\itshape,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=8pt,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{gray!50},
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=4,
+  xleftmargin=12pt,
+  aboveskip=6pt,
+  belowskip=6pt,
+}
+
+% ── TikZ ─────────────────────────────────────────────────────────
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+
+% ── Headers & Footers ────────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{iiucblue}{CSE-3634: Computer Networks Lab}}
+\fancyhead[R]{\small\textcolor{iiucblue}{Project Proposal: Drone-Assisted DTN}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{%
+  \color{iiucblue}\leaders\hrule height \headrulewidth\hfill}}
+
+% ── Misc ─────────────────────────────────────────────────────────
+\usepackage{parskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\usepackage[normalem]{ulem}
+\usepackage{enumitem}
+
+% ── Blue bold numbered list ───────────────────────────────────────
+\setlist[enumerate,1]{
+  noitemsep, topsep=4pt, leftmargin=2em,
+  label=\textcolor{iiucblue}{\bfseries\arabic*.}
+}
+\setlist[enumerate,2]{
+  noitemsep, topsep=2pt, leftmargin=2em,
+  label=\textcolor{iiucblue}{\bfseries\arabic{enumi}.\arabic*.}
+}
+\setlist[itemize]{noitemsep, topsep=2pt, leftmargin=20pt}
+
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=iiucblue,
+  citecolor=green!60!black,
+  urlcolor=iiucblue
+}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{ragged2e}
+
+% ── Section headings via titlesec ────────────────────────────────
+\usepackage{titlesec}
+\titleformat{\section}
+  {\fontsize{14}{18}\selectfont\bfseries\color{iiucblue}}
+  {\textcolor{iiucblue}{\bfseries\thesection.}}
+  {0.5em}
+  {\uline}
+
+\titleformat{\subsection}
+  {\fontsize{13}{17}\selectfont\bfseries\color{iiucblue}}
+  {\textcolor{iiucblue}{\bfseries\thesubsection.}}
+  {0.5em}
+  {\uline}
+
+\titleformat{\subsubsection}
+  {\fontsize{12}{16}\selectfont\bfseries\color{iiucblue}}
+  {\textcolor{iiucblue}{\bfseries\thesubsubsection.}}
+  {0.5em}
+  {\uline}
+
+\titlespacing{\section}{0pt}{14pt}{6pt}
+\titlespacing{\subsection}{0pt}{10pt}{4pt}
+\titlespacing{\subsubsection}{0pt}{8pt}{4pt}
+
+% ── TOC styling with tocloft ─────────────────────────────────────
+\usepackage{tocloft}
+
+% TOC title
+\renewcommand{\cfttoctitlefont}{%
+  \fontsize{14}{18}\selectfont\bfseries\color{iiucblue}\uline}
+\renewcommand{\cftaftertoctitle}{}
+\setlength{\cftaftertoctitleskip}{12pt}
+
+% Section entries: blue + bold
+\renewcommand{\cftsecfont}{\bfseries\color{iiucblue}}
+\renewcommand{\cftsecpagefont}{\bfseries\color{iiucblue}}
+\renewcommand{\cftsecleader}{\bfseries\color{iiucblue}\cftdotfill{\cftdotsep}}
+
+% Subsection entries: blue
+\renewcommand{\cftsubsecfont}{\color{iiucblue}}
+\renewcommand{\cftsubsecpagefont}{\color{iiucblue}}
+\renewcommand{\cftsubsecleader}{\color{iiucblue}\cftdotfill{\cftdotsep}}
+
+% Dot spacing
+\renewcommand{\cftdotsep}{1}
+
+% Indents and widths
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsecnumwidth}{2em}
+\setlength{\cftsubsecindent}{2em}
+\setlength{\cftsubsecnumwidth}{3em}
+
+% Spacing between entries
+\setlength{\cftbeforesecskip}{8pt}
+\setlength{\cftbeforesubsecskip}{2pt}
+
+% ── Paragraph font 12pt ──────────────────────────────────────────
+\renewcommand{\normalsize}{\fontsize{12pt}{14.4pt}\selectfont}
+
+
+% ─────────────────────────────────────────────────────────────────
+%  DOCUMENT
+% ─────────────────────────────────────────────────────────────────
+\begin{document}
+
+% ══════════════════════════════════════════════════════════════════
+%  COVER PAGE
+% ══════════════════════════════════════════════════════════════════
+\thispagestyle{empty}
+
+\begin{center}
+\includegraphics[width=0.4\textwidth]{screenshot/bismillah.png}
+
+{\fontsize{15}{18}\selectfont\bfseries\textcolor{iiucblue}{%
+Bachelor of Science in Computer Science \& Engineering}}
+
+\vspace{0.1cm}
+{\fontsize{12}{13}\selectfont CSE-3634, Computer Networks Lab}
+
+\vspace{0.6cm}
+
+{\fontsize{16}{18}\selectfont\bfseries\underline{Project Proposal}}
+
+\vspace{0.2cm}
+
+{\fontsize{16}{18}\selectfont\bfseries\underline{%
+Drone-Assisted Delay Tolerant Mesh Network}} \\[2pt]
+{\fontsize{16}{18}\selectfont\bfseries\underline{Using OMNeT++ Simulation}}
+
+\vspace{1.1cm}
+
+{\fontsize{14}{15}\selectfont\bfseries\underline{Submitted by}}
+
+\vspace{0.2cm}
+{\fontsize{13}{14}\selectfont
+Umme Benin Yeasmin Meem (C231452)\\
+Kazi Namira Meyheg Sanam (C231450)\\
+\textcolor{iiucblue}{\bfseries Section: 7BF}\\
+\textcolor{iiucblue}{\bfseries Semester: 7th}\\
+\textcolor{iiucblue}{\bfseries Group: B}}
+
+\vspace{0.5cm}
+
+{\fontsize{14}{15}\selectfont\bfseries\underline{Submitted to}}
+
+\vspace{0.2cm}
+{\fontsize{13}{14}\selectfont
+Nourin Noushrat Noushin\\
+Lecturer, Dept of CSE, IIUC}
+
+\vspace{2.7cm}
+
+\includegraphics[width=3cm]{iiuc_logo.png}
+
+{\fontsize{14}{18}\selectfont\bfseries\textcolor{iiucblue}{%
+Department of Computer Science \& Engineering}}
+
+{\fontsize{13}{14}\selectfont
+International Islamic University Chittagong, Bangladesh}
+
+{\fontsize{12}{13}\selectfont\bfseries\textcolor{iiucblue}{June, 2026}}
+
+\end{center}
+
+\newpage
+
+% ══════════════════════════════════════════════════════════════════
+%  TABLE OF CONTENTS
+% ══════════════════════════════════════════════════════════════════
+\thispagestyle{empty}
+\pagenumbering{gobble}
+\tableofcontents
+\newpage
+ 
+\pagenumbering{arabic}
+\setcounter{page}{1}
+ 
+% ================================================================
+\section{Introduction:}
+% ================================================================
+ 
+In modern computer networks, reliable communication depends on a
+stable and continuous connection between sender and receiver. This
+assumption works well in cities and well-connected areas, but it
+breaks down quickly in remote regions, disaster zones, or any
+environment where network infrastructure has been damaged or never
+existed. When a flood destroys mobile towers, or when rescue teams
+operate in a forest with no signal, standard routing protocols simply
+fail because there is no path to maintain, no handshake to complete,
+and no way for data to travel end-to-end in the traditional sense. Delay Tolerant Networks (DTNs) were designed precisely for these
+situations~\cite{fall2003dtn, cerf2007dtn}. Instead of requiring a
+continuous path, DTNs rely on a \textit{store-carry-forward} model.
+A node receives a message, stores it in its buffer, physically moves
+through the environment, and hands the message off to another node
+when contact is made. The message hops from node to node over time,
+eventually reaching its destination even if no two nodes are ever
+connected across the whole network at the same time. This approach has
+been studied and applied in satellite communication, rural Internet
+access, and military field operations, all environments where
+guaranteeing connectivity is simply not possible. Within DTN research, several routing strategies have been developed
+to decide how and when to forward messages. Epidemic
+Routing~\cite{vahdat2000epidemic} floods copies to every available
+neighbour, maximising delivery chance at the cost of high overhead.
+Spray-and-Wait~\cite{spyropoulos2005spray} limits each message to a
+fixed number of copies, reducing network load while maintaining
+reasonable delivery performance. More recently, researchers have
+explored how context, probability, and machine
+learning~\cite{chen2024mlDTN} can make DTN routing smarter and more
+adaptive. One of the most promising recent directions is the use of Unmanned
+Aerial Vehicles (UAVs), or drones, as mobile relay nodes within DTN
+systems~\cite{zeng2016uav, mozaffari2019uav}. Unlike ground nodes
+that are limited to specific paths or areas, drones can fly freely
+across a deployment region, collecting messages from isolated nodes
+and delivering them across gaps that no ground-level relay could
+bridge. Studies have confirmed the value of UAV relay systems in
+post-disaster communication scenarios~\cite{nguyen2024uavdtn}, and
+energy-efficient drone scheduling has been shown to keep battery use
+manageable even over extended operations~\cite{li2024drone}. This project brings these ideas together in a single simulation
+built using OMNeT++~\cite{varga2008omnetpp}, a well-established
+discrete-event simulation framework widely used for networking
+research. The simulation models a mesh network of fifteen mobile
+ground nodes and two aerial drone relay nodes across a Bangladesh
+flood scenario, and evaluates three routing strategies: Epidemic
+Routing, Spray-and-Wait, and a Drone-Assisted forwarding approach.
+Five unique features are integrated into the simulation: Emergency
+Priority Routing, Adaptive Drone Movement, Energy-Aware Routing,
+Variable Drone Altitude, and a Flood-Resilient Bangladesh Scenario.
+Key performance metrics include Packet Delivery Ratio, end-to-end
+delay, hop count, battery consumption, and emergency message
+delivery ratio. The goal is to understand how each strategy performs
+and which one is most suitable for real-world emergency communication
+in environments where conventional infrastructure is unavailable.
+ 
+% ================================================================
+\section{Motivation:}
+% ================================================================
+ 
+The idea behind this project comes from a real and pressing problem:
+when disasters strike, communication infrastructure often fails at
+the worst possible time. In Bangladesh, floods and cyclones
+frequently destroy mobile towers and fibre networks, leaving both
+rescue teams and affected people without any means of digital
+communication~\cite{fall2003dtn}. Standard routing protocols cannot
+function in these situations because they depend on a stable network
+topology that simply does not exist.
+ 
+Drone-assisted DTN systems offer a practical way to address this
+gap. However, no thorough comparison of how different routing
+algorithms perform in such hybrid aerial-terrestrial systems has
+been done under realistic simulation conditions. Recent work has
+shown the growing role of UAV relay systems in post-disaster
+communication~\cite{nguyen2024uavdtn}, and machine-learning-based
+routing has also been explored as an adaptive
+option~\cite{chen2024mlDTN}. This project aims to fill that gap by
+providing clear, simulation-based evidence of how each routing
+approach performs, to help guide future decisions in building
+emergency communication systems.
+
+A key source of inspiration for this project is the paper by
+Nguyen et al.~\cite{nguyen2024uavdtn}, \textit{``UAV-Assisted
+Delay-Tolerant Networking for Post-Disaster Communications:
+Architecture and Performance Analysis''} (IEEE Transactions on
+Vehicular Technology, 2024). Reading through it made the potential
+of drone-assisted DTN systems in emergency scenarios much clearer,
+and it raised questions about how different routing strategies would
+compare under similar conditions. That curiosity became the starting
+point for this simulation project, with the goal of exploring those
+questions in a controlled OMNeT++ environment and seeing how the
+results hold up against what the paper reported.
+
+In the context of Bangladesh specifically, flood disasters are a
+recurring reality. Every year, large parts of the country face
+severe flooding that disrupts communication for days or even weeks.
+Northern villages lose contact with district headquarters, southern
+coastal areas become completely isolated, and central flood zones
+remain inaccessible. A drone-assisted DTN system, modelled on real
+Bangladeshi geography, provides a practical and realistic framework
+for studying how emergency communication can be maintained in these
+conditions.
+ 
+ 
+% ================================================================
+\section{Background:}
+% ================================================================
+ 
+Delay Tolerant Networking was first formally proposed by
+Fall~\cite{fall2003dtn} as a store-and-forward architecture for
+networks with no continuous connectivity. This was later
+standardised by Cerf et al.~\cite{cerf2007dtn} as IETF RFC 4838.
+Epidemic Routing, introduced by Vahdat and
+Becker~\cite{vahdat2000epidemic}, works by flooding messages to all
+neighbours, achieving high delivery rates but at a high cost in
+overhead. Spray-and-Wait Routing by Spyropoulos et
+al.~\cite{spyropoulos2005spray} takes a more controlled approach,
+limiting each message to a fixed number of copies to reduce network
+load. Probabilistic routing, explored by Lindgren et
+al.~\cite{lindgren2003prob}, offered another direction by making
+forwarding decisions based on contact history.
+ 
+On the UAV side, Zeng et al.~\cite{zeng2016uav} showed that drone
+mobility can significantly improve coverage in sparse and
+disconnected networks. Mozaffari et al.~\cite{mozaffari2019uav}
+provided a thorough tutorial on UAV communication, including
+trajectory optimisation and performance modelling. The Random
+Waypoint Mobility model~\cite{bettstetter2004mobility}, which this
+project uses for ground node movement, is a standard and well-tested
+baseline. Recent work by Nguyen et al.~\cite{nguyen2024uavdtn}
+demonstrated UAV-assisted DTN systems in post-disaster settings,
+while Chen et al.~\cite{chen2024mlDTN} explored how machine learning
+can improve DTN routing under dynamic topologies. Li et
+al.~\cite{li2024drone} focused on energy-efficient drone relay
+scheduling, which is directly relevant to the energy modelling in
+this project. OMNeT++~\cite{varga2008omnetpp} is the standard
+simulator for this kind of DTN and opportunistic network research.
+
+% ================================================================
+\section{Objectives:}
+% ================================================================
+ 
+The primary objectives of this project are as follows:
+ 
+\begin{enumerate}
+  \item To Design and implement a Drone-Assisted DTN mesh network in OMNeT++ 6.x using Epidemic, Spray-and-Wait, and Drone-Assisted routing with drone mobility, buffer management, and TTL-based message expiry.
+  \item To Integrate five advanced features: Emergency Priority Routing, Adaptive Drone Movement, Energy-Aware Routing, Variable Drone Altitude, and a Flood-Resilient Bangladesh communication scenario.
+  \item To Evaluate and compare the routing approaches using Packet Delivery Ratio, delay, hop count, energy consumption, and emergency message delivery performance to determine the most effective solution for disaster and infrastructure-free communication.
+
+
+\end{enumerate}
+ 
+% ================================================================
+\section{Proposed System:}
+% ================================================================
+ 
+The simulation is a heterogeneous drone-assisted DTN mesh network
+built in OMNeT++ 6.x, made up of the following components:
+ 
+\subsection{Network Topology:}
+ 
+\begin{itemize}
+  \item Fifteen ground-level mobile nodes ($m_0$--$m_{14}$) are
+        placed in a five-column by three-row mesh grid.
+  \item Two aerial drone relay nodes ($\textit{drone}_0$,
+        $\textit{drone}_1$) move across the area using adaptive
+        mobility that combines cluster-seeking with random
+        exploration~\cite{bettstetter2004mobility}.
+  \item The simulation area is $600 \times 400$ metres, runs for
+        200 seconds, with three independent repetitions per
+        configuration.
+\end{itemize}
+ 
+\subsection{Node Architecture:}
+ 
+\begin{itemize}
+  \item All nodes use store-carry-forward communication with a
+        finite message buffer and TTL-based
+        expiry~\cite{cerf2007dtn}.
+  \item Mobile nodes have a buffer of 20 messages and a battery
+        of 3,000 units.
+  \item Drone nodes have a buffer of 50 messages and a higher
+        battery of 15,000--20,000 units, in line with their role
+        as high-capacity aerial relays~\cite{li2024drone}.
+  \item Emergency messages carry elevated priority and are always
+        flood-forwarded, regardless of the routing mode in use.
+\end{itemize}
+ 
+\subsection{Routing Algorithms:}
+ 
+\begin{enumerate}
+  \item \textit{Epidemic Routing}~\cite{vahdat2000epidemic} sends
+        a copy of each message to all neighbouring nodes. This
+        gives the highest delivery probability but also the most
+        overhead. It acts as the upper-bound benchmark in this
+        simulation.
+  \item \textit{Spray-and-Wait Routing}~\cite{spyropoulos2005spray}
+        limits each message to $L = 6$ copies in the spray phase,
+        then switches to waiting for direct contact with the
+        destination. This keeps overhead much lower.
+  \item \textit{Drone-Assisted DTN
+        Routing}~\cite{nguyen2024uavdtn, li2024drone} has drone
+        nodes broadcast every received message to all connected
+        ground nodes, while ground nodes use partial spray
+        forwarding. This allows messages to cross partitions that
+        ground nodes alone cannot reach.
+\end{enumerate}
+ 
+\subsection{Five Unique Features:}
+ 
+This project includes five unique features that go beyond standard
+DTN simulation. Each feature addresses a specific real-world
+challenge in drone-assisted emergency communication:
+
+\subsubsection{Emergency Priority Routing:}
+
+Messages are classified into three priority levels: LOW, NORMAL,
+and EMERGENCY. Emergency messages are further tagged with a
+message type: SOS (distress signals), MEDICAL (health-related
+data), or RESCUE (coordination messages). When a node's buffer
+is full, low-priority messages are evicted first to make room
+for emergency traffic. Emergency messages are always
+flood-forwarded regardless of the active routing protocol,
+ensuring that critical information reaches its destination even
+when the network is under stress. This feature reflects the
+reality that in flood disasters, some messages simply cannot
+afford to wait.
+
+\subsubsection{Adaptive Drone Movement:}
+
+Instead of following purely random waypoint mobility, drones in
+this simulation use a smart movement strategy. Each drone spends
+70\% of its movement decisions heading toward the quadrant with
+the fewest known neighbours (based on beacon data), and 30\%
+on random exploration for coverage diversity. This adaptive
+behaviour allows drones to seek out isolated nodes and
+disconnected clusters, which is far more effective than random
+movement in a sparse, disaster-affected network where certain
+areas may have no connectivity at all.
+
+\subsubsection{Energy-Aware Routing:}
+
+Every node tracks its own battery level. When a node's battery
+drops below a configurable threshold (default: 30\%), it enters
+power-save mode. In power-save mode, the node only forwards
+emergency messages and drops all normal and low-priority traffic.
+For drones, low battery also triggers a descent to LOW altitude,
+which reduces battery drain. This feature ensures that nodes
+with critical remaining energy do not waste it on routine
+forwarding, and that the network's last working nodes stay
+available for emergency traffic.
+
+\subsubsection{Variable Drone Altitude:}
+
+Drones can operate at three altitude levels: LOW (50\,m,
+coverage radius 100\,m), MEDIUM (100\,m, coverage radius
+150\,m), and HIGH (200\,m, coverage radius 250\,m). Higher
+altitude gives better coverage but drains battery faster. The
+altitude is automatically adjusted based on network density: in
+sparse areas, drones fly higher to cover more ground; in dense
+areas, they descend to conserve energy. This trade-off between
+coverage and energy consumption is a practical consideration for
+any real drone deployment.
+
+\subsubsection{Flood-Resilient Bangladesh Scenario:}
+
+The simulation is modelled on a real Bangladesh flood scenario
+with three geographic zones mapped to actual coordinates in the
+Chittagong region. The Northern Villages zone represents
+higher-ground areas with relatively stable connectivity. The
+Central Flood Zone represents the most disrupted area, where
+infrastructure damage is severe. The Southern Relief Camps zone
+represents isolated coastal areas that depend entirely on drone
+relays for communication. Emergency message generation rates are
+higher in the flood zone and relief camps, reflecting the
+greater need for rescue coordination in those areas. The
+simulation dashboard visualises node positions on a real
+OpenStreetMap of the Chittagong region.
+ 
+\subsection{Implementation:}
+ 
+\begin{itemize}
+  \item A custom \texttt{NetNode} C++ module is used, written for
+        OMNeT++ 6.x with cross-platform support for both Linux
+        and Windows (MinGW/Clang).
+  \item Network topology is defined in a NED file; six
+        simulation configurations are set in
+        \texttt{omnetpp.ini}~\cite{varga2008omnetpp}: Epidemic,
+        Spray-and-Wait, Drone-Assisted, Drone-Assisted Flood
+        Scenario, Drone-Assisted High Altitude, and
+        Drone-Assisted Energy Critical.
+  \item Message TTL is between 150 and 250 simulation seconds.
+        When a buffer is full, the oldest lowest-priority
+        messages are removed first.
+  \item A visualisation dashboard is provided as an HTML file
+        with real Bangladesh maps (Chittagong region) from
+        OpenStreetMap, along with Chart.js charts for PDR,
+        delay, hop count, battery, emergency delivery, and
+        drone altitude analysis.
+\end{itemize}
+
+\vspace{2cm}
+
+% ================================================================
+\section{Potential Outcomes:}
+% ================================================================
+ 
+The following outcomes are expected from the simulation:
+ 
+\subsection{Epidemic Routing:}
+ 
+\begin{itemize}
+  \item This configuration is expected to achieve the
+        \textit{highest Packet Delivery Ratio}, as flooding
+        gives every message the best chance of
+        arrival~\cite{vahdat2000epidemic}.
+  \item End-to-end delay is likely to be relatively low, since
+        many copies are spread across the network.
+  \item It is expected to use the most battery and buffer space,
+        making it less practical for resource-limited scenarios.
+\end{itemize}
+ 
+\subsection{Spray-and-Wait Routing:}
+ 
+\begin{itemize}
+  \item A \textit{lower PDR} is expected compared to Epidemic
+        Routing, since the copy limit ($L = 6$) narrows the
+        reach of each message~\cite{spyropoulos2005spray}.
+  \item Delay is expected to be higher, as messages in the wait
+        phase depend on chance contact with the destination.
+  \item Battery and buffer use should be noticeably lower,
+        reflecting the efficiency goal of this protocol.
+\end{itemize}
+ 
+\subsection{Drone-Assisted DTN Routing:}
+ 
+\begin{itemize}
+  \item This configuration is expected to offer the
+        \textit{best overall balance} between delivery rate and
+        resource use, consistent with recent
+        research~\cite{nguyen2024uavdtn, mozaffari2019uav}.
+  \item Drone mobility is expected to improve PDR over
+        Spray-and-Wait by helping messages cross partitions that
+        only ground nodes cannot reach.
+  \item Emergency messages should reach their destinations
+        faster thanks to the priority flood-forwarding behaviour
+        and adaptive drone movement toward isolated zones.
+  \item Energy use is expected to remain lower than Epidemic
+        Routing, based on efficient drone relay
+        scheduling~\cite{li2024drone}.
+\end{itemize}
+ 
+\subsection{Impact of Unique Features:}
+ 
+\begin{itemize}
+  \item Emergency Priority Routing is expected to show
+        significantly higher delivery ratios for SOS and RESCUE
+        messages compared to normal traffic, especially in the
+        Drone-Assisted configuration.
+  \item Adaptive Drone Movement is expected to result in better
+        coverage of isolated nodes compared to purely random
+        drone movement, as drones actively seek disconnected
+        clusters.
+  \item Energy-Aware Routing is expected to extend the network's
+        operational lifetime by preserving battery for critical
+        forwarding, at the cost of reduced overall PDR for
+        non-emergency messages.
+  \item Variable Drone Altitude is expected to show a clear
+        trade-off: HIGH altitude improves coverage but drains
+        battery faster, while LOW altitude conserves energy but
+        covers fewer nodes.
+  \item The Flood-Resilient Bangladesh Scenario is expected to
+        demonstrate that drone relays are essential for
+        maintaining communication between the northern villages
+        and the southern relief camps when the central flood zone
+        is disrupted.
+\end{itemize}
+ 
+\subsection{Overall Deliverables:}
+ 
+\begin{itemize}
+  \item A working OMNeT++ simulation for drone-assisted DTN
+        research with five unique features, reproducible with the
+        provided configuration files on both Linux and Windows.
+  \item A comparison of three routing strategies across six
+        metrics: PDR, end-to-end delay, hop count, buffer use,
+        remaining battery, and emergency PDR.
+  \item An interactive HTML dashboard with real Bangladesh
+        maps (Chittagong region) for visualising simulation
+        results.
+  \item Findings on which routing approach suits emergency
+        communication best in environments without network
+        infrastructure, with specific focus on Bangladesh flood
+        scenarios.
+\end{itemize}
+  
+% ================================================================
+\section{Conclusion:}
+% ================================================================
+ 
+This proposal has described the plan to design, implement, and
+evaluate a Drone-Assisted Delay Tolerant Mesh Network simulation
+in OMNeT++~\cite{varga2008omnetpp}. The project focuses on the
+challenge of maintaining communication in post-disaster
+environments, where standard infrastructure is unavailable. Three
+routing algorithms are compared within a mesh topology of mobile
+ground nodes and aerial drone relay nodes moving under both random
+and adaptive mobility models. Five unique features are integrated
+into the simulation: Emergency Priority Routing, Adaptive Drone
+Movement, Energy-Aware Routing, Variable Drone Altitude, and a
+Flood-Resilient Bangladesh Scenario modelled on real geography in
+the Chittagong region. Drawing on foundational DTN
+work~\cite{fall2003dtn, cerf2007dtn, vahdat2000epidemic,
+spyropoulos2005spray} and recent UAV and DTN
+research~\cite{nguyen2024uavdtn, chen2024mlDTN, li2024drone}, the
+expected outcomes include validated performance comparisons across
+the three strategies, analysis of each unique feature's impact,
+and practical guidance for routing decisions in drone-assisted
+emergency communication deployments in Bangladesh.
+ 
+\vspace{20cm}
+ 
+% ================================================================
+\addcontentsline{toc}{section}{References:}
+% ================================================================
+ 
+\begingroup
+\setstretch{1.3}
+\begin{thebibliography}{99}
+ 
+\bibitem{fall2003dtn}
+K.~Fall,
+``A delay-tolerant network architecture for challenged internets,''
+in \textit{Proc. ACM SIGCOMM},
+Karlsruhe, Germany, Aug. 2003, pp.~27--34.
+ 
+\bibitem{cerf2007dtn}
+V.~Cerf, S.~Burleigh, A.~Hooke, L.~Torgerson, R.~Durst, K.~Scott,
+K.~Fall, and H.~Weiss,
+``Delay-tolerant network architecture,''
+\textit{IETF RFC 4838}, Apr. 2007.
+ 
+\bibitem{vahdat2000epidemic}
+A.~Vahdat and D.~Becker,
+``Epidemic routing for partially connected ad hoc networks,''
+Duke Univ., Durham, NC, USA,
+Tech. Rep. CS-2000-06, Apr. 2000.
+ 
+\bibitem{spyropoulos2005spray}
+T.~Spyropoulos, K.~Psounis, and C.~S. Raghavendra,
+``Spray and wait: An efficient routing scheme for intermittently
+connected mobile networks,''
+in \textit{Proc. ACM SIGCOMM Workshop on Delay-Tolerant
+Networking (WDTN)},
+Philadelphia, PA, USA, Aug. 2005, pp.~252--259.
+ 
+\bibitem{lindgren2003prob}
+A.~Lindgren, A.~Doria, and O.~Schel\'{e}n,
+``Probabilistic routing in intermittently connected networks,''
+\textit{ACM SIGMOBILE Mobile Comput. Commun. Rev.},
+vol.~7, no.~3, pp.~19--20, Jul. 2003.
+ 
+\bibitem{varga2008omnetpp}
+A.~Varga and R.~Hornig,
+``An overview of the OMNeT++ simulation environment,''
+in \textit{Proc. 1st Int. Conf. Simulation Tools and Techniques
+for Communications, Networks and Systems (SIMUTools)},
+Marseille, France, Mar. 2008, pp.~1--10.
+ 
+\bibitem{zeng2016uav}
+Y.~Zeng, R.~Zhang, and T.~J. Lim,
+``Wireless communications with unmanned aerial vehicles:
+Opportunities and challenges,''
+\textit{IEEE Commun. Mag.}, vol.~54, no.~5,
+pp.~36--42, May 2016.
+ 
+\bibitem{mozaffari2019uav}
+M.~Mozaffari, W.~Saad, M.~Bennis, Y.-H.~Nam, and M.~Debbah,
+``A tutorial on UAVs for wireless networks: Applications,
+challenges, and open problems,''
+\textit{IEEE Commun. Surveys Tuts.}, vol.~21, no.~3,
+pp.~2334--2360, Third Quarter 2019.
+ 
+\bibitem{bettstetter2004mobility}
+C.~Bettstetter, G.~Resta, and P.~Santi,
+``The node distribution of the random waypoint mobility model,''
+\textit{IEEE Trans. Mobile Comput.}, vol.~3, no.~3,
+pp.~257--269, Jul.--Sep. 2004.
+ 
+\bibitem{nguyen2024uavdtn}
+T.~H. Nguyen, V.~D. Nguyen, and T.~Q. Duong,
+``UAV-assisted delay-tolerant networking for post-disaster
+communications: Architecture and performance analysis,''
+\textit{IEEE Trans. Veh. Technol.}, vol.~73, no.~4,
+pp.~5812--5826, Apr. 2024.
+ 
+\bibitem{chen2024mlDTN}
+J.~Chen, X.~Wang, and L.~Zhang,
+``Machine learning-enhanced routing for delay tolerant networks
+in dynamic topology environments,''
+\textit{IEEE Internet Things J.}, vol.~11, no.~8,
+pp.~14203--14215, Apr. 2024.
+ 
+\bibitem{li2024drone}
+Y.~Li, H.~Zhao, and W.~Chen,
+``Energy-efficient drone relay scheduling for opportunistic
+message delivery in disconnected wireless networks,''
+\textit{IEEE Wireless Commun. Lett.}, vol.~13, no.~2,
+pp.~412--416, Feb. 2024.
+ 
+\end{thebibliography}
+ 
+\vspace{22cm}
+ 
+\noindent\textcolor{iiucblue}{\rule{\linewidth}{0.6pt}}
+\begin{center}
+{\small \textit{Department of Computer Science \& Engineering, IIUC}
+\quad $\bullet$ \quad
+\textit{CSE-3634: Computer Networks Lab}}
+\end{center}
+ 
+\endgroup
+ 
+\end{document}
