@@ -197,18 +197,21 @@ DroneMove& DroneMove::operator=(const DroneMove& other)
 void DroneMove::copy(const DroneMove& other)
 {
     this->droneId = other.droneId;
+    this->altitude = other.altitude;
 }
 
 void DroneMove::parsimPack(omnetpp::cCommBuffer *b) const
 {
     ::omnetpp::cMessage::parsimPack(b);
     doParsimPacking(b,this->droneId);
+    doParsimPacking(b,this->altitude);
 }
 
 void DroneMove::parsimUnpack(omnetpp::cCommBuffer *b)
 {
     ::omnetpp::cMessage::parsimUnpack(b);
     doParsimUnpacking(b,this->droneId);
+    doParsimUnpacking(b,this->altitude);
 }
 
 int DroneMove::getDroneId() const
@@ -221,12 +224,23 @@ void DroneMove::setDroneId(int droneId)
     this->droneId = droneId;
 }
 
+int DroneMove::getAltitude() const
+{
+    return this->altitude;
+}
+
+void DroneMove::setAltitude(int altitude)
+{
+    this->altitude = altitude;
+}
+
 class DroneMoveDescriptor : public omnetpp::cClassDescriptor
 {
   private:
     mutable const char **propertyNames;
     enum FieldConstants {
         FIELD_droneId,
+        FIELD_altitude,
     };
   public:
     DroneMoveDescriptor();
@@ -308,7 +322,7 @@ void DroneMoveDescriptor::setValueAsString(omnetpp::any_ptr object, const char *
 int DroneMoveDescriptor::getFieldCount() const
 {
     omnetpp::cClassDescriptor *base = getBaseClassDescriptor();
-    return base ? 1+base->getFieldCount() : 1;
+    return base ? 2+base->getFieldCount() : 2;
 }
 
 unsigned int DroneMoveDescriptor::getFieldTypeFlags(int field) const
@@ -321,8 +335,9 @@ unsigned int DroneMoveDescriptor::getFieldTypeFlags(int field) const
     }
     static unsigned int fieldTypeFlags[] = {
         FD_ISEDITABLE,    // FIELD_droneId
+        FD_ISEDITABLE,    // FIELD_altitude
     };
-    return (field >= 0 && field < 1) ? fieldTypeFlags[field] : 0;
+    return (field >= 0 && field < 2) ? fieldTypeFlags[field] : 0;
 }
 
 const char *DroneMoveDescriptor::getFieldName(int field) const
@@ -335,8 +350,9 @@ const char *DroneMoveDescriptor::getFieldName(int field) const
     }
     static const char *fieldNames[] = {
         "droneId",
+        "altitude",
     };
-    return (field >= 0 && field < 1) ? fieldNames[field] : nullptr;
+    return (field >= 0 && field < 2) ? fieldNames[field] : nullptr;
 }
 
 int DroneMoveDescriptor::findField(const char *fieldName) const
@@ -344,6 +360,7 @@ int DroneMoveDescriptor::findField(const char *fieldName) const
     omnetpp::cClassDescriptor *base = getBaseClassDescriptor();
     int baseIndex = base ? base->getFieldCount() : 0;
     if (strcmp(fieldName, "droneId") == 0) return baseIndex + 0;
+    if (strcmp(fieldName, "altitude") == 0) return baseIndex + 1;
     return base ? base->findField(fieldName) : -1;
 }
 
@@ -357,8 +374,9 @@ const char *DroneMoveDescriptor::getFieldTypeString(int field) const
     }
     static const char *fieldTypeStrings[] = {
         "int",    // FIELD_droneId
+        "int",    // FIELD_altitude
     };
-    return (field >= 0 && field < 1) ? fieldTypeStrings[field] : nullptr;
+    return (field >= 0 && field < 2) ? fieldTypeStrings[field] : nullptr;
 }
 
 const char **DroneMoveDescriptor::getFieldPropertyNames(int field) const
@@ -442,6 +460,7 @@ std::string DroneMoveDescriptor::getFieldValueAsString(omnetpp::any_ptr object, 
     DroneMove *pp = omnetpp::fromAnyPtr<DroneMove>(object); (void)pp;
     switch (field) {
         case FIELD_droneId: return long2string(pp->getDroneId());
+        case FIELD_altitude: return long2string(pp->getAltitude());
         default: return "";
     }
 }
@@ -459,6 +478,7 @@ void DroneMoveDescriptor::setFieldValueAsString(omnetpp::any_ptr object, int fie
     DroneMove *pp = omnetpp::fromAnyPtr<DroneMove>(object); (void)pp;
     switch (field) {
         case FIELD_droneId: pp->setDroneId(string2long(value)); break;
+        case FIELD_altitude: pp->setAltitude(string2long(value)); break;
         default: throw omnetpp::cRuntimeError("Cannot set field %d of class 'DroneMove'", field);
     }
 }
@@ -474,6 +494,7 @@ omnetpp::cValue DroneMoveDescriptor::getFieldValue(omnetpp::any_ptr object, int 
     DroneMove *pp = omnetpp::fromAnyPtr<DroneMove>(object); (void)pp;
     switch (field) {
         case FIELD_droneId: return pp->getDroneId();
+        case FIELD_altitude: return pp->getAltitude();
         default: throw omnetpp::cRuntimeError("Cannot return field %d of class 'DroneMove' as cValue -- field index out of range?", field);
     }
 }
@@ -491,6 +512,7 @@ void DroneMoveDescriptor::setFieldValue(omnetpp::any_ptr object, int field, int 
     DroneMove *pp = omnetpp::fromAnyPtr<DroneMove>(object); (void)pp;
     switch (field) {
         case FIELD_droneId: pp->setDroneId(omnetpp::checked_int_cast<int>(value.intValue())); break;
+        case FIELD_altitude: pp->setAltitude(omnetpp::checked_int_cast<int>(value.intValue())); break;
         default: throw omnetpp::cRuntimeError("Cannot set field %d of class 'DroneMove'", field);
     }
 }

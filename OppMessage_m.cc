@@ -206,6 +206,9 @@ void OppMessage::copy(const OppMessage& other)
     this->priority = other.priority;
     this->ttl = other.ttl;
     this->sprayCopies = other.sprayCopies;
+    this->msgType = other.msgType;
+    this->srcPosX = other.srcPosX;
+    this->srcPosY = other.srcPosY;
 }
 
 void OppMessage::parsimPack(omnetpp::cCommBuffer *b) const
@@ -221,6 +224,9 @@ void OppMessage::parsimPack(omnetpp::cCommBuffer *b) const
     doParsimPacking(b,this->priority);
     doParsimPacking(b,this->ttl);
     doParsimPacking(b,this->sprayCopies);
+    doParsimPacking(b,this->msgType);
+    doParsimPacking(b,this->srcPosX);
+    doParsimPacking(b,this->srcPosY);
 }
 
 void OppMessage::parsimUnpack(omnetpp::cCommBuffer *b)
@@ -236,6 +242,9 @@ void OppMessage::parsimUnpack(omnetpp::cCommBuffer *b)
     doParsimUnpacking(b,this->priority);
     doParsimUnpacking(b,this->ttl);
     doParsimUnpacking(b,this->sprayCopies);
+    doParsimUnpacking(b,this->msgType);
+    doParsimUnpacking(b,this->srcPosX);
+    doParsimUnpacking(b,this->srcPosY);
 }
 
 int OppMessage::getMsgId() const
@@ -338,6 +347,36 @@ void OppMessage::setSprayCopies(int sprayCopies)
     this->sprayCopies = sprayCopies;
 }
 
+int OppMessage::getMsgType() const
+{
+    return this->msgType;
+}
+
+void OppMessage::setMsgType(int msgType)
+{
+    this->msgType = msgType;
+}
+
+double OppMessage::getSrcPosX() const
+{
+    return this->srcPosX;
+}
+
+void OppMessage::setSrcPosX(double srcPosX)
+{
+    this->srcPosX = srcPosX;
+}
+
+double OppMessage::getSrcPosY() const
+{
+    return this->srcPosY;
+}
+
+void OppMessage::setSrcPosY(double srcPosY)
+{
+    this->srcPosY = srcPosY;
+}
+
 class OppMessageDescriptor : public omnetpp::cClassDescriptor
 {
   private:
@@ -353,6 +392,9 @@ class OppMessageDescriptor : public omnetpp::cClassDescriptor
         FIELD_priority,
         FIELD_ttl,
         FIELD_sprayCopies,
+        FIELD_msgType,
+        FIELD_srcPosX,
+        FIELD_srcPosY,
     };
   public:
     OppMessageDescriptor();
@@ -434,7 +476,7 @@ void OppMessageDescriptor::setValueAsString(omnetpp::any_ptr object, const char 
 int OppMessageDescriptor::getFieldCount() const
 {
     omnetpp::cClassDescriptor *base = getBaseClassDescriptor();
-    return base ? 10+base->getFieldCount() : 10;
+    return base ? 13+base->getFieldCount() : 13;
 }
 
 unsigned int OppMessageDescriptor::getFieldTypeFlags(int field) const
@@ -456,8 +498,11 @@ unsigned int OppMessageDescriptor::getFieldTypeFlags(int field) const
         FD_ISEDITABLE,    // FIELD_priority
         FD_ISEDITABLE,    // FIELD_ttl
         FD_ISEDITABLE,    // FIELD_sprayCopies
+        FD_ISEDITABLE,    // FIELD_msgType
+        FD_ISEDITABLE,    // FIELD_srcPosX
+        FD_ISEDITABLE,    // FIELD_srcPosY
     };
-    return (field >= 0 && field < 10) ? fieldTypeFlags[field] : 0;
+    return (field >= 0 && field < 13) ? fieldTypeFlags[field] : 0;
 }
 
 const char *OppMessageDescriptor::getFieldName(int field) const
@@ -479,8 +524,11 @@ const char *OppMessageDescriptor::getFieldName(int field) const
         "priority",
         "ttl",
         "sprayCopies",
+        "msgType",
+        "srcPosX",
+        "srcPosY",
     };
-    return (field >= 0 && field < 10) ? fieldNames[field] : nullptr;
+    return (field >= 0 && field < 13) ? fieldNames[field] : nullptr;
 }
 
 int OppMessageDescriptor::findField(const char *fieldName) const
@@ -497,6 +545,9 @@ int OppMessageDescriptor::findField(const char *fieldName) const
     if (strcmp(fieldName, "priority") == 0) return baseIndex + 7;
     if (strcmp(fieldName, "ttl") == 0) return baseIndex + 8;
     if (strcmp(fieldName, "sprayCopies") == 0) return baseIndex + 9;
+    if (strcmp(fieldName, "msgType") == 0) return baseIndex + 10;
+    if (strcmp(fieldName, "srcPosX") == 0) return baseIndex + 11;
+    if (strcmp(fieldName, "srcPosY") == 0) return baseIndex + 12;
     return base ? base->findField(fieldName) : -1;
 }
 
@@ -519,8 +570,11 @@ const char *OppMessageDescriptor::getFieldTypeString(int field) const
         "int",    // FIELD_priority
         "int",    // FIELD_ttl
         "int",    // FIELD_sprayCopies
+        "int",    // FIELD_msgType
+        "double",    // FIELD_srcPosX
+        "double",    // FIELD_srcPosY
     };
-    return (field >= 0 && field < 10) ? fieldTypeStrings[field] : nullptr;
+    return (field >= 0 && field < 13) ? fieldTypeStrings[field] : nullptr;
 }
 
 const char **OppMessageDescriptor::getFieldPropertyNames(int field) const
@@ -613,6 +667,9 @@ std::string OppMessageDescriptor::getFieldValueAsString(omnetpp::any_ptr object,
         case FIELD_priority: return long2string(pp->getPriority());
         case FIELD_ttl: return long2string(pp->getTtl());
         case FIELD_sprayCopies: return long2string(pp->getSprayCopies());
+        case FIELD_msgType: return long2string(pp->getMsgType());
+        case FIELD_srcPosX: return double2string(pp->getSrcPosX());
+        case FIELD_srcPosY: return double2string(pp->getSrcPosY());
         default: return "";
     }
 }
@@ -639,6 +696,9 @@ void OppMessageDescriptor::setFieldValueAsString(omnetpp::any_ptr object, int fi
         case FIELD_priority: pp->setPriority(string2long(value)); break;
         case FIELD_ttl: pp->setTtl(string2long(value)); break;
         case FIELD_sprayCopies: pp->setSprayCopies(string2long(value)); break;
+        case FIELD_msgType: pp->setMsgType(string2long(value)); break;
+        case FIELD_srcPosX: pp->setSrcPosX(string2double(value)); break;
+        case FIELD_srcPosY: pp->setSrcPosY(string2double(value)); break;
         default: throw omnetpp::cRuntimeError("Cannot set field %d of class 'OppMessage'", field);
     }
 }
@@ -663,6 +723,9 @@ omnetpp::cValue OppMessageDescriptor::getFieldValue(omnetpp::any_ptr object, int
         case FIELD_priority: return pp->getPriority();
         case FIELD_ttl: return pp->getTtl();
         case FIELD_sprayCopies: return pp->getSprayCopies();
+        case FIELD_msgType: return pp->getMsgType();
+        case FIELD_srcPosX: return pp->getSrcPosX();
+        case FIELD_srcPosY: return pp->getSrcPosY();
         default: throw omnetpp::cRuntimeError("Cannot return field %d of class 'OppMessage' as cValue -- field index out of range?", field);
     }
 }
@@ -689,6 +752,9 @@ void OppMessageDescriptor::setFieldValue(omnetpp::any_ptr object, int field, int
         case FIELD_priority: pp->setPriority(omnetpp::checked_int_cast<int>(value.intValue())); break;
         case FIELD_ttl: pp->setTtl(omnetpp::checked_int_cast<int>(value.intValue())); break;
         case FIELD_sprayCopies: pp->setSprayCopies(omnetpp::checked_int_cast<int>(value.intValue())); break;
+        case FIELD_msgType: pp->setMsgType(omnetpp::checked_int_cast<int>(value.intValue())); break;
+        case FIELD_srcPosX: pp->setSrcPosX(value.doubleValue()); break;
+        case FIELD_srcPosY: pp->setSrcPosY(value.doubleValue()); break;
         default: throw omnetpp::cRuntimeError("Cannot set field %d of class 'OppMessage'", field);
     }
 }

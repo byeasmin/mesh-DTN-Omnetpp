@@ -23,6 +23,7 @@ class DroneMove;
  * message DroneMove
  * {
  *     int droneId = -1;
+ *     int altitude = 1;      // 0=LOW(50m), 1=MEDIUM(100m), 2=HIGH(200m)
  * }
  * </pre>
  */
@@ -30,6 +31,7 @@ class DroneMove : public ::omnetpp::cMessage
 {
   protected:
     int droneId = -1;
+    int altitude = 1;
 
   private:
     void copy(const DroneMove& other);
@@ -48,6 +50,9 @@ class DroneMove : public ::omnetpp::cMessage
 
     virtual int getDroneId() const;
     virtual void setDroneId(int droneId);
+
+    virtual int getAltitude() const;
+    virtual void setAltitude(int altitude);
 };
 
 inline void doParsimPacking(omnetpp::cCommBuffer *b, const DroneMove& obj) {obj.parsimPack(b);}

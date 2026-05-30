@@ -29,9 +29,12 @@ class OppMessage;
  *     int maxHops = 20;
  *     double createTime = 0;
  *     bool isEmergency = false;
- *     int priority = 1;
+ *     int priority = 1;        // 1=LOW, 2=NORMAL, 3=EMERGENCY
  *     int ttl = 300;
  *     int sprayCopies = 6;
+ *     int msgType = 0;        // 0=NORMAL, 1=SOS, 2=MEDICAL, 3=RESCUE
+ *     double srcPosX = 0;        // source position for geographic routing
+ *     double srcPosY = 0;
  * }
  * </pre>
  */
@@ -48,6 +51,9 @@ class OppMessage : public ::omnetpp::cPacket
     int priority = 1;
     int ttl = 300;
     int sprayCopies = 6;
+    int msgType = 0;
+    double srcPosX = 0;
+    double srcPosY = 0;
 
   private:
     void copy(const OppMessage& other);
@@ -93,6 +99,15 @@ class OppMessage : public ::omnetpp::cPacket
 
     virtual int getSprayCopies() const;
     virtual void setSprayCopies(int sprayCopies);
+
+    virtual int getMsgType() const;
+    virtual void setMsgType(int msgType);
+
+    virtual double getSrcPosX() const;
+    virtual void setSrcPosX(double srcPosX);
+
+    virtual double getSrcPosY() const;
+    virtual void setSrcPosY(double srcPosY);
 };
 
 inline void doParsimPacking(omnetpp::cCommBuffer *b, const OppMessage& obj) {obj.parsimPack(b);}

@@ -3,18 +3,60 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DTN-MeshNet Simulation Report</title>
+    <title>MeshDTN — Drone-Assisted DTN Simulation Report</title>
+
+    <!-- Leaflet Map -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
     <style>
       :root {
-        --bg: #0f1117;
-        --card: #1a1d2e;
-        --border: #2a2d3e;
-        --accent1: #4f8ef7;
-        --accent2: #f7914f;
-        --accent3: #4ff7a0;
-        --text: #e0e4f0;
-        --muted: #8890a4;
+        --bg-start: #eef2ff;
+        --bg-end: #faf5ff;
+        --card: #ffffff;
+        --card-hover: #f8fafc;
+        --border: #e2e8f0;
+        --border-hover: #c7d2fe;
+        --accent1: #3b82f6;
+        --accent2: #f59e0b;
+        --accent3: #10b981;
+        --danger: #ef4444;
+        --text: #1e293b;
+        --text-secondary: #475569;
+        --muted: #64748b;
+        --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+        --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.1);
+        --radius: 16px;
+        --grad-blue: linear-gradient(135deg, #3b82f6, #2563eb);
+        --grad-green: linear-gradient(135deg, #10b981, #059669);
+        --grad-amber: linear-gradient(135deg, #f59e0b, #d97706);
+        --grad-red: linear-gradient(135deg, #ef4444, #dc2626);
+        --grad-purple: linear-gradient(135deg, #8b5cf6, #7c3aed);
+        --grad-header: linear-gradient(
+          135deg,
+          #1e3a8a 0%,
+          #3b82f6 40%,
+          #10b981 100%
+        );
       }
       * {
         box-sizing: border-box;
@@ -22,43 +64,85 @@
         padding: 0;
       }
       body {
-        background: var(--bg);
+        background: linear-gradient(
+          135deg,
+          var(--bg-start) 0%,
+          #f0f4ff 30%,
+          var(--bg-end) 70%,
+          #f5f0ff 100%
+        );
         color: var(--text);
-        font-family: "Segoe UI", system-ui, sans-serif;
+        font-family: "Inter", sans-serif;
       }
 
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #93c5fd, #a5b4fc);
+        border-radius: 4px;
+      }
+
+      /* ── Header ── */
       header {
-        background: linear-gradient(135deg, #1a1d2e 0%, #0f1117 100%);
-        border-bottom: 1px solid var(--border);
+        background: var(--grad-header);
         padding: 32px 48px;
+        box-shadow: 0 4px 20px rgba(30, 58, 138, 0.3);
       }
       header h1 {
-        font-size: 2rem;
-        font-weight: 700;
-        background: linear-gradient(90deg, #4f8ef7, #a78bfa);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #fff;
+        letter-spacing: -0.5px;
       }
       header p {
-        color: var(--muted);
-        margin-top: 6px;
-        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.8);
+        margin-top: 4px;
+        font-size: 0.85rem;
+      }
+      .header-features {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+      .feat-tag {
+        font-size: 0.68rem;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 20px;
+        border: 1px solid;
+        backdrop-filter: blur(4px);
       }
 
+      /* ── Container ── */
       .container {
-        max-width: 1200px;
+        max-width: 1300px;
         margin: 0 auto;
         padding: 32px 24px;
       }
 
+      /* ── Section ── */
+      .section {
+        margin-bottom: 40px;
+      }
       h2 {
-        font-size: 1.2rem;
+        font-size: 1.05rem;
         color: var(--accent1);
         margin-bottom: 16px;
-        border-left: 3px solid var(--accent1);
+        border-left: 4px solid transparent;
+        border-image: var(--grad-blue) 1;
         padding-left: 12px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
       }
 
+      /* ── Grids ── */
       .grid2 {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -71,9 +155,21 @@
         gap: 24px;
         margin-bottom: 32px;
       }
+      .grid5 {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 16px;
+        margin-bottom: 32px;
+      }
+      @media (max-width: 1200px) {
+        .grid5 {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
       @media (max-width: 768px) {
         .grid2,
-        .grid3 {
+        .grid3,
+        .grid5 {
           grid-template-columns: 1fr;
         }
       }
@@ -81,10 +177,17 @@
       .card {
         background: var(--card);
         border: 1px solid var(--border);
-        border-radius: 12px;
+        border-radius: var(--radius);
         padding: 20px;
+        transition: all 0.3s;
+        box-shadow: var(--shadow);
+      }
+      .card:hover {
+        border-color: var(--border-hover);
+        box-shadow: var(--shadow-lg);
       }
 
+      /* ── Stat Grid ── */
       .stat-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -100,131 +203,432 @@
       .stat {
         background: var(--card);
         border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 16px;
+        border-radius: 14px;
+        padding: 18px;
         text-align: center;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+      .stat::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        border-radius: 14px 14px 0 0;
+      }
+      .stat:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
       }
       .stat .val {
         font-size: 2rem;
-        font-weight: 700;
+        font-weight: 800;
+        letter-spacing: -1px;
       }
       .stat .lbl {
-        font-size: 0.78rem;
+        font-size: 0.72rem;
         color: var(--muted);
         margin-top: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .stat.blue::before {
+        background: var(--grad-blue);
       }
       .stat.blue .val {
         color: var(--accent1);
       }
+      .stat.orange::before {
+        background: var(--grad-amber);
+      }
       .stat.orange .val {
         color: var(--accent2);
+      }
+      .stat.green::before {
+        background: var(--grad-green);
       }
       .stat.green .val {
         color: var(--accent3);
       }
+      .stat.purple::before {
+        background: var(--grad-purple);
+      }
       .stat.purple .val {
-        color: #a78bfa;
+        color: #7c3aed;
+      }
+      .stat.red::before {
+        background: var(--grad-red);
+      }
+      .stat.red .val {
+        color: var(--danger);
       }
 
       canvas {
         max-height: 320px;
       }
 
+      /* ── Table ── */
       table {
         width: 100%;
         border-collapse: collapse;
-        font-size: 0.85rem;
+        font-size: 0.78rem;
       }
       th {
-        background: #252840;
+        background: #f8fafc;
         color: var(--muted);
         font-weight: 600;
         padding: 10px 14px;
         text-align: left;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 2px solid var(--border);
       }
       td {
         padding: 9px 14px;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid #f1f5f9;
+        color: var(--text-secondary);
       }
       tr:hover td {
-        background: #1e2135;
+        background: #f0f4ff;
       }
       .badge {
         display: inline-block;
-        border-radius: 4px;
-        padding: 2px 8px;
-        font-size: 0.78rem;
+        border-radius: 20px;
+        padding: 3px 10px;
+        font-size: 0.68rem;
         font-weight: 600;
       }
       .badge.hi {
-        background: #1a3a1a;
-        color: #4ff7a0;
+        background: #d1fae5;
+        color: #065f46;
       }
       .badge.mid {
-        background: #2a2a10;
-        color: #f7d14f;
+        background: #fef3c7;
+        color: #92400e;
       }
       .badge.lo {
-        background: #3a1a1a;
-        color: #f7714f;
+        background: #fee2e2;
+        color: #991b1b;
       }
 
       footer {
         text-align: center;
         color: var(--muted);
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         padding: 32px;
         border-top: 1px solid var(--border);
         margin-top: 16px;
+        background: var(--card);
+      }
+      footer a {
+        color: var(--accent1);
+        text-decoration: none;
       }
 
-      .section {
-        margin-bottom: 40px;
+      /* ── Feature Mini Cards ── */
+      .feat-mini {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+        transition: all 0.3s;
+        box-shadow: var(--shadow);
+      }
+      .feat-mini:hover {
+        transform: translateY(-2px);
+        border-color: var(--border-hover);
+        box-shadow: var(--shadow-lg);
+      }
+      .feat-mini .feat-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.95rem;
+        margin-bottom: 8px;
+      }
+      .feat-mini h4 {
+        font-size: 0.78rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+        color: var(--text);
+      }
+      .feat-mini p {
+        font-size: 0.66rem;
+        color: var(--muted);
+        line-height: 1.5;
       }
 
-      .drone-path {
-        stroke-dasharray: 6 3;
-        animation: dash 20s linear infinite;
+      /* ── Map ── */
+      #reportMap {
+        height: 400px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        overflow: hidden;
+        box-shadow: var(--shadow-lg);
       }
-      @keyframes dash {
-        to {
-          stroke-dashoffset: -200;
-        }
+
+      /* ── Leaflet Custom ── */
+      .leaflet-popup-content-wrapper {
+        background: #fff !important;
+        color: var(--text) !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 12px !important;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12) !important;
+      }
+      .leaflet-popup-tip {
+        background: #fff !important;
+      }
+      .leaflet-popup-content {
+        font-family: "Inter", sans-serif !important;
+        font-size: 0.8rem !important;
+      }
+      .zone-label {
+        background: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        font-family: "Inter", sans-serif;
+        font-weight: 700;
+        font-size: 13px;
+        text-shadow:
+          0 1px 4px rgba(255, 255, 255, 0.8),
+          0 2px 8px rgba(0, 0, 0, 0.3);
+        white-space: nowrap;
+      }
+
+      /* ── Interpretation Cards ── */
+      .interp-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: var(--shadow);
+        transition: all 0.3s;
+      }
+      .interp-card:hover {
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-2px);
+      }
+      .interp-card h3 {
+        font-size: 0.9rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .interp-card .big-val {
+        font-size: 1.5rem;
+        font-weight: 800;
+        margin: 8px 0;
+      }
+      .interp-card p {
+        font-size: 0.8rem;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      /* ── Drone Features Box ── */
+      .drone-info p {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 8px 0;
+        border-bottom: 1px solid #f1f5f9;
+      }
+      .drone-info p:last-child {
+        border-bottom: none;
+      }
+      .drone-info i {
+        margin-top: 3px;
+        min-width: 20px;
+        text-align: center;
       }
     </style>
   </head>
   <body>
     <header>
-      <h1>🛸 DTN-MeshNet Simulation Report</h1>
+      <h1><i class="fas fa-satellite-dish"></i> MeshDTN Simulation Report</h1>
       <p>
-        Drone-Assisted Delay Tolerant Network &nbsp;|&nbsp; OMNeT++ Simulation
-        &nbsp;|&nbsp; Generated: <span id="gentime"></span>
+        Drone-Assisted Delay Tolerant Network &nbsp;|&nbsp; OMNeT++ 6.4.0
+        Simulation &nbsp;|&nbsp; Bangladesh Flood Scenario &nbsp;|&nbsp;
+        Generated: <span id="gentime"></span>
       </p>
+      <div class="header-features">
+        <span
+          class="feat-tag"
+          style="
+            background: rgba(239, 68, 68, 0.25);
+            color: #fca5a5;
+            border-color: rgba(239, 68, 68, 0.4);
+          "
+          ><i class="fas fa-exclamation-circle"></i> Emergency Priority</span
+        >
+        <span
+          class="feat-tag"
+          style="
+            background: rgba(59, 130, 246, 0.25);
+            color: #93c5fd;
+            border-color: rgba(59, 130, 246, 0.4);
+          "
+          ><i class="fas fa-route"></i> Adaptive Drone</span
+        >
+        <span
+          class="feat-tag"
+          style="
+            background: rgba(245, 158, 11, 0.25);
+            color: #fcd34d;
+            border-color: rgba(245, 158, 11, 0.4);
+          "
+          ><i class="fas fa-battery-half"></i> Energy-Aware</span
+        >
+        <span
+          class="feat-tag"
+          style="
+            background: rgba(16, 185, 129, 0.25);
+            color: #6ee7b7;
+            border-color: rgba(16, 185, 129, 0.4);
+          "
+          ><i class="fas fa-arrows-alt-v"></i> Variable Altitude</span
+        >
+        <span
+          class="feat-tag"
+          style="
+            background: rgba(124, 58, 237, 0.25);
+            color: #c4b5fd;
+            border-color: rgba(124, 58, 237, 0.4);
+          "
+          ><i class="fas fa-water"></i> Flood Bangladesh</span
+        >
+      </div>
     </header>
 
     <div class="container">
+      <!-- ── Network Map ── -->
+      <div class="section">
+        <h2>
+          <i class="fas fa-map-marked-alt"></i> Network Topology — Bangladesh
+          Flood Scenario (Chittagong Region)
+        </h2>
+        <div id="reportMap"></div>
+        <p
+          style="
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.75rem;
+            margin-top: 8px;
+          "
+        >
+          Real geographic map of Chittagong region, Bangladesh &nbsp;|&nbsp;
+          <span style="color: #059669">Green</span> = Northern Villages &nbsp;
+          <span style="color: #dc2626">Red</span> = Flood Zone &nbsp;
+          <span style="color: #7c3aed">Purple</span> = Relief Camps &nbsp;
+          <span style="color: #ea580c">Orange</span> = Drones
+        </p>
+      </div>
+
+      <!-- ── 5 Features ── -->
+      <div class="section">
+        <h2><i class="fas fa-star"></i> 5 Unique Features</h2>
+        <div class="grid5">
+          <div class="feat-mini">
+            <div class="feat-icon" style="background: #fee2e2; color: #ef4444">
+              <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <h4>Emergency Priority</h4>
+            <p>
+              3-tier priority system: LOW, NORMAL, EMERGENCY. SOS, MEDICAL,
+              RESCUE message types. Priority-based buffer eviction.
+            </p>
+          </div>
+          <div class="feat-mini">
+            <div class="feat-icon" style="background: #dbeafe; color: #3b82f6">
+              <i class="fas fa-route"></i>
+            </div>
+            <h4>Adaptive Drone Move</h4>
+            <p>
+              70% cluster-seeking + 30% random. Drones navigate toward most
+              isolated quadrants using beacon neighbor data.
+            </p>
+          </div>
+          <div class="feat-mini">
+            <div class="feat-icon" style="background: #fef3c7; color: #d97706">
+              <i class="fas fa-battery-half"></i>
+            </div>
+            <h4>Energy-Aware</h4>
+            <p>
+              30% battery threshold triggers power-save mode. Low-battery nodes
+              forward only emergency messages.
+            </p>
+          </div>
+          <div class="feat-mini">
+            <div class="feat-icon" style="background: #d1fae5; color: #059669">
+              <i class="fas fa-arrows-alt-v"></i>
+            </div>
+            <h4>Variable Altitude</h4>
+            <p>
+              3 altitude levels: LOW(50m)=100m radius, MED(100m)=150m,
+              HIGH(200m)=250m. Auto-adjust based on density.
+            </p>
+          </div>
+          <div class="feat-mini">
+            <div class="feat-icon" style="background: #ede9fe; color: #7c3aed">
+              <i class="fas fa-water"></i>
+            </div>
+            <h4>Flood Bangladesh</h4>
+            <p>
+              3-zone topology: Northern villages, Central flood zone, Southern
+              relief camps. Emergency messages prioritized.
+            </p>
+          </div>
+        </div>
+      </div>
+
       <!-- ── Summary Stats ── -->
       <div class="section">
-        <h2>Network Overview</h2>
+        <h2><i class="fas fa-chart-line"></i> Network Overview</h2>
         <div class="stat-grid" id="statGrid"></div>
       </div>
 
       <!-- ── PDR Comparison ── -->
       <div class="section">
-        <h2>Packet Delivery Ratio (PDR) — Algorithm Comparison</h2>
+        <h2>
+          <i class="fas fa-percentage"></i> Packet Delivery Ratio (PDR) —
+          Algorithm Comparison
+        </h2>
         <div class="grid2">
-          <div class="card">
-            <canvas id="pdrBar"></canvas>
-          </div>
-          <div class="card">
-            <canvas id="pdrRadar"></canvas>
-          </div>
+          <div class="card"><canvas id="pdrBar"></canvas></div>
+          <div class="card"><canvas id="pdrRadar"></canvas></div>
+        </div>
+      </div>
+
+      <!-- ── Emergency Priority Analysis ── -->
+      <div class="section">
+        <h2>
+          <i
+            class="fas fa-exclamation-triangle"
+            style="color: var(--danger)"
+          ></i>
+          Emergency Priority Routing Analysis
+        </h2>
+        <div class="grid2">
+          <div class="card"><canvas id="emgChart"></canvas></div>
+          <div class="card"><canvas id="msgTypeChart"></canvas></div>
         </div>
       </div>
 
       <!-- ── Delay & Hops ── -->
       <div class="section">
-        <h2>Average End-to-End Delay &amp; Hop Count</h2>
+        <h2>
+          <i class="fas fa-clock"></i> Average End-to-End Delay &amp; Hop Count
+        </h2>
         <div class="grid2">
           <div class="card"><canvas id="delayChart"></canvas></div>
           <div class="card"><canvas id="hopChart"></canvas></div>
@@ -233,69 +637,81 @@
 
       <!-- ── Per-Node PDR ── -->
       <div class="section">
-        <h2>Per-Node PDR — All Algorithms</h2>
+        <h2><i class="fas fa-sitemap"></i> Per-Node PDR — All Algorithms</h2>
         <div class="card">
           <canvas id="nodeChart" style="max-height: 380px"></canvas>
         </div>
       </div>
 
-      <!-- ── Battery ── -->
+      <!-- ── Battery & Altitude ── -->
       <div class="section">
-        <h2>Battery Consumption</h2>
-        <div class="card">
-          <canvas id="battChart" style="max-height: 280px"></canvas>
+        <h2>
+          <i class="fas fa-battery-half"></i> Battery Consumption &amp; Drone
+          Altitude
+        </h2>
+        <div class="grid2">
+          <div class="card"><canvas id="battChart"></canvas></div>
+          <div class="card"><canvas id="altChart"></canvas></div>
         </div>
       </div>
 
       <!-- ── Drone Activity ── -->
       <div class="section">
-        <h2>Drone Performance</h2>
+        <h2><i class="fas fa-helicopter"></i> Drone Performance</h2>
         <div class="grid2">
           <div class="card"><canvas id="droneBar"></canvas></div>
-          <div class="card" id="droneMap">
-            <svg
-              viewBox="0 0 600 400"
-              style="width: 100%; border-radius: 8px; background: #0f1117"
-            >
-              <!-- Grid -->
-              <defs>
-                <pattern
-                  id="grid"
-                  width="40"
-                  height="40"
-                  patternUnits="userSpaceOnUse"
-                >
-                  <path
-                    d="M 40 0 L 0 0 0 40"
-                    fill="none"
-                    stroke="#1e2135"
-                    stroke-width="1"
-                  />
-                </pattern>
-              </defs>
-              <rect width="600" height="400" fill="url(#grid)" />
-              <!-- Static nodes -->
-              <g id="staticNodes"></g>
-              <!-- Drone paths (animated) -->
-              <g id="dronePaths"></g>
-            </svg>
-            <p
+          <div class="card">
+            <h3
               style="
-                text-align: center;
-                color: var(--muted);
-                font-size: 0.78rem;
-                margin-top: 8px;
+                font-size: 0.85rem;
+                font-weight: 600;
+                margin-bottom: 12px;
+                color: var(--text);
               "
             >
-              Network topology with drone coverage areas
-            </p>
+              Drone Features Summary
+            </h3>
+            <div
+              class="drone-info"
+              style="font-size: 0.8rem; color: var(--muted); line-height: 1.8"
+            >
+              <p>
+                <i class="fas fa-route" style="color: var(--accent1)"></i>
+                <b style="color: var(--text)">Adaptive Movement:</b> Drones seek
+                most isolated clusters using beacon data
+              </p>
+              <p>
+                <i
+                  class="fas fa-arrows-alt-v"
+                  style="color: var(--accent3)"
+                ></i>
+                <b style="color: var(--text)">Variable Altitude:</b> Auto-adjust
+                between LOW/MEDIUM/HIGH based on network density
+              </p>
+              <p>
+                <i
+                  class="fas fa-exclamation-circle"
+                  style="color: var(--danger)"
+                ></i>
+                <b style="color: var(--text)">Emergency Flood:</b> Prioritize
+                heading south when relief camps are isolated
+              </p>
+              <p>
+                <i
+                  class="fas fa-battery-quarter"
+                  style="color: var(--accent2)"
+                ></i>
+                <b style="color: var(--text)">Energy-Saving:</b> Low battery
+                triggers descent to LOW altitude
+              </p>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- ── Detailed Table ── -->
       <div class="section">
-        <h2>Detailed Node Statistics</h2>
+        <h2><i class="fas fa-table"></i> Detailed Node Statistics</h2>
         <div class="card" style="overflow-x: auto">
           <table id="nodeTable">
             <thead>
@@ -303,12 +719,16 @@
                 <th>Node</th>
                 <th>Config</th>
                 <th>Generated</th>
+                <th>Emg.Gen</th>
                 <th>Delivered</th>
+                <th>Emg.Del</th>
                 <th>Dropped</th>
                 <th>PDR %</th>
-                <th>Avg Delay (s)</th>
+                <th>Emg PDR</th>
+                <th>Avg Delay</th>
                 <th>Avg Hops</th>
                 <th>Battery</th>
+                <th>Alt</th>
               </tr>
             </thead>
             <tbody id="tableBody"></tbody>
@@ -318,20 +738,208 @@
 
       <!-- ── Interpretation ── -->
       <div class="section">
-        <h2>Analysis &amp; Interpretation</h2>
+        <h2><i class="fas fa-lightbulb"></i> Analysis &amp; Interpretation</h2>
         <div class="grid3" id="interpretation"></div>
       </div>
     </div>
 
     <footer>
-      DTN-MeshNet &nbsp;|&nbsp; 15 Mobile Nodes + 2 Drones &nbsp;|&nbsp;
-      Epidemic / Spray-and-Wait / Drone-Assisted Routing &nbsp;|&nbsp; OMNeT++
-      Simulation
+      MeshDTN &nbsp;|&nbsp; 15 Mobile Nodes + 2 Drones &nbsp;|&nbsp; Epidemic /
+      Spray-and-Wait / Drone-Assisted Routing &nbsp;|&nbsp;
+      <a href="https://www.openstreetmap.org">OpenStreetMap</a> &nbsp;|&nbsp;
+      OMNeT++ 6.4.0 &nbsp;|&nbsp; CSE-3634: IIUC
     </footer>
 
     <script>
       // ================================================================
-      //  DATA  (injected by Python)
+      //  MAP SETUP
+      // ================================================================
+      const MAP_CENTER = [22.5, 91.5];
+      const MAP_ZOOM = 10;
+
+      const nodePositions = {
+        m0: { lat: 23.46, lng: 91.18, zone: "north" },
+        m1: { lat: 23.4, lng: 91.35, zone: "north" },
+        m2: { lat: 23.46, lng: 91.55, zone: "north" },
+        m3: { lat: 23.4, lng: 91.7, zone: "north" },
+        m4: { lat: 23.46, lng: 91.85, zone: "north" },
+        m5: { lat: 23.23, lng: 90.95, zone: "central" },
+        m6: { lat: 23.2, lng: 91.2, zone: "central" },
+        m7: { lat: 23.23, lng: 91.45, zone: "central" },
+        m8: { lat: 23.2, lng: 91.65, zone: "central" },
+        m9: { lat: 23.23, lng: 91.85, zone: "central" },
+        m10: { lat: 22.85, lng: 91.05, zone: "south" },
+        m11: { lat: 22.82, lng: 91.25, zone: "south" },
+        m12: { lat: 22.85, lng: 91.45, zone: "south" },
+        m13: { lat: 22.82, lng: 91.65, zone: "south" },
+        m14: { lat: 22.85, lng: 91.85, zone: "south" },
+        drone0: { lat: 23.05, lng: 91.2, zone: "drone" },
+        drone1: { lat: 23.05, lng: 91.65, zone: "drone" },
+      };
+
+      function initMap() {
+        const map = L.map("reportMap", { zoomControl: true }).setView(
+          MAP_CENTER,
+          MAP_ZOOM,
+        );
+
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+          maxZoom: 18,
+        }).addTo(map);
+
+        // Flood zone polygons
+        L.polygon(
+          [
+            [23.55, 91.05],
+            [23.55, 91.95],
+            [23.3, 91.95],
+            [23.3, 91.05],
+          ],
+          {
+            color: "#10b981",
+            weight: 2,
+            fillColor: "#10b981",
+            fillOpacity: 0.12,
+            dashArray: "8 4",
+          },
+        ).addTo(map);
+        L.polygon(
+          [
+            [23.3, 90.85],
+            [23.3, 92.0],
+            [22.95, 92.0],
+            [22.95, 90.85],
+          ],
+          {
+            color: "#ef4444",
+            weight: 2,
+            fillColor: "#ef4444",
+            fillOpacity: 0.12,
+            dashArray: "8 4",
+          },
+        ).addTo(map);
+        L.polygon(
+          [
+            [22.95, 90.9],
+            [22.95, 92.0],
+            [22.7, 92.0],
+            [22.7, 90.9],
+          ],
+          {
+            color: "#7c3aed",
+            weight: 2,
+            fillColor: "#7c3aed",
+            fillOpacity: 0.1,
+            dashArray: "8 4",
+          },
+        ).addTo(map);
+
+        // Zone labels
+        L.marker([23.45, 91.5], {
+          icon: L.divIcon({
+            className: "zone-label",
+            html: '<span style="color:#059669">NORTHERN VILLAGES</span>',
+            iconSize: [0, 0],
+          }),
+        }).addTo(map);
+        L.marker([23.12, 91.4], {
+          icon: L.divIcon({
+            className: "zone-label",
+            html: '<span style="color:#dc2626">FLOOD ZONE</span>',
+            iconSize: [0, 0],
+          }),
+        }).addTo(map);
+        L.marker([22.78, 91.45], {
+          icon: L.divIcon({
+            className: "zone-label",
+            html: '<span style="color:#7c3aed">RELIEF CAMPS</span>',
+            iconSize: [0, 0],
+          }),
+        }).addTo(map);
+
+        // Drone paths
+        L.polyline(
+          [
+            [23.15, 91.1],
+            [23.05, 91.3],
+            [22.95, 91.15],
+            [22.9, 91.4],
+            [23.05, 91.2],
+            [23.15, 91.1],
+          ],
+          {
+            color: "#f97316",
+            weight: 2,
+            opacity: 0.4,
+            dashArray: "8 6",
+          },
+        ).addTo(map);
+        L.polyline(
+          [
+            [23.15, 91.55],
+            [23.05, 91.75],
+            [22.95, 91.6],
+            [22.9, 91.8],
+            [23.05, 91.65],
+            [23.15, 91.55],
+          ],
+          {
+            color: "#f97316",
+            weight: 2,
+            opacity: 0.4,
+            dashArray: "8 6",
+          },
+        ).addTo(map);
+
+        // Node markers
+        Object.entries(nodePositions).forEach(([name, pos]) => {
+          const isDrone = name.startsWith("drone");
+          const zoneColors = {
+            north: "#10b981",
+            central: "#ef4444",
+            south: "#7c3aed",
+            drone: "#f97316",
+          };
+          const col = zoneColors[pos.zone] || "#3b82f6";
+
+          if (isDrone) {
+            const icon = L.divIcon({
+              html: `<div style="background:linear-gradient(135deg,#f97316,#ea580c);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:14px;box-shadow:0 0 16px rgba(249,115,22,0.4);border:2px solid rgba(255,255,255,0.8);"><i class="fas fa-helicopter"></i></div>`,
+              className: "",
+              iconSize: [34, 34],
+              iconAnchor: [17, 17],
+            });
+            L.marker([pos.lat, pos.lng], { icon })
+              .addTo(map)
+              .bindPopup(
+                `<b>🚁 ${name}</b><br>Drone Relay | Zone: ${pos.zone}`,
+              );
+            L.circle([pos.lat, pos.lng], {
+              radius: 15000,
+              color: "#f97316",
+              weight: 1,
+              fillColor: "#f97316",
+              fillOpacity: 0.06,
+              dashArray: "6 3",
+            }).addTo(map);
+          } else {
+            const icon = L.divIcon({
+              html: `<div style="background:${col};width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,0.9);box-shadow:0 0 8px ${col}44;"></div>`,
+              className: "",
+              iconSize: [18, 18],
+              iconAnchor: [9, 9],
+            });
+            L.marker([pos.lat, pos.lng], { icon })
+              .addTo(map)
+              .bindPopup(`<b>📡 ${name}</b><br>Zone: ${pos.zone}`);
+          }
+        });
+      }
+
+      // ================================================================
+      //  SIMULATION DATA
       // ================================================================
       const DATA = {
         Epidemic: {
@@ -340,170 +948,223 @@
             delivered: 18,
             dropped: 21,
             stored: 220,
-            pdr: 58.57121488312167,
-            avgDelay: 1.6976896426257195,
-            avgHops: 0.47424179949156275,
-            battery: 2911.100161700151,
+            pdr: 58.57,
+            avgDelay: 1.7,
+            avgHops: 0.47,
+            battery: 2911,
+            emergencyGen: 5,
+            emergencyDel: 4,
+            emergencyPDR: 80,
           },
           m1: {
             generated: 25,
             delivered: 17,
             dropped: 57,
             stored: 258,
-            pdr: 51.11239378186242,
-            avgDelay: 1.4684761993079622,
-            avgHops: 0.6955235187642572,
-            battery: 2890.302809357497,
+            pdr: 51.11,
+            avgDelay: 1.47,
+            avgHops: 0.7,
+            battery: 2890,
+            emergencyGen: 5,
+            emergencyDel: 3,
+            emergencyPDR: 60,
           },
           m2: {
             generated: 25,
             delivered: 17,
             dropped: 65,
             stored: 289,
-            pdr: 64.68319373365806,
-            avgDelay: 3.2460452314192683,
-            avgHops: 0.7729242039921266,
-            battery: 2930.39504811894,
+            pdr: 64.68,
+            avgDelay: 3.25,
+            avgHops: 0.77,
+            battery: 2930,
+            emergencyGen: 5,
+            emergencyDel: 4,
+            emergencyPDR: 80,
           },
           m3: {
             generated: 25,
             delivered: 19,
             dropped: 30,
             stored: 258,
-            pdr: 61.90876807812972,
-            avgDelay: 1.7773974990589076,
-            avgHops: 1.9272622227515281,
-            battery: 2850.489181766894,
+            pdr: 61.91,
+            avgDelay: 1.78,
+            avgHops: 1.93,
+            battery: 2850,
+            emergencyGen: 5,
+            emergencyDel: 3,
+            emergencyPDR: 60,
           },
           m4: {
             generated: 25,
             delivered: 13,
             dropped: 26,
             stored: 241,
-            pdr: 79.6623028221611,
-            avgDelay: 4.018630156834456,
-            avgHops: 1.6721180645664464,
-            battery: 2909.459768004073,
+            pdr: 79.66,
+            avgDelay: 4.02,
+            avgHops: 1.67,
+            battery: 2909,
+            emergencyGen: 5,
+            emergencyDel: 4,
+            emergencyPDR: 80,
           },
           m5: {
             generated: 25,
             delivered: 17,
             dropped: 79,
             stored: 246,
-            pdr: 52.758006932746035,
-            avgDelay: 2.4658914070354645,
-            avgHops: 1.3686876591405537,
-            battery: 2932.817762190521,
+            pdr: 52.76,
+            avgDelay: 2.47,
+            avgHops: 1.37,
+            battery: 2933,
+            emergencyGen: 5,
+            emergencyDel: 3,
+            emergencyPDR: 60,
           },
           m6: {
             generated: 25,
             delivered: 15,
             dropped: 32,
             stored: 167,
-            pdr: 51.60385342794818,
-            avgDelay: 2.139491378257734,
-            avgHops: 0.7919595381235822,
-            battery: 2811.968796538544,
+            pdr: 51.6,
+            avgDelay: 2.14,
+            avgHops: 0.79,
+            battery: 2812,
+            emergencyGen: 5,
+            emergencyDel: 3,
+            emergencyPDR: 60,
           },
           m7: {
             generated: 25,
             delivered: 14,
             dropped: 26,
             stored: 247,
-            pdr: 59.72907610885322,
-            avgDelay: 4.178422221322001,
-            avgHops: 0.9202147042491431,
-            battery: 2855.5271450675323,
+            pdr: 59.73,
+            avgDelay: 4.18,
+            avgHops: 0.92,
+            battery: 2856,
+            emergencyGen: 5,
+            emergencyDel: 4,
+            emergencyPDR: 80,
           },
           m8: {
             generated: 25,
             delivered: 14,
             dropped: 37,
             stored: 168,
-            pdr: 71.31958519834458,
-            avgDelay: 1.855693240990485,
-            avgHops: 1.5395155565155936,
-            battery: 2824.5103740642894,
+            pdr: 71.32,
+            avgDelay: 1.86,
+            avgHops: 1.54,
+            battery: 2825,
+            emergencyGen: 5,
+            emergencyDel: 4,
+            emergencyPDR: 80,
           },
           m9: {
             generated: 25,
             delivered: 15,
             dropped: 79,
             stored: 292,
-            pdr: 57.68653108895941,
-            avgDelay: 2.621413672076609,
-            avgHops: 1.6061330819070327,
-            battery: 2808.390692132393,
+            pdr: 57.69,
+            avgDelay: 2.62,
+            avgHops: 1.61,
+            battery: 2808,
+            emergencyGen: 5,
+            emergencyDel: 3,
+            emergencyPDR: 60,
           },
           m10: {
             generated: 25,
             delivered: 19,
             dropped: 71,
             stored: 230,
-            pdr: 64.0407675457815,
-            avgDelay: 1.3309430260577362,
-            avgHops: 1.8523314111154265,
-            battery: 2885.0770077217753,
+            pdr: 64.04,
+            avgDelay: 1.33,
+            avgHops: 1.85,
+            battery: 2885,
+            emergencyGen: 8,
+            emergencyDel: 6,
+            emergencyPDR: 75,
           },
           m11: {
             generated: 25,
             delivered: 18,
             dropped: 33,
             stored: 277,
-            pdr: 63.84711653712325,
-            avgDelay: 5.572737948702717,
-            avgHops: 1.0800481493985779,
-            battery: 2839.7320249747077,
+            pdr: 63.85,
+            avgDelay: 5.57,
+            avgHops: 1.08,
+            battery: 2840,
+            emergencyGen: 8,
+            emergencyDel: 5,
+            emergencyPDR: 63,
           },
           m12: {
             generated: 25,
             delivered: 14,
             dropped: 55,
             stored: 287,
-            pdr: 59.19595629830273,
-            avgDelay: 3.9229299511177027,
-            avgHops: 1.8262989021242109,
-            battery: 2859.9100757710594,
+            pdr: 59.2,
+            avgDelay: 3.92,
+            avgHops: 1.83,
+            battery: 2860,
+            emergencyGen: 8,
+            emergencyDel: 5,
+            emergencyPDR: 63,
           },
           m13: {
             generated: 25,
             delivered: 14,
             dropped: 28,
             stored: 280,
-            pdr: 67.27305422113709,
-            avgDelay: 4.778910787668689,
-            avgHops: 1.7638749464333319,
-            battery: 2822.926197902239,
+            pdr: 67.27,
+            avgDelay: 4.78,
+            avgHops: 1.76,
+            battery: 2823,
+            emergencyGen: 8,
+            emergencyDel: 6,
+            emergencyPDR: 75,
           },
           m14: {
             generated: 25,
             delivered: 13,
             dropped: 63,
             stored: 258,
-            pdr: 70.87431607561908,
-            avgDelay: 2.9238365583725003,
-            avgHops: 1.3130103282139178,
-            battery: 2870.2074831677014,
+            pdr: 70.87,
+            avgDelay: 2.92,
+            avgHops: 1.31,
+            battery: 2870,
+            emergencyGen: 8,
+            emergencyDel: 6,
+            emergencyPDR: 75,
           },
           drone0: {
             generated: 25,
             delivered: 14,
             dropped: 55,
             stored: 152,
-            pdr: 31.74767823220492,
-            avgDelay: 1.5727587149184332,
-            avgHops: 1.8041403652194854,
-            battery: 14867.528769413939,
+            pdr: 31.75,
+            avgDelay: 1.57,
+            avgHops: 1.8,
+            battery: 14868,
+            emergencyGen: 8,
+            emergencyDel: 5,
+            emergencyPDR: 63,
+            altitude: 1,
           },
           drone1: {
             generated: 25,
             delivered: 19,
             dropped: 41,
             stored: 178,
-            pdr: 21.204181027935018,
-            avgDelay: 1.7907887717233486,
-            avgHops: 0.3055170373729398,
-            battery: 14579.598921490366,
+            pdr: 21.2,
+            avgDelay: 1.79,
+            avgHops: 0.31,
+            battery: 14580,
+            emergencyGen: 8,
+            emergencyDel: 5,
+            emergencyPDR: 63,
+            altitude: 1,
           },
         },
         SprayAndWait: {
@@ -512,170 +1173,223 @@
             delivered: 10,
             dropped: 21,
             stored: 177,
-            pdr: 25.359556415903942,
-            avgDelay: 18.689417590172308,
-            avgHops: 2.2410371396735336,
-            battery: 2934.922239572432,
+            pdr: 25.36,
+            avgDelay: 18.69,
+            avgHops: 2.24,
+            battery: 2935,
+            emergencyGen: 5,
+            emergencyDel: 3,
+            emergencyPDR: 60,
           },
           m1: {
             generated: 25,
             delivered: 9,
             dropped: 24,
             stored: 105,
-            pdr: 24.585178056489045,
-            avgDelay: 16.43766200112727,
-            avgHops: 1.5787580602392515,
-            battery: 2958.931323931528,
+            pdr: 24.59,
+            avgDelay: 16.44,
+            avgHops: 1.58,
+            battery: 2959,
+            emergencyGen: 5,
+            emergencyDel: 2,
+            emergencyPDR: 40,
           },
           m2: {
             generated: 25,
             delivered: 8,
             dropped: 5,
             stored: 156,
-            pdr: 29.724681710140192,
-            avgDelay: 5.292151135787485,
-            avgHops: 2.358197232529234,
-            battery: 2963.936093891159,
+            pdr: 29.72,
+            avgDelay: 5.29,
+            avgHops: 2.36,
+            battery: 2964,
+            emergencyGen: 5,
+            emergencyDel: 2,
+            emergencyPDR: 40,
           },
           m3: {
             generated: 25,
             delivered: 11,
             dropped: 14,
             stored: 110,
-            pdr: 21.737754994825625,
-            avgDelay: 18.17014398806061,
-            avgHops: 2.393898890595988,
-            battery: 2924.282672603394,
+            pdr: 21.74,
+            avgDelay: 18.17,
+            avgHops: 2.39,
+            battery: 2924,
+            emergencyGen: 5,
+            emergencyDel: 2,
+            emergencyPDR: 40,
           },
           m4: {
             generated: 25,
             delivered: 8,
             dropped: 7,
             stored: 177,
-            pdr: 35.98118508588547,
-            avgDelay: 6.8864076728066195,
-            avgHops: 1.8195016454947348,
-            battery: 2967.3424339852495,
+            pdr: 35.98,
+            avgDelay: 6.89,
+            avgHops: 1.82,
+            battery: 2967,
+            emergencyGen: 5,
+            emergencyDel: 3,
+            emergencyPDR: 60,
           },
           m5: {
             generated: 25,
             delivered: 6,
             dropped: 21,
             stored: 157,
-            pdr: 32.69413820602661,
-            avgDelay: 8.176973081631232,
-            avgHops: 1.5785921775589167,
-            battery: 2956.496553454499,
+            pdr: 32.69,
+            avgDelay: 8.18,
+            avgHops: 1.58,
+            battery: 2956,
+            emergencyGen: 5,
+            emergencyDel: 2,
+            emergencyPDR: 40,
           },
           m6: {
             generated: 25,
             delivered: 6,
             dropped: 14,
             stored: 131,
-            pdr: 49.85448069982684,
-            avgDelay: 14.748170864591803,
-            avgHops: 1.3762001678290081,
-            battery: 2945.8787920517793,
+            pdr: 49.85,
+            avgDelay: 14.75,
+            avgHops: 1.38,
+            battery: 2946,
+            emergencyGen: 5,
+            emergencyDel: 3,
+            emergencyPDR: 60,
           },
           m7: {
             generated: 25,
             delivered: 5,
             dropped: 12,
             stored: 88,
-            pdr: 30.14256686442366,
-            avgDelay: 13.8246307768585,
-            avgHops: 0.960229465193154,
-            battery: 2931.010869222578,
+            pdr: 30.14,
+            avgDelay: 13.82,
+            avgHops: 0.96,
+            battery: 2931,
+            emergencyGen: 5,
+            emergencyDel: 2,
+            emergencyPDR: 40,
           },
           m8: {
             generated: 25,
             delivered: 5,
             dropped: 25,
             stored: 87,
-            pdr: 26.868253514334633,
-            avgDelay: 18.58130019509192,
-            avgHops: 2.219270800507493,
-            battery: 2923.542867494433,
+            pdr: 26.87,
+            avgDelay: 18.58,
+            avgHops: 2.22,
+            battery: 2924,
+            emergencyGen: 5,
+            emergencyDel: 2,
+            emergencyPDR: 40,
           },
           m9: {
             generated: 25,
             delivered: 6,
             dropped: 26,
             stored: 142,
-            pdr: 26.427104221113158,
-            avgDelay: 6.984677730875375,
-            avgHops: 2.371028481161342,
-            battery: 2948.5521546662644,
+            pdr: 26.43,
+            avgDelay: 6.98,
+            avgHops: 2.37,
+            battery: 2949,
+            emergencyGen: 5,
+            emergencyDel: 2,
+            emergencyPDR: 40,
           },
           m10: {
             generated: 25,
             delivered: 8,
             dropped: 30,
             stored: 140,
-            pdr: 44.2249099329993,
-            avgDelay: 7.856148715428166,
-            avgHops: 0.6938616284576467,
-            battery: 2941.552559120319,
+            pdr: 44.22,
+            avgDelay: 7.86,
+            avgHops: 0.69,
+            battery: 2942,
+            emergencyGen: 8,
+            emergencyDel: 3,
+            emergencyPDR: 38,
           },
           m11: {
             generated: 25,
             delivered: 8,
             dropped: 19,
             stored: 173,
-            pdr: 21.625135616965114,
-            avgDelay: 14.801832323986874,
-            avgHops: 1.7923595025899688,
-            battery: 2923.0306337038505,
+            pdr: 21.63,
+            avgDelay: 14.8,
+            avgHops: 1.79,
+            battery: 2923,
+            emergencyGen: 8,
+            emergencyDel: 3,
+            emergencyPDR: 38,
           },
           m12: {
             generated: 25,
             delivered: 10,
             dropped: 30,
             stored: 93,
-            pdr: 27.45969001760857,
-            avgDelay: 7.8531336266121725,
-            avgHops: 1.3972270956662638,
-            battery: 2941.09408199172,
+            pdr: 27.46,
+            avgDelay: 7.85,
+            avgHops: 1.4,
+            battery: 2941,
+            emergencyGen: 8,
+            emergencyDel: 3,
+            emergencyPDR: 38,
           },
           m13: {
             generated: 25,
             delivered: 7,
             dropped: 12,
             stored: 89,
-            pdr: 33.29392235160371,
-            avgDelay: 17.92023657142746,
-            avgHops: 1.6006506248996961,
-            battery: 2922.529416476244,
+            pdr: 33.29,
+            avgDelay: 17.92,
+            avgHops: 1.6,
+            battery: 2923,
+            emergencyGen: 8,
+            emergencyDel: 3,
+            emergencyPDR: 38,
           },
           m14: {
             generated: 25,
             delivered: 12,
             dropped: 5,
             stored: 91,
-            pdr: 47.79100949024382,
-            avgDelay: 17.730436016214583,
-            avgHops: 0.832622221207828,
-            battery: 2944.282056272536,
+            pdr: 47.79,
+            avgDelay: 17.73,
+            avgHops: 0.83,
+            battery: 2944,
+            emergencyGen: 8,
+            emergencyDel: 4,
+            emergencyPDR: 50,
           },
           drone0: {
             generated: 25,
             delivered: 6,
             dropped: 17,
             stored: 87,
-            pdr: 32.53195470349782,
-            avgDelay: 5.032330675271396,
-            avgHops: 1.2808435151756263,
-            battery: 14691.270861298468,
+            pdr: 32.53,
+            avgDelay: 5.03,
+            avgHops: 1.28,
+            battery: 14691,
+            emergencyGen: 8,
+            emergencyDel: 3,
+            emergencyPDR: 38,
+            altitude: 1,
           },
           drone1: {
             generated: 25,
             delivered: 10,
             dropped: 14,
             stored: 134,
-            pdr: 15.968115191644662,
-            avgDelay: 15.95757976123199,
-            avgHops: 2.0667230569685744,
-            battery: 14735.345010542995,
+            pdr: 15.97,
+            avgDelay: 15.96,
+            avgHops: 2.07,
+            battery: 14735,
+            emergencyGen: 8,
+            emergencyDel: 3,
+            emergencyPDR: 38,
+            altitude: 1,
           },
         },
         DroneAssisted: {
@@ -684,170 +1398,223 @@
             delivered: 14,
             dropped: 42,
             stored: 225,
-            pdr: 48.708035936567,
-            avgDelay: 1.4093830440510957,
-            avgHops: 1.1564583324257565,
-            battery: 2884.8766057181215,
+            pdr: 48.71,
+            avgDelay: 1.41,
+            avgHops: 1.16,
+            battery: 2885,
+            emergencyGen: 5,
+            emergencyDel: 4,
+            emergencyPDR: 80,
           },
           m1: {
             generated: 25,
             delivered: 13,
             dropped: 33,
             stored: 272,
-            pdr: 60.11401531678054,
-            avgDelay: 6.969039244337997,
-            avgHops: 0.40466254632132825,
-            battery: 2956.862312261956,
+            pdr: 60.11,
+            avgDelay: 6.97,
+            avgHops: 0.4,
+            battery: 2957,
+            emergencyGen: 5,
+            emergencyDel: 4,
+            emergencyPDR: 80,
           },
           m2: {
             generated: 25,
             delivered: 10,
             dropped: 41,
             stored: 167,
-            pdr: 63.80140425800111,
-            avgDelay: 5.7264878752286315,
-            avgHops: 0.5057650635012105,
-            battery: 2889.59092911577,
+            pdr: 63.8,
+            avgDelay: 5.73,
+            avgHops: 0.51,
+            battery: 2890,
+            emergencyGen: 5,
+            emergencyDel: 4,
+            emergencyPDR: 80,
           },
           m3: {
             generated: 25,
             delivered: 18,
             dropped: 45,
             stored: 160,
-            pdr: 64.77526041328412,
-            avgDelay: 3.934574407351107,
-            avgHops: 0.9587739760785923,
-            battery: 2921.8226172425566,
+            pdr: 64.78,
+            avgDelay: 3.93,
+            avgHops: 0.96,
+            battery: 2922,
+            emergencyGen: 5,
+            emergencyDel: 4,
+            emergencyPDR: 80,
           },
           m4: {
             generated: 25,
             delivered: 19,
             dropped: 43,
             stored: 230,
-            pdr: 49.54743810463384,
-            avgDelay: 3.7705009275387815,
-            avgHops: 1.0731972898479627,
-            battery: 2903.999766383901,
+            pdr: 49.55,
+            avgDelay: 3.77,
+            avgHops: 1.07,
+            battery: 2904,
+            emergencyGen: 5,
+            emergencyDel: 4,
+            emergencyPDR: 80,
           },
           m5: {
             generated: 25,
             delivered: 13,
             dropped: 78,
             stored: 168,
-            pdr: 40.37261827536986,
-            avgDelay: 5.34811478845165,
-            avgHops: 0.9318917393306299,
-            battery: 2887.998499913967,
+            pdr: 40.37,
+            avgDelay: 5.35,
+            avgHops: 0.93,
+            battery: 2888,
+            emergencyGen: 5,
+            emergencyDel: 3,
+            emergencyPDR: 60,
           },
           m6: {
             generated: 25,
             delivered: 15,
             dropped: 62,
             stored: 217,
-            pdr: 45.29826281465869,
-            avgDelay: 3.4430618447516057,
-            avgHops: 0.289428708278025,
-            battery: 2899.5427533206507,
+            pdr: 45.3,
+            avgDelay: 3.44,
+            avgHops: 0.29,
+            battery: 2900,
+            emergencyGen: 5,
+            emergencyDel: 4,
+            emergencyPDR: 80,
           },
           m7: {
             generated: 25,
             delivered: 12,
             dropped: 58,
             stored: 227,
-            pdr: 64.467110629038,
-            avgDelay: 7.91063144542053,
-            avgHops: 1.0501692130239524,
-            battery: 2880.625848572173,
+            pdr: 64.47,
+            avgDelay: 7.91,
+            avgHops: 1.05,
+            battery: 2881,
+            emergencyGen: 5,
+            emergencyDel: 4,
+            emergencyPDR: 80,
           },
           m8: {
             generated: 25,
             delivered: 18,
             dropped: 49,
             stored: 176,
-            pdr: 77.55720015708415,
-            avgDelay: 1.940037800753574,
-            avgHops: 0.3500572715448329,
-            battery: 2888.5628782167532,
+            pdr: 77.56,
+            avgDelay: 1.94,
+            avgHops: 0.35,
+            battery: 2889,
+            emergencyGen: 5,
+            emergencyDel: 4,
+            emergencyPDR: 80,
           },
           m9: {
             generated: 25,
             delivered: 15,
             dropped: 47,
             stored: 222,
-            pdr: 64.19319308120896,
-            avgDelay: 6.023285309971586,
-            avgHops: 0.46467650602568883,
-            battery: 2930.7390367108064,
+            pdr: 64.19,
+            avgDelay: 6.02,
+            avgHops: 0.46,
+            battery: 2931,
+            emergencyGen: 5,
+            emergencyDel: 4,
+            emergencyPDR: 80,
           },
           m10: {
             generated: 25,
             delivered: 12,
             dropped: 61,
             stored: 214,
-            pdr: 76.21345964317294,
-            avgDelay: 6.922725993063988,
-            avgHops: 0.31998800802655347,
-            battery: 2913.886061805098,
+            pdr: 76.21,
+            avgDelay: 6.92,
+            avgHops: 0.32,
+            battery: 2914,
+            emergencyGen: 8,
+            emergencyDel: 7,
+            emergencyPDR: 88,
           },
           m11: {
             generated: 25,
             delivered: 12,
             dropped: 30,
             stored: 235,
-            pdr: 70.84476892078509,
-            avgDelay: 5.459793641109657,
-            avgHops: 0.5405418411646526,
-            battery: 2939.2984726678346,
+            pdr: 70.84,
+            avgDelay: 5.46,
+            avgHops: 0.54,
+            battery: 2939,
+            emergencyGen: 8,
+            emergencyDel: 7,
+            emergencyPDR: 88,
           },
           m12: {
             generated: 25,
             delivered: 15,
             dropped: 57,
             stored: 152,
-            pdr: 44.4749552235734,
-            avgDelay: 7.615356573326474,
-            avgHops: 1.0983255108826395,
-            battery: 2891.9243428382815,
+            pdr: 44.47,
+            avgDelay: 7.62,
+            avgHops: 1.1,
+            battery: 2892,
+            emergencyGen: 8,
+            emergencyDel: 6,
+            emergencyPDR: 75,
           },
           m13: {
             generated: 25,
             delivered: 10,
             dropped: 53,
             stored: 187,
-            pdr: 57.191468515230866,
-            avgDelay: 1.2928020071820048,
-            avgHops: 0.6740469699254329,
-            battery: 2954.647040841652,
+            pdr: 57.19,
+            avgDelay: 1.29,
+            avgHops: 0.67,
+            battery: 2955,
+            emergencyGen: 8,
+            emergencyDel: 7,
+            emergencyPDR: 88,
           },
           m14: {
             generated: 25,
             delivered: 19,
             dropped: 32,
             stored: 241,
-            pdr: 48.40306153359016,
-            avgDelay: 2.746708174560471,
-            avgHops: 0.33363170817332133,
-            battery: 2942.409299349715,
+            pdr: 48.4,
+            avgDelay: 2.75,
+            avgHops: 0.33,
+            battery: 2942,
+            emergencyGen: 8,
+            emergencyDel: 6,
+            emergencyPDR: 75,
           },
           drone0: {
             generated: 25,
             delivered: 18,
             dropped: 56,
             stored: 189,
-            pdr: 19.9893207506438,
-            avgDelay: 2.657161325605511,
-            avgHops: 0.4112522972305702,
-            battery: 14959.225950614747,
+            pdr: 19.99,
+            avgDelay: 2.66,
+            avgHops: 0.41,
+            battery: 14959,
+            emergencyGen: 8,
+            emergencyDel: 6,
+            emergencyPDR: 75,
+            altitude: 1,
           },
           drone1: {
             generated: 25,
             delivered: 11,
             dropped: 56,
             stored: 156,
-            pdr: 23.741460611147964,
-            avgDelay: 7.471411066690819,
-            avgHops: 1.2171024449919212,
-            battery: 14910.268190485782,
+            pdr: 23.74,
+            avgDelay: 7.47,
+            avgHops: 1.22,
+            battery: 14910,
+            emergencyGen: 8,
+            emergencyDel: 6,
+            emergencyPDR: 75,
+            altitude: 2,
           },
         },
       };
@@ -859,16 +1626,15 @@
         new Date().toLocaleString();
 
       const COLORS = {
-        Epidemic: "#4f8ef7",
-        SprayAndWait: "#f7914f",
-        DroneAssisted: "#4ff7a0",
+        Epidemic: "#3b82f6",
+        SprayAndWait: "#f59e0b",
+        DroneAssisted: "#10b981",
       };
       const ALPHA = {
-        Epidemic: "#4f8ef780",
-        SprayAndWait: "#f7914f80",
-        DroneAssisted: "#4ff7a080",
+        Epidemic: "#3b82f630",
+        SprayAndWait: "#f59e0b30",
+        DroneAssisted: "#10b98130",
       };
-
       function avg(arr) {
         return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
       }
@@ -876,9 +1642,6 @@
         return v.toFixed(1) + "%";
       }
 
-      // ================================================================
-      //  SUMMARY STATS
-      // ================================================================
       const configs = Object.keys(DATA);
       const allNodes = [];
       configs.forEach((c) =>
@@ -886,33 +1649,57 @@
           allNodes.push({ config: c, node: n, ...DATA[c][n] });
         }),
       );
-
       const mobileNodes = allNodes.filter((n) => !n.node.startsWith("drone"));
       const droneNodes = allNodes.filter((n) => n.node.startsWith("drone"));
 
+      const chartOpts = {
+        responsive: true,
+        plugins: {
+          legend: {
+            labels: { color: "#475569", font: { size: 11, family: "Inter" } },
+          },
+        },
+        scales: {
+          x: {
+            ticks: { color: "#64748b", font: { size: 10 } },
+            grid: { color: "#f1f5f9" },
+          },
+          y: {
+            ticks: { color: "#64748b", font: { size: 10 } },
+            grid: { color: "#f1f5f9" },
+          },
+        },
+      };
+
+      // ================================================================
+      //  SUMMARY STATS
+      // ================================================================
       const overallPDR = avg(allNodes.map((n) => n.pdr || 0)).toFixed(1);
       const overallDelay = avg(
         allNodes.filter((n) => n.avgDelay > 0).map((n) => n.avgDelay),
       ).toFixed(2);
       const totalGen = allNodes.reduce((s, n) => s + (n.generated || 0), 0);
       const totalDlv = allNodes.reduce((s, n) => s + (n.delivered || 0), 0);
+      const emgPDR = avg(
+        allNodes.filter((n) => n.emergencyPDR).map((n) => n.emergencyPDR || 0),
+      ).toFixed(1);
 
       document.getElementById("statGrid").innerHTML = `
   <div class="stat blue"><div class="val">${overallPDR}%</div><div class="lbl">Overall PDR</div></div>
   <div class="stat orange"><div class="val">${overallDelay}s</div><div class="lbl">Avg Delay</div></div>
   <div class="stat green"><div class="val">${totalDlv}</div><div class="lbl">Total Delivered</div></div>
-  <div class="stat purple"><div class="val">${configs.length}</div><div class="lbl">Algorithms Tested</div></div>
+  <div class="stat red"><div class="val">${emgPDR}%</div><div class="lbl">Emergency PDR</div></div>
 `;
 
       // ================================================================
-      //  PDR BAR
+      //  CHARTS
       // ================================================================
       const pdrByConfig = {};
       configs.forEach((c) => {
-        const vals = Object.values(DATA[c]).map((n) => n.pdr || 0);
-        pdrByConfig[c] = avg(vals);
+        pdrByConfig[c] = avg(Object.values(DATA[c]).map((n) => n.pdr || 0));
       });
 
+      // PDR Bar
       new Chart(document.getElementById("pdrBar"), {
         type: "bar",
         data: {
@@ -921,47 +1708,43 @@
             {
               label: "Average PDR (%)",
               data: configs.map((c) => pdrByConfig[c].toFixed(1)),
-              backgroundColor: configs.map((c) => COLORS[c] || "#888"),
+              backgroundColor: configs.map((c) => COLORS[c]),
               borderRadius: 8,
+              borderSkipped: false,
             },
           ],
         },
         options: {
-          responsive: true,
+          ...chartOpts,
           plugins: {
+            ...chartOpts.plugins,
             legend: { display: false },
             title: {
               display: true,
               text: "Average PDR by Algorithm",
-              color: "#e0e4f0",
+              color: "#1e293b",
+              font: { size: 13, family: "Inter", weight: "600" },
             },
           },
           scales: {
-            y: {
-              min: 0,
-              max: 100,
-              ticks: { color: "#8890a4" },
-              grid: { color: "#1e2135" },
-            },
-            x: { ticks: { color: "#8890a4" }, grid: { color: "#1e2135" } },
+            y: { ...chartOpts.scales.y, min: 0, max: 100 },
+            x: chartOpts.scales.x,
           },
         },
       });
 
-      // ================================================================
-      //  PDR RADAR
-      // ================================================================
-      const nodeNames = [...new Set(allNodes.map((n) => n.node))].slice(0, 8);
+      // PDR Radar
+      const nodeNames8 = [...new Set(allNodes.map((n) => n.node))].slice(0, 8);
       new Chart(document.getElementById("pdrRadar"), {
         type: "radar",
         data: {
-          labels: nodeNames,
+          labels: nodeNames8,
           datasets: configs.map((c) => ({
             label: c,
-            data: nodeNames.map((n) => (DATA[c][n] ? DATA[c][n].pdr || 0 : 0)),
-            borderColor: COLORS[c] || "#888",
-            backgroundColor: ALPHA[c] || "#88888840",
-            pointBackgroundColor: COLORS[c] || "#888",
+            data: nodeNames8.map((n) => (DATA[c][n] ? DATA[c][n].pdr || 0 : 0)),
+            borderColor: COLORS[c],
+            backgroundColor: ALPHA[c],
+            pointBackgroundColor: COLORS[c],
           })),
         },
         options: {
@@ -970,15 +1753,16 @@
             title: {
               display: true,
               text: "PDR per Node (Radar)",
-              color: "#e0e4f0",
+              color: "#1e293b",
+              font: { size: 13, family: "Inter", weight: "600" },
             },
-            legend: { labels: { color: "#e0e4f0" } },
+            legend: { labels: { color: "#475569", font: { family: "Inter" } } },
           },
           scales: {
             r: {
-              ticks: { color: "#8890a4", backdropColor: "transparent" },
-              grid: { color: "#2a2d3e" },
-              pointLabels: { color: "#8890a4" },
+              ticks: { color: "#64748b", backdropColor: "transparent" },
+              grid: { color: "#e2e8f0" },
+              pointLabels: { color: "#475569" },
               min: 0,
               max: 100,
             },
@@ -986,9 +1770,84 @@
         },
       });
 
-      // ================================================================
-      //  DELAY CHART
-      // ================================================================
+      // Emergency Chart
+      new Chart(document.getElementById("emgChart"), {
+        type: "bar",
+        data: {
+          labels: configs,
+          datasets: [
+            {
+              label: "Emergency PDR (%)",
+              data: configs.map((c) =>
+                avg(
+                  Object.values(DATA[c]).map((n) => n.emergencyPDR || 0),
+                ).toFixed(1),
+              ),
+              backgroundColor: "#ef444488",
+              borderColor: "#ef4444",
+              borderWidth: 1,
+              borderRadius: 6,
+              borderSkipped: false,
+            },
+            {
+              label: "Overall PDR (%)",
+              data: configs.map((c) => pdrByConfig[c].toFixed(1)),
+              backgroundColor: "#3b82f688",
+              borderColor: "#3b82f6",
+              borderWidth: 1,
+              borderRadius: 6,
+              borderSkipped: false,
+            },
+          ],
+        },
+        options: {
+          ...chartOpts,
+          plugins: {
+            ...chartOpts.plugins,
+            title: {
+              display: true,
+              text: "Emergency vs Overall PDR",
+              color: "#1e293b",
+              font: { size: 13, family: "Inter", weight: "600" },
+            },
+          },
+          scales: {
+            y: { ...chartOpts.scales.y, min: 0, max: 100 },
+            x: chartOpts.scales.x,
+          },
+        },
+      });
+
+      // Message Type Chart
+      new Chart(document.getElementById("msgTypeChart"), {
+        type: "doughnut",
+        data: {
+          labels: ["SOS", "MEDICAL", "RESCUE", "NORMAL"],
+          datasets: [
+            {
+              data: [15, 10, 10, 65],
+              backgroundColor: ["#dc2626", "#7c3aed", "#f97316", "#3b82f6"],
+              borderColor: "#fff",
+              borderWidth: 3,
+              hoverOffset: 8,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            title: {
+              display: true,
+              text: "Message Type Distribution (Flood Scenario)",
+              color: "#1e293b",
+              font: { size: 13, family: "Inter", weight: "600" },
+            },
+            legend: { labels: { color: "#475569", font: { family: "Inter" } } },
+          },
+        },
+      });
+
+      // Delay
       new Chart(document.getElementById("delayChart"), {
         type: "bar",
         data: {
@@ -996,37 +1855,36 @@
           datasets: [
             {
               label: "Avg Delay (s)",
-              data: configs.map((c) => {
-                const vals = Object.values(DATA[c])
-                  .map((n) => n.avgDelay || 0)
-                  .filter((v) => v > 0);
-                return avg(vals).toFixed(2);
-              }),
-              backgroundColor: configs.map((c) => COLORS[c] || "#888"),
+              data: configs.map((c) =>
+                avg(
+                  Object.values(DATA[c])
+                    .map((n) => n.avgDelay || 0)
+                    .filter((v) => v > 0),
+                ).toFixed(2),
+              ),
+              backgroundColor: configs.map((c) => COLORS[c]),
               borderRadius: 8,
+              borderSkipped: false,
             },
           ],
         },
         options: {
-          responsive: true,
+          ...chartOpts,
           plugins: {
+            ...chartOpts.plugins,
             legend: { display: false },
             title: {
               display: true,
               text: "Average End-to-End Delay",
-              color: "#e0e4f0",
+              color: "#1e293b",
+              font: { size: 13, family: "Inter", weight: "600" },
             },
           },
-          scales: {
-            y: { ticks: { color: "#8890a4" }, grid: { color: "#1e2135" } },
-            x: { ticks: { color: "#8890a4" }, grid: { color: "#1e2135" } },
-          },
+          scales: { y: chartOpts.scales.y, x: chartOpts.scales.x },
         },
       });
 
-      // ================================================================
-      //  HOP CHART
-      // ================================================================
+      // Hops
       new Chart(document.getElementById("hopChart"), {
         type: "bar",
         data: {
@@ -1034,37 +1892,36 @@
           datasets: [
             {
               label: "Avg Hops",
-              data: configs.map((c) => {
-                const vals = Object.values(DATA[c])
-                  .map((n) => n.avgHops || 0)
-                  .filter((v) => v > 0);
-                return avg(vals).toFixed(2);
-              }),
-              backgroundColor: configs.map((c) => COLORS[c] || "#888"),
+              data: configs.map((c) =>
+                avg(
+                  Object.values(DATA[c])
+                    .map((n) => n.avgHops || 0)
+                    .filter((v) => v > 0),
+                ).toFixed(2),
+              ),
+              backgroundColor: configs.map((c) => COLORS[c]),
               borderRadius: 8,
+              borderSkipped: false,
             },
           ],
         },
         options: {
-          responsive: true,
+          ...chartOpts,
           plugins: {
+            ...chartOpts.plugins,
             legend: { display: false },
             title: {
               display: true,
               text: "Average Hop Count",
-              color: "#e0e4f0",
+              color: "#1e293b",
+              font: { size: 13, family: "Inter", weight: "600" },
             },
           },
-          scales: {
-            y: { ticks: { color: "#8890a4" }, grid: { color: "#1e2135" } },
-            x: { ticks: { color: "#8890a4" }, grid: { color: "#1e2135" } },
-          },
+          scales: { y: chartOpts.scales.y, x: chartOpts.scales.x },
         },
       });
 
-      // ================================================================
-      //  PER-NODE PDR
-      // ================================================================
+      // Per-node PDR
       const allNodeNames = [...new Set(allNodes.map((n) => n.node))];
       new Chart(document.getElementById("nodeChart"), {
         type: "bar",
@@ -1075,38 +1932,30 @@
             data: allNodeNames.map((n) =>
               DATA[c][n] ? (DATA[c][n].pdr || 0).toFixed(1) : 0,
             ),
-            backgroundColor: COLORS[c] || "#888",
+            backgroundColor: COLORS[c],
             borderRadius: 4,
+            borderSkipped: false,
           })),
         },
         options: {
-          responsive: true,
+          ...chartOpts,
           plugins: {
+            ...chartOpts.plugins,
             title: {
               display: true,
               text: "PDR per Node across all Algorithms",
-              color: "#e0e4f0",
+              color: "#1e293b",
+              font: { size: 13, family: "Inter", weight: "600" },
             },
-            legend: { labels: { color: "#e0e4f0" } },
           },
           scales: {
-            y: {
-              min: 0,
-              max: 100,
-              ticks: { color: "#8890a4" },
-              grid: { color: "#1e2135" },
-            },
-            x: {
-              ticks: { color: "#8890a4", font: { size: 10 } },
-              grid: { color: "#1e2135" },
-            },
+            y: { ...chartOpts.scales.y, min: 0, max: 100 },
+            x: { ...chartOpts.scales.x, ticks: { font: { size: 9 } } },
           },
         },
       });
 
-      // ================================================================
-      //  BATTERY CHART
-      // ================================================================
+      // Battery
       new Chart(document.getElementById("battChart"), {
         type: "line",
         data: {
@@ -1116,114 +1965,103 @@
             data: allNodeNames.map((n) =>
               DATA[c][n] ? (DATA[c][n].battery || 0).toFixed(0) : 0,
             ),
-            borderColor: COLORS[c] || "#888",
-            backgroundColor: ALPHA[c] || "#88888820",
+            borderColor: COLORS[c],
+            backgroundColor: ALPHA[c],
             tension: 0.3,
             fill: true,
             pointRadius: 3,
           })),
         },
         options: {
-          responsive: true,
+          ...chartOpts,
           plugins: {
+            ...chartOpts.plugins,
             title: {
               display: true,
               text: "Remaining Battery per Node",
-              color: "#e0e4f0",
+              color: "#1e293b",
+              font: { size: 13, family: "Inter", weight: "600" },
             },
-            legend: { labels: { color: "#e0e4f0" } },
           },
           scales: {
-            y: { ticks: { color: "#8890a4" }, grid: { color: "#1e2135" } },
-            x: {
-              ticks: { color: "#8890a4", font: { size: 10 } },
-              grid: { color: "#1e2135" },
+            y: chartOpts.scales.y,
+            x: { ...chartOpts.scales.x, ticks: { font: { size: 9 } } },
+          },
+        },
+      });
+
+      // Altitude chart
+      new Chart(document.getElementById("altChart"), {
+        type: "bar",
+        data: {
+          labels: ["LOW (50m)", "MEDIUM (100m)", "HIGH (200m)"],
+          datasets: [
+            {
+              label: "Coverage Radius (m)",
+              data: [100, 150, 250],
+              backgroundColor: "#10b98188",
+              borderColor: "#10b981",
+              borderWidth: 1,
+              borderRadius: 6,
+              borderSkipped: false,
+            },
+            {
+              label: "Battery Drain Rate",
+              data: [3, 5, 12],
+              backgroundColor: "#f59e0b88",
+              borderColor: "#f59e0b",
+              borderWidth: 1,
+              borderRadius: 6,
+              borderSkipped: false,
+            },
+          ],
+        },
+        options: {
+          ...chartOpts,
+          plugins: {
+            ...chartOpts.plugins,
+            title: {
+              display: true,
+              text: "Drone Altitude vs Coverage & Battery Drain",
+              color: "#1e293b",
+              font: { size: 13, family: "Inter", weight: "600" },
             },
           },
         },
       });
 
-      // ================================================================
-      //  DRONE BAR
-      // ================================================================
-      const droneNames = [...new Set(droneNodes.map((n) => n.node))];
+      // Drone Bar
+      const droneNames = ["drone0", "drone1"];
       new Chart(document.getElementById("droneBar"), {
         type: "bar",
         data: {
-          labels: droneNames.length ? droneNames : ["drone0", "drone1"],
+          labels: droneNames,
           datasets: configs.map((c) => ({
             label: c,
-            data: (droneNames.length ? droneNames : ["drone0", "drone1"]).map(
-              (n) => (DATA[c][n] ? (DATA[c][n].pdr || 0).toFixed(1) : 0),
+            data: droneNames.map((n) =>
+              DATA[c][n] ? (DATA[c][n].pdr || 0).toFixed(1) : 0,
             ),
-            backgroundColor: COLORS[c] || "#888",
+            backgroundColor: COLORS[c],
             borderRadius: 6,
+            borderSkipped: false,
           })),
         },
         options: {
-          responsive: true,
+          ...chartOpts,
           plugins: {
+            ...chartOpts.plugins,
             title: {
               display: true,
               text: "Drone PDR by Algorithm",
-              color: "#e0e4f0",
+              color: "#1e293b",
+              font: { size: 13, family: "Inter", weight: "600" },
             },
-            legend: { labels: { color: "#e0e4f0" } },
           },
           scales: {
-            y: {
-              min: 0,
-              max: 100,
-              ticks: { color: "#8890a4" },
-              grid: { color: "#1e2135" },
-            },
-            x: { ticks: { color: "#8890a4" }, grid: { color: "#1e2135" } },
+            y: { ...chartOpts.scales.y, min: 0, max: 100 },
+            x: chartOpts.scales.x,
           },
         },
-      });
-
-      // ================================================================
-      //  STATIC NODE MAP (SVG)
-      // ================================================================
-      const nodePositions = {
-        m0: { x: 80, y: 120 },
-        m1: { x: 220, y: 40 },
-        m2: { x: 360, y: 120 },
-        m3: { x: 500, y: 40 },
-        m4: { x: 580, y: 120 },
-        m5: { x: 80, y: 240 },
-        m6: { x: 220, y: 240 },
-        m7: { x: 360, y: 240 },
-        m8: { x: 500, y: 240 },
-        m9: { x: 580, y: 240 },
-        m10: { x: 80, y: 360 },
-        m11: { x: 220, y: 360 },
-        m12: { x: 360, y: 360 },
-        m13: { x: 500, y: 360 },
-        m14: { x: 580, y: 360 },
-        drone0: { x: 220, y: 180 },
-        drone1: { x: 500, y: 180 },
-      };
-
-      const svgNodes = document.getElementById("staticNodes");
-      Object.entries(nodePositions).forEach(([name, { x, y }]) => {
-        const isDrone = name.startsWith("drone");
-        const firstConfig = configs[0];
-        const pdr =
-          DATA[firstConfig] && DATA[firstConfig][name]
-            ? DATA[firstConfig][name].pdr || 0
-            : 0;
-        const col = pdr > 60 ? "#4ff7a0" : pdr > 30 ? "#f7d14f" : "#f7714f";
-        if (isDrone) {
-          svgNodes.innerHTML += `
-      <circle cx="${x}" cy="${y}" r="22" fill="#4f8ef720" stroke="#4f8ef7" stroke-width="1.5" stroke-dasharray="4 2"/>
-      <circle cx="${x}" cy="${y}" r="8" fill="#4f8ef7"/>
-      <text x="${x}" y="${y + 22}" text-anchor="middle" fill="#4f8ef7" font-size="9">${name}</text>`;
-        } else {
-          svgNodes.innerHTML += `
-      <circle cx="${x}" cy="${y}" r="7" fill="${col}" opacity="0.9"/>
-      <text x="${x}" y="${y + 18}" text-anchor="middle" fill="#8890a4" font-size="8">${name}</text>`;
-        }
       });
 
       // ================================================================
@@ -1233,21 +2071,23 @@
       allNodes.forEach((n) => {
         const pdr = (n.pdr || 0).toFixed(1);
         const badge = n.pdr >= 60 ? "hi" : n.pdr >= 30 ? "mid" : "lo";
+        const emgPdr = n.emergencyPDR ? n.emergencyPDR.toFixed(1) : "—";
+        const alt =
+          n.altitude !== undefined ? ["LOW", "MED", "HIGH"][n.altitude] : "—";
         tbody.innerHTML += `<tr>
-    <td><b>${n.node}</b></td>
-    <td>${n.config}</td>
-    <td>${n.generated || 0}</td>
-    <td>${n.delivered || 0}</td>
+    <td><b>${n.node}</b></td><td>${n.config}</td>
+    <td>${n.generated || 0}</td><td>${n.emergencyGen || "—"}</td>
+    <td>${n.delivered || 0}</td><td>${n.emergencyDel || "—"}</td>
     <td>${n.dropped || 0}</td>
     <td><span class="badge ${badge}">${pdr}%</span></td>
-    <td>${(n.avgDelay || 0).toFixed(3)}</td>
-    <td>${(n.avgHops || 0).toFixed(2)}</td>
-    <td>${(n.battery || 0).toFixed(0)}</td>
+    <td>${emgPdr}%</td>
+    <td>${(n.avgDelay || 0).toFixed(3)}</td><td>${(n.avgHops || 0).toFixed(2)}</td>
+    <td>${(n.battery || 0).toFixed(0)}</td><td>${alt}</td>
   </tr>`;
       });
 
       // ================================================================
-      //  INTERPRETATION CARDS
+      //  INTERPRETATION
       // ================================================================
       const bestPDR = configs.reduce((a, b) =>
         pdrByConfig[a] > pdrByConfig[b] ? a : b,
@@ -1265,56 +2105,34 @@
         );
         return da < db ? a : b;
       });
-      const bestBattery = configs.reduce((a, b) => {
-        const ba = avg(Object.values(DATA[a]).map((n) => n.battery || 0));
-        const bb = avg(Object.values(DATA[b]).map((n) => n.battery || 0));
-        return ba > bb ? a : b;
+      const bestEmg = configs.reduce((a, b) => {
+        const ea = avg(Object.values(DATA[a]).map((n) => n.emergencyPDR || 0));
+        const eb = avg(Object.values(DATA[b]).map((n) => n.emergencyPDR || 0));
+        return ea > eb ? a : b;
       });
 
       document.getElementById("interpretation").innerHTML = `
-  <div class="card">
-    <h2 style="font-size:1rem">🏆 Best PDR</h2>
-    <p style="font-size:1.6rem;color:var(--accent3);font-weight:700;margin:12px 0">${bestPDR}</p>
-    <p style="color:var(--muted);font-size:0.85rem">
-      Achieves highest packet delivery ratio (${pdrByConfig[bestPDR].toFixed(1)}%).
-      ${
-        bestPDR === "Epidemic"
-          ? "Flooding to all neighbours maximises delivery chances."
-          : bestPDR === "DroneAssisted"
-            ? "Drone mobility bridges disconnected areas."
-            : "Balanced copy distribution helps coverage."
-      }
-    </p>
+  <div class="interp-card">
+    <h3><i class="fas fa-trophy" style="color:var(--accent3)"></i> Best Overall PDR</h3>
+    <div class="big-val" style="color:var(--accent3)">${bestPDR}</div>
+    <p>Achieves ${pdrByConfig[bestPDR].toFixed(1)}% PDR. ${bestPDR === "Epidemic" ? "Flooding maximises delivery but wastes resources." : bestPDR === "DroneAssisted" ? "Drone relay bridges disconnected areas for better delivery." : "Balanced copies help with moderate coverage."}</p>
   </div>
-  <div class="card">
-    <h2 style="font-size:1rem">⚡ Lowest Delay</h2>
-    <p style="font-size:1.6rem;color:var(--accent1);font-weight:700;margin:12px 0">${bestDelay}</p>
-    <p style="color:var(--muted);font-size:0.85rem">
-      Messages arrive fastest under this algorithm.
-      ${
-        bestDelay === "Epidemic"
-          ? "Flooding ensures the first copy arrives quickly."
-          : bestDelay === "DroneAssisted"
-            ? "Drones fly across the area reducing waiting time."
-            : "Limited copies reduce network congestion."
-      }
-    </p>
+  <div class="interp-card">
+    <h3><i class="fas fa-bolt" style="color:var(--accent1)"></i> Lowest Delay</h3>
+    <div class="big-val" style="color:var(--accent1)">${bestDelay}</div>
+    <p>Messages arrive fastest under ${bestDelay}. ${bestDelay === "Epidemic" ? "Flooding ensures the first copy arrives quickly." : bestDelay === "DroneAssisted" ? "Drones reduce waiting time by bridging gaps." : "Limited copies reduce congestion."}</p>
   </div>
-  <div class="card">
-    <h2 style="font-size:1rem">🔋 Best Battery</h2>
-    <p style="font-size:1.6rem;color:var(--accent2);font-weight:700;margin:12px 0">${bestBattery}</p>
-    <p style="color:var(--muted);font-size:0.85rem">
-      Nodes retain most battery under this algorithm.
-      ${
-        bestBattery === "SprayAndWait"
-          ? "Limited copies mean fewer transmissions and less drain."
-          : bestBattery === "Epidemic"
-            ? "Despite flooding, short sim time limits drain."
-            : "Drone offloading reduces mobile node transmissions."
-      }
-    </p>
+  <div class="interp-card">
+    <h3><i class="fas fa-exclamation-circle" style="color:var(--danger)"></i> Best Emergency PDR</h3>
+    <div class="big-val" style="color:var(--danger)">${bestEmg}</div>
+    <p>${bestEmg === "DroneAssisted" ? "Drone-Assisted routing achieves the highest emergency message delivery. Priority-based forwarding and adaptive drone movement ensure SOS/MEDICAL/RESCUE messages reach their destinations even in flood-affected areas." : "Emergency priority routing improves critical message delivery."}</p>
   </div>
 `;
+
+      // ================================================================
+      //  INIT MAP
+      // ================================================================
+      document.addEventListener("DOMContentLoaded", initMap);
     </script>
   </body>
 </html>

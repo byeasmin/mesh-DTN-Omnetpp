@@ -152,7 +152,7 @@ def main():
 
     if not all_runs:
         print("[WARN] No .sca files found. Run the simulation first.")
-        sys.exit(0) 
+        sys.exit(0)
 
     print(f"[INFO] Found {len(all_runs)} run(s)")
     data = summarise(all_runs)

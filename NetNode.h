@@ -1,11 +1,14 @@
 // ================================================================
-//  NetNode.h  —  DTN Mesh Simulation
+//  NetNode.h  —  Enhanced DTN Mesh Simulation
 //
 //  OMNeT++ 6.4.0 compatible
-//  Fixes applied:
-//    - DroneMove_m.h included (DroneMove.msg now properly used)
-//    - totalNodes parameter replaces magic number
-//    - Static global counters for correct network-wide PDR
+//
+//  Unique Features:
+//    1. Emergency Priority-Based Message Routing
+//    2. Adaptive Drone Movement (Smart Drone Path — cluster-seeking)
+//    3. Energy-Aware Routing Decision (battery threshold)
+//    4. Variable Drone Altitude = Variable Coverage
+//    5. Flood-Resilient Scenario (Bangladesh Context)
 // ================================================================
 
 #ifndef __NETNODE_H__
@@ -15,6 +18,7 @@
 #include <vector>
 #include <string>
 #include <set>
+#include <map>
 #include <algorithm>
 #include <cmath>
 #include "OppMessage_m.h"
@@ -34,7 +38,19 @@ class NetNode : public cSimpleModule
     int         routingMode;
     double      droneSpeed;
     double      areaWidth, areaHeight;
-    int         totalNodes;       // replaces hardcoded intuniform(0,16)
+    int         totalNodes;
+
+    // === Feature 3: Energy-Aware ===
+    double      batteryThreshold;   // % threshold for power-save mode
+    bool        isLowBattery;       // true when battery < threshold
+
+    // === Feature 4: Drone Altitude ===
+    int         droneAltitude;      // 0=LOW(50m), 1=MEDIUM(100m), 2=HIGH(200m)
+    double      coverageRadius;     // current coverage radius (altitude-dependent)
+    double      altitudeChangeTimer; // time until next altitude change
+
+    // === Feature 5: Flood Scenario ===
+    std::string scenario;           // "generic" or "flood_bangladesh"
 
     // Drone position
     double posX, posY, targetX, targetY;
@@ -42,10 +58,19 @@ class NetNode : public cSimpleModule
     // Buffer
     std::vector<OppMessage*> msgStore;
 
-    // seenIds    : never cleared — prevents ANY duplicate processing
-    // deliveredIds: tracks which msgIds were already counted as delivered
+    // Tracking
     std::set<int> seenIds;
     std::set<int> deliveredIds;
+
+    // === Feature 2: Smart Drone — neighbor tracking ===
+    struct NeighborInfo {
+        double posX, posY;
+        double battery;
+        bool   isDrone;
+        int    neighborCount;
+        simtime_t lastSeen;
+    };
+    std::map<int, NeighborInfo> neighborMap;
 
     bool isFlushing;
 
@@ -53,15 +78,23 @@ class NetNode : public cSimpleModule
     int    totalGenerated, totalDelivered, totalDropped, totalStored;
     double totalDelay, totalHops;
 
-    // Static (network-wide) counters for correct global PDR
+    // === Feature 1: Priority-based stats ===
+    int    emergencyGenerated, emergencyDelivered;
+    int    normalGenerated, normalDelivered;
+
+    // Static (network-wide) counters
     static int globalTotalGenerated;
     static int globalTotalDelivered;
+    static int globalEmergencyGenerated;
+    static int globalEmergencyDelivered;
 
     // Signals
     simsignal_t deliveredSig, droppedSig, storedSig, hopCountSig, delaySig;
+    simsignal_t batterySig, altitudeSig, priorityDeliveredSig;
 
-    // Timers — moveTimer uses DroneMove message type
+    // Timers
     cMessage  *genTimer, *beaconTimer, *flushTimer;
+    cMessage  *altitudeTimer;   // Feature 4: altitude change timer
     DroneMove *moveTimer;
 
     static int globalMsgCounter;
@@ -76,20 +109,36 @@ class NetNode : public cSimpleModule
     void generateMsg();
     void sendBeacon();
     void handleOppMsg(OppMessage *pkt);
+    void handleBeacon(BeaconMsg *b);
 
-    // Forwarding (called only from generateMsg and flushStore)
+    // Forwarding
     void forwardNew(OppMessage *pkt, int n);
     void epidemicSend(OppMessage *pkt, int n);
     void sprayAndWaitSend(OppMessage *pkt, int n);
     void droneAssistedSend(OppMessage *pkt, int n);
 
-    // Buffer
+    // === Feature 1: Priority-aware forwarding ===
+    void priorityAwareForward(OppMessage *pkt, int n);
+
+    // Buffer (Feature 1: priority-based eviction)
     void storeMsg(OppMessage *pkt);
     void flushStore();
 
     // Drone mobility
     void pickNewWaypoint();
     void moveDrone();
+
+    // === Feature 2: Smart Drone Movement ===
+    void pickSmartWaypoint();
+    int  findMostIsolatedCluster();
+
+    // === Feature 3: Energy-Aware ===
+    bool canForwardMessage(OppMessage *pkt);
+    void checkBatteryStatus();
+
+    // === Feature 4: Drone Altitude ===
+    void changeAltitude();
+    double getCoverageRadius(int alt);
 
     // Utilities
     void drainBattery(double cost);

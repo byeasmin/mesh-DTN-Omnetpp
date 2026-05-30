@@ -23,6 +23,11 @@ class BeaconMsg;
  * packet BeaconMsg
  * {
  *     int srcId = -1;
+ *     double srcPosX = 0;
+ *     double srcPosY = 0;
+ *     bool srcIsDrone = false;
+ *     double srcBattery = 0;
+ *     int srcNeighborCount = 0;
  * }
  * </pre>
  */
@@ -30,6 +35,11 @@ class BeaconMsg : public ::omnetpp::cPacket
 {
   protected:
     int srcId = -1;
+    double srcPosX = 0;
+    double srcPosY = 0;
+    bool srcIsDrone = false;
+    double srcBattery = 0;
+    int srcNeighborCount = 0;
 
   private:
     void copy(const BeaconMsg& other);
@@ -48,6 +58,21 @@ class BeaconMsg : public ::omnetpp::cPacket
 
     virtual int getSrcId() const;
     virtual void setSrcId(int srcId);
+
+    virtual double getSrcPosX() const;
+    virtual void setSrcPosX(double srcPosX);
+
+    virtual double getSrcPosY() const;
+    virtual void setSrcPosY(double srcPosY);
+
+    virtual bool getSrcIsDrone() const;
+    virtual void setSrcIsDrone(bool srcIsDrone);
+
+    virtual double getSrcBattery() const;
+    virtual void setSrcBattery(double srcBattery);
+
+    virtual int getSrcNeighborCount() const;
+    virtual void setSrcNeighborCount(int srcNeighborCount);
 };
 
 inline void doParsimPacking(omnetpp::cCommBuffer *b, const BeaconMsg& obj) {obj.parsimPack(b);}

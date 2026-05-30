@@ -197,18 +197,33 @@ BeaconMsg& BeaconMsg::operator=(const BeaconMsg& other)
 void BeaconMsg::copy(const BeaconMsg& other)
 {
     this->srcId = other.srcId;
+    this->srcPosX = other.srcPosX;
+    this->srcPosY = other.srcPosY;
+    this->srcIsDrone = other.srcIsDrone;
+    this->srcBattery = other.srcBattery;
+    this->srcNeighborCount = other.srcNeighborCount;
 }
 
 void BeaconMsg::parsimPack(omnetpp::cCommBuffer *b) const
 {
     ::omnetpp::cPacket::parsimPack(b);
     doParsimPacking(b,this->srcId);
+    doParsimPacking(b,this->srcPosX);
+    doParsimPacking(b,this->srcPosY);
+    doParsimPacking(b,this->srcIsDrone);
+    doParsimPacking(b,this->srcBattery);
+    doParsimPacking(b,this->srcNeighborCount);
 }
 
 void BeaconMsg::parsimUnpack(omnetpp::cCommBuffer *b)
 {
     ::omnetpp::cPacket::parsimUnpack(b);
     doParsimUnpacking(b,this->srcId);
+    doParsimUnpacking(b,this->srcPosX);
+    doParsimUnpacking(b,this->srcPosY);
+    doParsimUnpacking(b,this->srcIsDrone);
+    doParsimUnpacking(b,this->srcBattery);
+    doParsimUnpacking(b,this->srcNeighborCount);
 }
 
 int BeaconMsg::getSrcId() const
@@ -221,12 +236,67 @@ void BeaconMsg::setSrcId(int srcId)
     this->srcId = srcId;
 }
 
+double BeaconMsg::getSrcPosX() const
+{
+    return this->srcPosX;
+}
+
+void BeaconMsg::setSrcPosX(double srcPosX)
+{
+    this->srcPosX = srcPosX;
+}
+
+double BeaconMsg::getSrcPosY() const
+{
+    return this->srcPosY;
+}
+
+void BeaconMsg::setSrcPosY(double srcPosY)
+{
+    this->srcPosY = srcPosY;
+}
+
+bool BeaconMsg::getSrcIsDrone() const
+{
+    return this->srcIsDrone;
+}
+
+void BeaconMsg::setSrcIsDrone(bool srcIsDrone)
+{
+    this->srcIsDrone = srcIsDrone;
+}
+
+double BeaconMsg::getSrcBattery() const
+{
+    return this->srcBattery;
+}
+
+void BeaconMsg::setSrcBattery(double srcBattery)
+{
+    this->srcBattery = srcBattery;
+}
+
+int BeaconMsg::getSrcNeighborCount() const
+{
+    return this->srcNeighborCount;
+}
+
+void BeaconMsg::setSrcNeighborCount(int srcNeighborCount)
+{
+    this->srcNeighborCount = srcNeighborCount;
+}
+
 class BeaconMsgDescriptor : public omnetpp::cClassDescriptor
 {
   private:
     mutable const char **propertyNames;
     enum FieldConstants {
         FIELD_srcId,
+        FIELD_srcPosX,
+        FIELD_srcPosY,
+        FIELD_srcIsDrone,
+        FIELD_srcBattery,
+        FIELD_srcNeighborCount,
     };
   public:
     BeaconMsgDescriptor();
@@ -308,7 +378,7 @@ void BeaconMsgDescriptor::setValueAsString(omnetpp::any_ptr object, const char *
 int BeaconMsgDescriptor::getFieldCount() const
 {
     omnetpp::cClassDescriptor *base = getBaseClassDescriptor();
-    return base ? 1+base->getFieldCount() : 1;
+    return base ? 6+base->getFieldCount() : 6;
 }
 
 unsigned int BeaconMsgDescriptor::getFieldTypeFlags(int field) const
@@ -321,8 +391,13 @@ unsigned int BeaconMsgDescriptor::getFieldTypeFlags(int field) const
     }
     static unsigned int fieldTypeFlags[] = {
         FD_ISEDITABLE,    // FIELD_srcId
+        FD_ISEDITABLE,    // FIELD_srcPosX
+        FD_ISEDITABLE,    // FIELD_srcPosY
+        FD_ISEDITABLE,    // FIELD_srcIsDrone
+        FD_ISEDITABLE,    // FIELD_srcBattery
+        FD_ISEDITABLE,    // FIELD_srcNeighborCount
     };
-    return (field >= 0 && field < 1) ? fieldTypeFlags[field] : 0;
+    return (field >= 0 && field < 6) ? fieldTypeFlags[field] : 0;
 }
 
 const char *BeaconMsgDescriptor::getFieldName(int field) const
@@ -335,8 +410,13 @@ const char *BeaconMsgDescriptor::getFieldName(int field) const
     }
     static const char *fieldNames[] = {
         "srcId",
+        "srcPosX",
+        "srcPosY",
+        "srcIsDrone",
+        "srcBattery",
+        "srcNeighborCount",
     };
-    return (field >= 0 && field < 1) ? fieldNames[field] : nullptr;
+    return (field >= 0 && field < 6) ? fieldNames[field] : nullptr;
 }
 
 int BeaconMsgDescriptor::findField(const char *fieldName) const
@@ -344,6 +424,11 @@ int BeaconMsgDescriptor::findField(const char *fieldName) const
     omnetpp::cClassDescriptor *base = getBaseClassDescriptor();
     int baseIndex = base ? base->getFieldCount() : 0;
     if (strcmp(fieldName, "srcId") == 0) return baseIndex + 0;
+    if (strcmp(fieldName, "srcPosX") == 0) return baseIndex + 1;
+    if (strcmp(fieldName, "srcPosY") == 0) return baseIndex + 2;
+    if (strcmp(fieldName, "srcIsDrone") == 0) return baseIndex + 3;
+    if (strcmp(fieldName, "srcBattery") == 0) return baseIndex + 4;
+    if (strcmp(fieldName, "srcNeighborCount") == 0) return baseIndex + 5;
     return base ? base->findField(fieldName) : -1;
 }
 
@@ -357,8 +442,13 @@ const char *BeaconMsgDescriptor::getFieldTypeString(int field) const
     }
     static const char *fieldTypeStrings[] = {
         "int",    // FIELD_srcId
+        "double",    // FIELD_srcPosX
+        "double",    // FIELD_srcPosY
+        "bool",    // FIELD_srcIsDrone
+        "double",    // FIELD_srcBattery
+        "int",    // FIELD_srcNeighborCount
     };
-    return (field >= 0 && field < 1) ? fieldTypeStrings[field] : nullptr;
+    return (field >= 0 && field < 6) ? fieldTypeStrings[field] : nullptr;
 }
 
 const char **BeaconMsgDescriptor::getFieldPropertyNames(int field) const
@@ -442,6 +532,11 @@ std::string BeaconMsgDescriptor::getFieldValueAsString(omnetpp::any_ptr object, 
     BeaconMsg *pp = omnetpp::fromAnyPtr<BeaconMsg>(object); (void)pp;
     switch (field) {
         case FIELD_srcId: return long2string(pp->getSrcId());
+        case FIELD_srcPosX: return double2string(pp->getSrcPosX());
+        case FIELD_srcPosY: return double2string(pp->getSrcPosY());
+        case FIELD_srcIsDrone: return bool2string(pp->getSrcIsDrone());
+        case FIELD_srcBattery: return double2string(pp->getSrcBattery());
+        case FIELD_srcNeighborCount: return long2string(pp->getSrcNeighborCount());
         default: return "";
     }
 }
@@ -459,6 +554,11 @@ void BeaconMsgDescriptor::setFieldValueAsString(omnetpp::any_ptr object, int fie
     BeaconMsg *pp = omnetpp::fromAnyPtr<BeaconMsg>(object); (void)pp;
     switch (field) {
         case FIELD_srcId: pp->setSrcId(string2long(value)); break;
+        case FIELD_srcPosX: pp->setSrcPosX(string2double(value)); break;
+        case FIELD_srcPosY: pp->setSrcPosY(string2double(value)); break;
+        case FIELD_srcIsDrone: pp->setSrcIsDrone(string2bool(value)); break;
+        case FIELD_srcBattery: pp->setSrcBattery(string2double(value)); break;
+        case FIELD_srcNeighborCount: pp->setSrcNeighborCount(string2long(value)); break;
         default: throw omnetpp::cRuntimeError("Cannot set field %d of class 'BeaconMsg'", field);
     }
 }
@@ -474,6 +574,11 @@ omnetpp::cValue BeaconMsgDescriptor::getFieldValue(omnetpp::any_ptr object, int 
     BeaconMsg *pp = omnetpp::fromAnyPtr<BeaconMsg>(object); (void)pp;
     switch (field) {
         case FIELD_srcId: return pp->getSrcId();
+        case FIELD_srcPosX: return pp->getSrcPosX();
+        case FIELD_srcPosY: return pp->getSrcPosY();
+        case FIELD_srcIsDrone: return pp->getSrcIsDrone();
+        case FIELD_srcBattery: return pp->getSrcBattery();
+        case FIELD_srcNeighborCount: return pp->getSrcNeighborCount();
         default: throw omnetpp::cRuntimeError("Cannot return field %d of class 'BeaconMsg' as cValue -- field index out of range?", field);
     }
 }
@@ -491,6 +596,11 @@ void BeaconMsgDescriptor::setFieldValue(omnetpp::any_ptr object, int field, int 
     BeaconMsg *pp = omnetpp::fromAnyPtr<BeaconMsg>(object); (void)pp;
     switch (field) {
         case FIELD_srcId: pp->setSrcId(omnetpp::checked_int_cast<int>(value.intValue())); break;
+        case FIELD_srcPosX: pp->setSrcPosX(value.doubleValue()); break;
+        case FIELD_srcPosY: pp->setSrcPosY(value.doubleValue()); break;
+        case FIELD_srcIsDrone: pp->setSrcIsDrone(value.boolValue()); break;
+        case FIELD_srcBattery: pp->setSrcBattery(value.doubleValue()); break;
+        case FIELD_srcNeighborCount: pp->setSrcNeighborCount(omnetpp::checked_int_cast<int>(value.intValue())); break;
         default: throw omnetpp::cRuntimeError("Cannot set field %d of class 'BeaconMsg'", field);
     }
 }
