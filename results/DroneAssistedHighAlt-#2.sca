@@ -1,8 +1,8 @@
 version 3
-run DroneAssistedHighAlt-2-20260531-00:39:12-23340
+run DroneAssistedHighAlt-2-20260619-07:29:10-1604
 attr configname DroneAssistedHighAlt
-attr datetime 20260531-00:39:12
-attr datetimef 20260531-003912
+attr datetime 20260619-07:29:10
+attr datetimef 20260619-072910
 attr experiment DroneAssistedHighAlt
 attr inifile omnetpp.ini
 attr iterationvars ""
@@ -10,7 +10,7 @@ attr iterationvarsd ""
 attr iterationvarsf ""
 attr measurement ""
 attr network meshdtn.MeshNetwork
-attr processid 23340
+attr processid 1604
 attr repetition 2
 attr replication #2
 attr resultdir results
@@ -26,7 +26,7 @@ config *.drone*.droneAltitude 2
 config *.drone*.coverageRadius 250
 config network meshdtn.MeshNetwork
 config sim-time-limit 200s
-config repeat 3
+config repeat 50
 config seed-set 2
 config **.vector-recording true
 config **.scalar-recording true

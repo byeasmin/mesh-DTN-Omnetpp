@@ -1,8 +1,8 @@
 version 3
-run DroneAssistedFlood-1-20260531-00:37:43-8184
+run DroneAssistedFlood-1-20260619-07:26:24-4092
 attr configname DroneAssistedFlood
-attr datetime 20260531-00:37:43
-attr datetimef 20260531-003743
+attr datetime 20260619-07:26:24
+attr datetimef 20260619-072624
 attr experiment DroneAssistedFlood
 attr inifile omnetpp.ini
 attr iterationvars ""
@@ -10,7 +10,7 @@ attr iterationvarsd ""
 attr iterationvarsf ""
 attr measurement ""
 attr network meshdtn.MeshNetwork
-attr processid 8184
+attr processid 4092
 attr repetition 1
 attr replication #1
 attr resultdir results
@@ -28,7 +28,7 @@ config *.m*.batteryThreshold 25
 config *.drone*.batteryThreshold 20
 config network meshdtn.MeshNetwork
 config sim-time-limit 200s
-config repeat 3
+config repeat 50
 config seed-set 1
 config **.vector-recording true
 config **.scalar-recording true

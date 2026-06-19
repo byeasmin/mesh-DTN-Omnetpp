@@ -1,8 +1,8 @@
 version 3
-run DroneAssisted-1-20260531-00:36:36-8776
+run DroneAssisted-1-20260619-07:24:57-7388
 attr configname DroneAssisted
-attr datetime 20260531-00:36:36
-attr datetimef 20260531-003636
+attr datetime 20260619-07:24:57
+attr datetimef 20260619-072457
 attr experiment DroneAssisted
 attr inifile omnetpp.ini
 attr iterationvars ""
@@ -10,7 +10,7 @@ attr iterationvarsd ""
 attr iterationvarsf ""
 attr measurement ""
 attr network meshdtn.MeshNetwork
-attr processid 8776
+attr processid 7388
 attr repetition 1
 attr replication #1
 attr resultdir results
@@ -25,7 +25,7 @@ config *.drone*.droneSpeed 20mps
 config *.drone*.droneAltitude 1
 config network meshdtn.MeshNetwork
 config sim-time-limit 200s
-config repeat 3
+config repeat 50
 config seed-set 1
 config **.vector-recording true
 config **.scalar-recording true
