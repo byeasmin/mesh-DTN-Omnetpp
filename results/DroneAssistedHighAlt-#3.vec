@@ -1,8 +1,8 @@
 version 3
-run DroneAssistedHighAlt-3-20260619-07:29:33-6040
+run DroneAssistedHighAlt-3-20260619-19:36:34-8420
 attr configname DroneAssistedHighAlt
-attr datetime 20260619-07:29:33
-attr datetimef 20260619-072933
+attr datetime 20260619-19:36:34
+attr datetimef 20260619-193634
 attr experiment DroneAssistedHighAlt
 attr inifile omnetpp.ini
 attr iterationvars ""
@@ -10,7 +10,7 @@ attr iterationvarsd ""
 attr iterationvarsf ""
 attr measurement ""
 attr network meshdtn.MeshNetwork
-attr processid 6040
+attr processid 8420
 attr repetition 3
 attr replication #3
 attr resultdir results
@@ -394,8 +394,6 @@ attr interpolationmode none
 attr recordingmode vector
 attr source altitudeSig
 attr title "Drone Altitude"
-62	1	0.5	24999.88
-62	1	0.5	24999.88
 0	1756	36.495611517457	1
 0	2137	39.729511914309	1
 0	4770	79.986969855149	1
@@ -6775,6 +6773,8 @@ attr title "Drone Altitude"
 61	11923	185.609915299806	19.696738498749994
 61	12274	191.973280276637	21.775070945731983
 61	12469	195.092236725847	0.001
+62	1	0.5	24999.88
+62	1	0.5	24999.88
 62	3	1	24999.760000000002
 62	3	1	24999.760000000002
 62	24	1.5	24999.640000000003

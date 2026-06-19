@@ -1,8 +1,8 @@
 version 3
-run SprayAndWait-0-20260619-07:22:05-14392
+run SprayAndWait-0-20260619-19:03:53-9260
 attr configname SprayAndWait
-attr datetime 20260619-07:22:05
-attr datetimef 20260619-072205
+attr datetime 20260619-19:03:53
+attr datetimef 20260619-190353
 attr experiment SprayAndWait
 attr inifile omnetpp.ini
 attr iterationvars ""
@@ -10,7 +10,7 @@ attr iterationvarsd ""
 attr iterationvarsf ""
 attr measurement ""
 attr network meshdtn.MeshNetwork
-attr processid 14392
+attr processid 9260
 attr repetition 0
 attr replication #0
 attr resultdir results

@@ -1,8 +1,8 @@
 version 3
-run DroneAssistedFlood-1-20260619-07:26:24-4092
+run DroneAssistedFlood-1-20260619-19:27:40-20580
 attr configname DroneAssistedFlood
-attr datetime 20260619-07:26:24
-attr datetimef 20260619-072624
+attr datetime 20260619-19:27:40
+attr datetimef 20260619-192740
 attr experiment DroneAssistedFlood
 attr inifile omnetpp.ini
 attr iterationvars ""
@@ -10,7 +10,7 @@ attr iterationvarsd ""
 attr iterationvarsf ""
 attr measurement ""
 attr network meshdtn.MeshNetwork
-attr processid 4092
+attr processid 20580
 attr repetition 1
 attr replication #1
 attr resultdir results

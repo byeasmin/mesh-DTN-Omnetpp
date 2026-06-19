@@ -1,8 +1,8 @@
 version 3
-run Epidemic-3-20260619-07:21:33-8484
+run Epidemic-3-20260619-19:02:19-21608
 attr configname Epidemic
-attr datetime 20260619-07:21:33
-attr datetimef 20260619-072133
+attr datetime 20260619-19:02:19
+attr datetimef 20260619-190219
 attr experiment Epidemic
 attr inifile omnetpp.ini
 attr iterationvars ""
@@ -10,7 +10,7 @@ attr iterationvarsd ""
 attr iterationvarsf ""
 attr measurement ""
 attr network meshdtn.MeshNetwork
-attr processid 8484
+attr processid 21608
 attr repetition 3
 attr replication #3
 attr resultdir results

@@ -1,0 +1,454 @@
+file 457527 1781878429                                          
+version 3
+run EpidemicEnergyCrit-5-20260619-20:13:24-1960
+attr configname EpidemicEnergyCrit
+attr datetime 20260619-20:13:24
+attr datetimef 20260619-201324
+attr experiment EpidemicEnergyCrit
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network meshdtn.MeshNetwork
+attr processid 1960
+attr repetition 5
+attr replication #5
+attr resultdir results
+attr runnumber 5
+attr seedset 5
+config description "Epidemic Routing — Energy-Critical Scenario (fair baseline)"
+config **.routingMode 0
+config *.m*.sendInterval 8s
+config *.drone*.sendInterval 1s
+config *.drone*.battery 4000
+config *.m*.battery 800
+config *.drone*.droneSpeed 20mps
+config *.drone*.droneAltitude 1
+config *.m*.batteryThreshold 45
+config *.drone*.batteryThreshold 35
+config **.scenario "\"energy_critical\""
+config network meshdtn.MeshNetwork
+config sim-time-limit 200s
+config repeat 50
+config seed-set 5
+config **.vector-recording true
+config **.scalar-recording true
+config **.statistic-recording true
+config *.m*.battery 3000
+config *.m*.sendInterval 8s
+config *.m*.isDrone false
+config *.m*.areaWidth 600
+config *.m*.areaHeight 400
+config *.m*.droneSpeed 0mps
+config *.m*.totalNodes 17
+config *.m*.batteryThreshold 30
+config *.m*.droneAltitude 0
+config *.m*.coverageRadius 0
+config *.m*.scenario "\"generic\""
+config *.drone*.battery 15000
+config *.drone*.sendInterval 2s
+config *.drone*.isDrone true
+config *.drone*.droneSpeed 15mps
+config *.drone*.areaWidth 600
+config *.drone*.areaHeight 400
+config *.drone*.totalNodes 17
+config *.drone*.batteryThreshold 25
+config *.drone*.droneAltitude 1
+config *.drone*.coverageRadius 150
+config *.drone*.scenario "\"generic\""
+
+vector 0 MeshNetwork.m0 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 1 MeshNetwork.m0 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 2 MeshNetwork.m0 batteryStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source batterySig
+attr title "Battery Level"
+vector 3 MeshNetwork.m0 altitudeStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source altitudeSig
+attr title "Drone Altitude"
+vector 4 MeshNetwork.m1 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 5 MeshNetwork.m1 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 6 MeshNetwork.m1 batteryStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source batterySig
+attr title "Battery Level"
+vector 7 MeshNetwork.m1 altitudeStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source altitudeSig
+attr title "Drone Altitude"
+vector 8 MeshNetwork.m2 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 9 MeshNetwork.m2 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 10 MeshNetwork.m2 batteryStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source batterySig
+attr title "Battery Level"
+vector 11 MeshNetwork.m2 altitudeStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source altitudeSig
+attr title "Drone Altitude"
+vector 12 MeshNetwork.m3 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 13 MeshNetwork.m3 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 14 MeshNetwork.m3 batteryStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source batterySig
+attr title "Battery Level"
+vector 15 MeshNetwork.m3 altitudeStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source altitudeSig
+attr title "Drone Altitude"
+vector 16 MeshNetwork.m4 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 17 MeshNetwork.m4 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 18 MeshNetwork.m4 batteryStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source batterySig
+attr title "Battery Level"
+vector 19 MeshNetwork.m4 altitudeStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source altitudeSig
+attr title "Drone Altitude"
+vector 20 MeshNetwork.m5 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 21 MeshNetwork.m5 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 22 MeshNetwork.m5 batteryStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source batterySig
+attr title "Battery Level"
+vector 23 MeshNetwork.m5 altitudeStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source altitudeSig
+attr title "Drone Altitude"
+vector 24 MeshNetwork.m6 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 25 MeshNetwork.m6 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 26 MeshNetwork.m6 batteryStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source batterySig
+attr title "Battery Level"
+vector 27 MeshNetwork.m6 altitudeStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source altitudeSig
+attr title "Drone Altitude"
+vector 28 MeshNetwork.m7 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 29 MeshNetwork.m7 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 30 MeshNetwork.m7 batteryStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source batterySig
+attr title "Battery Level"
+vector 31 MeshNetwork.m7 altitudeStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source altitudeSig
+attr title "Drone Altitude"
+vector 32 MeshNetwork.m8 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 33 MeshNetwork.m8 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 34 MeshNetwork.m8 batteryStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source batterySig
+attr title "Battery Level"
+vector 35 MeshNetwork.m8 altitudeStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source altitudeSig
+attr title "Drone Altitude"
+vector 36 MeshNetwork.m9 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 37 MeshNetwork.m9 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 38 MeshNetwork.m9 batteryStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source batterySig
+attr title "Battery Level"
+vector 39 MeshNetwork.m9 altitudeStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source altitudeSig
+attr title "Drone Altitude"
+vector 40 MeshNetwork.m10 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 41 MeshNetwork.m10 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 42 MeshNetwork.m10 batteryStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source batterySig
+attr title "Battery Level"
+vector 43 MeshNetwork.m10 altitudeStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source altitudeSig
+attr title "Drone Altitude"
+vector 44 MeshNetwork.m11 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 45 MeshNetwork.m11 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 46 MeshNetwork.m11 batteryStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source batterySig
+attr title "Battery Level"
+vector 47 MeshNetwork.m11 altitudeStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source altitudeSig
+attr title "Drone Altitude"
+vector 48 MeshNetwork.m12 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 49 MeshNetwork.m12 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 50 MeshNetwork.m12 batteryStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source batterySig
+attr title "Battery Level"
+vector 51 MeshNetwork.m12 altitudeStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source altitudeSig
+attr title "Drone Altitude"
+vector 52 MeshNetwork.m13 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 53 MeshNetwork.m13 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 54 MeshNetwork.m13 batteryStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source batterySig
+attr title "Battery Level"
+vector 55 MeshNetwork.m13 altitudeStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source altitudeSig
+attr title "Drone Altitude"
+vector 56 MeshNetwork.m14 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 57 MeshNetwork.m14 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 58 MeshNetwork.m14 batteryStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source batterySig
+attr title "Battery Level"
+vector 59 MeshNetwork.m14 altitudeStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source altitudeSig
+attr title "Drone Altitude"
+vector 60 MeshNetwork.drone0 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 61 MeshNetwork.drone0 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 62 MeshNetwork.drone0 batteryStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source batterySig
+attr title "Battery Level"
+vector 63 MeshNetwork.drone0 altitudeStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source altitudeSig
+attr title "Drone Altitude"
+vector 64 MeshNetwork.drone1 hopCount:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source hopCount
+attr title "Hop Count"
+vector 65 MeshNetwork.drone1 delay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source delay
+attr title "End-to-End Delay"
+vector 66 MeshNetwork.drone1 batteryStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source batterySig
+attr title "Battery Level"
+vector 67 MeshNetwork.drone1 altitudeStat:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source altitudeSig
+attr title "Drone Altitude"
+0	12247 699 1103 14655 21.29499483225 198.608819308459 26 1 4 31 49
+1	12946 882 1103 14655 21.29499483225 198.608819308459 26 0.001 53.676337510579 120.530713117589 4744.726276989076
+2	13828 18367 135 14784 3.126327356789 199.663043547421 436 713.0799999999971 799.9 329477.0699999994 249240970.11089915
+4	32195 369 428 12517 11.264898789581 171.938270636602 14 1 4 19 35
+5	32564 483 428 12517 11.264898789581 171.938270636602 14 0.001 61.614908751101 109.32946322245598 4404.941502172538
+6	33047 19472 134 14785 3.126327356789 199.663043547421 463 709.9499999999964 799.9 349654.45999999926 264362993.44599888
+8	52519 480 377 13573 9.550896561006 182.9945241136 18 1 3 21 29
+9	52999 625 377 13573 9.550896561006 182.9945241136 18 0.001 21.179734635401 56.81840584602498 815.3196605059624
+10	53624 24789 91 14803 2.538926204666 199.827344188233 574 690.7599999999952 799.9 427617.9299999987 319152926.8050981
+12	78413 279 2594 14804 41.811370535753 199.827344188233 10 1 3 12 18
+13	78692 355 2594 14804 41.811370535753 199.827344188233 10 0.001 25.331348845037 51.277560942358 1274.0112095295967
+14	79047 20243 90 14804 2.538926204666 199.827344188233 468 707.4699999999975 799 352627.7999999994 266024950.5087991
+16	99290 195 3609 11897 54.452228293987 161.850270094814 7 1 4 11 25
+17	99485 261 3609 11897 54.452228293987 161.850270094814 7 0.001 46.244223986287004 67.159098077378 2405.891821506541
+18	99746 18577 92 14805 2.538926204666 199.827344188233 429 718.5699999999961 799.9 325958.26999999915 247907176.8068987
+20	118323 694 132 14787 3.126327356789 199.663043547421 25 1 3 29 39
+21	119017 881 132 14787 3.126327356789 199.663043547421 25 0.001 25.785118662054003 86.995115386399 1411.8927831567032
+22	119898 17684 132 14787 3.126327356789 199.663043547421 407 721.519999999996 799.9 309377.02999999915 235366394.86029872
+24	137582 462 622 13734 14.953057589242 185.087672124152 17 1 4 25 49
+25	138044 628 622 13734 14.953057589242 185.087672124152 17 0.001 49.490311173722006 141.46357081263798 4017.340237350563
+26	138672 19172 131 14788 3.126327356789 199.663043547421 443 712.779999999997 799 334967.91999999934 253555575.01899898
+28	157844 578 589 14530 14.427903205622 195.827344188233 21 1 2 23 27
+29	158422 749 589 14530 14.427903205622 195.827344188233 21 0.001 22.451333599400016 58.27705428147803 906.8990403319366
+30	159171 25317 100 14806 2.543292167597 199.827344188233 582 691.5799999999949 799.9 433970.2899999984 324178455.4490977
+32	184488 636 322 14250 7.846706690733 192.107353984378 23 1 2 24 26
+33	185124 800 322 14250 7.846706690733 192.107353984378 23 0.001 24.58809996326599 59.78353708936996 861.2454980646779
+34	185924 19735 93 14807 2.538926204666 199.827344188233 456 709.1399999999969 799.9 344096.2099999994 259976430.4912991
+36	205659 391 244 14433 6.595447160769 193.827344188233 14 1 4 17 29
+37	206050 497 244 14433 6.595447160769 193.827344188233 14 0.001 19.342399356655008 37.589601240345 519.720859320461
+38	206547 19644 94 14808 2.538926204666 199.827344188233 453 713.1899999999974 799.9 342671.19999999943 259488567.79139912
+40	226191 418 718 14158 16.445886490401 190.841792888706 15 1 3 17 23
+41	226609 560 718 14158 16.445886490401 190.841792888706 15 0.001 16.736023625591002 59.901323559311045 682.4451465304279
+42	227169 17282 114 14790 2.714572156779 199.663043547421 407 732.7500000000016 799.9 311711.9000000003 238878505.07080045
+44	244451 301 2934 9783 45.334720988292 133.704898734579 11 1 2 13 17
+45	244752 383 2934 9783 45.334720988292 133.704898734579 11 0.001 11.643972287186003 25.017577316228998 230.88964761974313
+46	245135 17635 113 14791 2.714572156779 199.663043547421 405 721.4999999999969 799 307818.5499999993 234153177.74049896
+48	262770 528 1144 14573 22.318710985128 196.841792888706 19 1 1 19 19
+49	263298 654 1144 14573 22.318710985128 196.841792888706 19 0.001 6.024888549465999 12.899591634850996 61.038141974637774
+50	263952 22054 103 14809 2.543292167597 199.827344188233 508 707.6499999999957 799.9 382761.7699999989 288755242.00769836
+52	286006 410 393 14092 9.846706690733 190.435740433633 15 1 3 18 26
+53	286416 541 393 14092 9.846706690733 190.435740433633 15 0.001 66.815964329987 85.64333151389495 4561.6512220252735
+54	286957 18076 104 14810 2.543292167597 199.827344188233 415 721.0699999999969 799.9 315314.56999999937 239786856.35009903
+56	305033 443 1139 14614 22.286218279042 197.827344188233 16 1 2 19 25
+57	305476 616 1139 14614 22.286218279042 197.827344188233 16 0.001 32.626153357560995 137.51886499488896 3203.2090934360954
+58	306092 16922 105 14811 2.543292167597 199.827344188233 394 734.1800000000021 799.9 302289.85000000044 232058686.72250068
+60	323014 577 224 13885 5.896753276233 187.010831416819 21 1 2 22 24
+61	323591 699 224 13885 5.896753276233 187.010831416819 21 0.001 12.935069793834998 21.028375140001994 222.56721763327434
+62	324290 66700 1 14813 0.5 200 1729 3647.240000000019 3999.95 6612188.530000013 25305334457.8214
+63	390990 167 1261 12630 23.312257099897 172.919099093415 6 1 2 11 21
+64	391157 441 832 14625 18.445886490401 197.947624154619 16 1 2 19 25
+65	391598 540 832 14625 18.445886490401 197.947624154619 16 0.001 24.673451955895 45.303167154742006 823.6631864509125
+66	392138 65221 2 14814 0.5 200 1704 3650.819999999998 3999.95 6518807.77999999 24955836511.96232
+67	457359 166 1033 13845 20.486131203361 186.455539711751 6 1 2 10 18
+

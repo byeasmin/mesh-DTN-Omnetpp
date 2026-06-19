@@ -1,8 +1,8 @@
 version 3
-run DroneAssistedEnergyCrit-0-20260531-00:39:40-12708
+run DroneAssistedEnergyCrit-0-20260619-19:51:54-10656
 attr configname DroneAssistedEnergyCrit
-attr datetime 20260531-00:39:40
-attr datetimef 20260531-003940
+attr datetime 20260619-19:51:54
+attr datetimef 20260619-195154
 attr experiment DroneAssistedEnergyCrit
 attr inifile omnetpp.ini
 attr iterationvars ""
@@ -10,25 +10,26 @@ attr iterationvarsd ""
 attr iterationvarsf ""
 attr measurement ""
 attr network meshdtn.MeshNetwork
-attr processid 12708
+attr processid 10656
 attr repetition 0
 attr replication #0
 attr resultdir results
 attr runnumber 0
 attr seedset 0
-config description "Drone Assisted DTN — Energy-Critical Scenario"
+config description "Drone Assisted DTN — Energy-Critical Scenario (harsh environment)"
 config **.routingMode 2
 config *.m*.sendInterval 8s
 config *.drone*.sendInterval 1s
-config *.drone*.battery 12000
-config *.m*.battery 2000
+config *.drone*.battery 4000
+config *.m*.battery 800
 config *.drone*.droneSpeed 20mps
 config *.drone*.droneAltitude 1
-config *.m*.batteryThreshold 40
-config *.drone*.batteryThreshold 30
+config *.m*.batteryThreshold 45
+config *.drone*.batteryThreshold 35
+config **.scenario "\"energy_critical\""
 config network meshdtn.MeshNetwork
 config sim-time-limit 200s
-config repeat 3
+config repeat 50
 config seed-set 0
 config **.vector-recording true
 config **.scalar-recording true
@@ -60,7 +61,7 @@ par MeshNetwork.m0 typename "\"meshdtn.NetNode\""
 par MeshNetwork.m0 nodeId 0
 par MeshNetwork.m0 nodeType "\"mobile\""
 par MeshNetwork.m0 isDrone false
-par MeshNetwork.m0 battery 2000
+par MeshNetwork.m0 battery 800
 par MeshNetwork.m0 sendInterval 8s
 attr unit s
 par MeshNetwork.m0 routingMode 2
@@ -69,20 +70,23 @@ par MeshNetwork.m0 areaWidth 600
 par MeshNetwork.m0 areaHeight 400
 par MeshNetwork.m0 droneSpeed 0mps
 attr unit mps
-par MeshNetwork.m0 batteryThreshold 40
+par MeshNetwork.m0 batteryThreshold 45
 par MeshNetwork.m0 droneAltitude 0
 par MeshNetwork.m0 coverageRadius 0
-par MeshNetwork.m0 scenario "\"generic\""
+par MeshNetwork.m0 scenario "\"energy_critical\""
 scalar MeshNetwork.m0 generated 23
 scalar MeshNetwork.m0 delivered 8
 scalar MeshNetwork.m0 dropped 38
 scalar MeshNetwork.m0 stored 198
 scalar MeshNetwork.m0 PDR_% 38.867924528301884
-scalar MeshNetwork.m0 nodePDR_% 34.78260869565217
+scalar MeshNetwork.m0 nodePDR_% 43.47826086956522
+scalar MeshNetwork.m0 nodeEmerPDR_% 100
+scalar MeshNetwork.m0 srcDelivered 10
+scalar MeshNetwork.m0 srcEmerDelivered 6
 scalar MeshNetwork.m0 emergencyPDR_% 79.8076923076923
 scalar MeshNetwork.m0 avgDelay_s 3.5928731725081238
 scalar MeshNetwork.m0 avgHops 1.125
-scalar MeshNetwork.m0 batteryLeft 1927.2900000000204
+scalar MeshNetwork.m0 batteryLeft 727.2899999999996
 scalar MeshNetwork.m0 emergencyGen 6
 scalar MeshNetwork.m0 emergencyDel 4
 scalar MeshNetwork.m0 normalGen 17
@@ -102,7 +106,7 @@ attr interpolationmode none
 attr recordingmode last
 attr source altitudeSig
 attr title "Drone Altitude, last"
-scalar MeshNetwork.m0 batteryStat:last 1927.2900000000204
+scalar MeshNetwork.m0 batteryStat:last 727.2899999999996
 attr interpolationmode none
 attr recordingmode last
 attr source batterySig
@@ -161,7 +165,7 @@ par MeshNetwork.m1 typename "\"meshdtn.NetNode\""
 par MeshNetwork.m1 nodeId 1
 par MeshNetwork.m1 nodeType "\"mobile\""
 par MeshNetwork.m1 isDrone false
-par MeshNetwork.m1 battery 2000
+par MeshNetwork.m1 battery 800
 par MeshNetwork.m1 sendInterval 8s
 attr unit s
 par MeshNetwork.m1 routingMode 2
@@ -170,20 +174,23 @@ par MeshNetwork.m1 areaWidth 600
 par MeshNetwork.m1 areaHeight 400
 par MeshNetwork.m1 droneSpeed 0mps
 attr unit mps
-par MeshNetwork.m1 batteryThreshold 40
+par MeshNetwork.m1 batteryThreshold 45
 par MeshNetwork.m1 droneAltitude 0
 par MeshNetwork.m1 coverageRadius 0
-par MeshNetwork.m1 scenario "\"generic\""
+par MeshNetwork.m1 scenario "\"energy_critical\""
 scalar MeshNetwork.m1 generated 23
 scalar MeshNetwork.m1 delivered 16
 scalar MeshNetwork.m1 dropped 48
 scalar MeshNetwork.m1 stored 219
 scalar MeshNetwork.m1 PDR_% 38.867924528301884
-scalar MeshNetwork.m1 nodePDR_% 69.56521739130434
+scalar MeshNetwork.m1 nodePDR_% 30.434782608695652
+scalar MeshNetwork.m1 nodeEmerPDR_% 66.66666666666667
+scalar MeshNetwork.m1 srcDelivered 7
+scalar MeshNetwork.m1 srcEmerDelivered 2
 scalar MeshNetwork.m1 emergencyPDR_% 79.8076923076923
 scalar MeshNetwork.m1 avgDelay_s 6.952425040930002
 scalar MeshNetwork.m1 avgHops 1.3125
-scalar MeshNetwork.m1 batteryLeft 1923.6100000000229
+scalar MeshNetwork.m1 batteryLeft 723.6099999999988
 scalar MeshNetwork.m1 emergencyGen 3
 scalar MeshNetwork.m1 emergencyDel 7
 scalar MeshNetwork.m1 normalGen 20
@@ -203,7 +210,7 @@ attr interpolationmode none
 attr recordingmode last
 attr source altitudeSig
 attr title "Drone Altitude, last"
-scalar MeshNetwork.m1 batteryStat:last 1923.6100000000229
+scalar MeshNetwork.m1 batteryStat:last 723.6099999999988
 attr interpolationmode none
 attr recordingmode last
 attr source batterySig
@@ -262,7 +269,7 @@ par MeshNetwork.m2 typename "\"meshdtn.NetNode\""
 par MeshNetwork.m2 nodeId 2
 par MeshNetwork.m2 nodeType "\"mobile\""
 par MeshNetwork.m2 isDrone false
-par MeshNetwork.m2 battery 2000
+par MeshNetwork.m2 battery 800
 par MeshNetwork.m2 sendInterval 8s
 attr unit s
 par MeshNetwork.m2 routingMode 2
@@ -271,20 +278,23 @@ par MeshNetwork.m2 areaWidth 600
 par MeshNetwork.m2 areaHeight 400
 par MeshNetwork.m2 droneSpeed 0mps
 attr unit mps
-par MeshNetwork.m2 batteryThreshold 40
+par MeshNetwork.m2 batteryThreshold 45
 par MeshNetwork.m2 droneAltitude 0
 par MeshNetwork.m2 coverageRadius 0
-par MeshNetwork.m2 scenario "\"generic\""
+par MeshNetwork.m2 scenario "\"energy_critical\""
 scalar MeshNetwork.m2 generated 23
 scalar MeshNetwork.m2 delivered 17
 scalar MeshNetwork.m2 dropped 149
 scalar MeshNetwork.m2 stored 329
 scalar MeshNetwork.m2 PDR_% 38.867924528301884
-scalar MeshNetwork.m2 nodePDR_% 73.91304347826087
+scalar MeshNetwork.m2 nodePDR_% 34.78260869565217
+scalar MeshNetwork.m2 nodeEmerPDR_% 75
+scalar MeshNetwork.m2 srcDelivered 8
+scalar MeshNetwork.m2 srcEmerDelivered 3
 scalar MeshNetwork.m2 emergencyPDR_% 79.8076923076923
 scalar MeshNetwork.m2 avgDelay_s 1.866352951220528
 scalar MeshNetwork.m2 avgHops 1.1176470588235294
-scalar MeshNetwork.m2 batteryLeft 1907.9600000000312
+scalar MeshNetwork.m2 batteryLeft 707.9599999999945
 scalar MeshNetwork.m2 emergencyGen 4
 scalar MeshNetwork.m2 emergencyDel 4
 scalar MeshNetwork.m2 normalGen 19
@@ -304,7 +314,7 @@ attr interpolationmode none
 attr recordingmode last
 attr source altitudeSig
 attr title "Drone Altitude, last"
-scalar MeshNetwork.m2 batteryStat:last 1907.9600000000312
+scalar MeshNetwork.m2 batteryStat:last 707.9599999999945
 attr interpolationmode none
 attr recordingmode last
 attr source batterySig
@@ -363,7 +373,7 @@ par MeshNetwork.m3 typename "\"meshdtn.NetNode\""
 par MeshNetwork.m3 nodeId 3
 par MeshNetwork.m3 nodeType "\"mobile\""
 par MeshNetwork.m3 isDrone false
-par MeshNetwork.m3 battery 2000
+par MeshNetwork.m3 battery 800
 par MeshNetwork.m3 sendInterval 8s
 attr unit s
 par MeshNetwork.m3 routingMode 2
@@ -372,20 +382,23 @@ par MeshNetwork.m3 areaWidth 600
 par MeshNetwork.m3 areaHeight 400
 par MeshNetwork.m3 droneSpeed 0mps
 attr unit mps
-par MeshNetwork.m3 batteryThreshold 40
+par MeshNetwork.m3 batteryThreshold 45
 par MeshNetwork.m3 droneAltitude 0
 par MeshNetwork.m3 coverageRadius 0
-par MeshNetwork.m3 scenario "\"generic\""
+par MeshNetwork.m3 scenario "\"energy_critical\""
 scalar MeshNetwork.m3 generated 23
 scalar MeshNetwork.m3 delivered 15
 scalar MeshNetwork.m3 dropped 78
 scalar MeshNetwork.m3 stored 253
 scalar MeshNetwork.m3 PDR_% 38.867924528301884
-scalar MeshNetwork.m3 nodePDR_% 65.21739130434783
+scalar MeshNetwork.m3 nodePDR_% 47.82608695652174
+scalar MeshNetwork.m3 nodeEmerPDR_% 80
+scalar MeshNetwork.m3 srcDelivered 11
+scalar MeshNetwork.m3 srcEmerDelivered 4
 scalar MeshNetwork.m3 emergencyPDR_% 79.8076923076923
 scalar MeshNetwork.m3 avgDelay_s 8.000271756963334
 scalar MeshNetwork.m3 avgHops 1.4
-scalar MeshNetwork.m3 batteryLeft 1916.110000000026
+scalar MeshNetwork.m3 batteryLeft 716.1099999999982
 scalar MeshNetwork.m3 emergencyGen 5
 scalar MeshNetwork.m3 emergencyDel 4
 scalar MeshNetwork.m3 normalGen 18
@@ -405,7 +418,7 @@ attr interpolationmode none
 attr recordingmode last
 attr source altitudeSig
 attr title "Drone Altitude, last"
-scalar MeshNetwork.m3 batteryStat:last 1916.110000000026
+scalar MeshNetwork.m3 batteryStat:last 716.1099999999982
 attr interpolationmode none
 attr recordingmode last
 attr source batterySig
@@ -464,7 +477,7 @@ par MeshNetwork.m4 typename "\"meshdtn.NetNode\""
 par MeshNetwork.m4 nodeId 4
 par MeshNetwork.m4 nodeType "\"mobile\""
 par MeshNetwork.m4 isDrone false
-par MeshNetwork.m4 battery 2000
+par MeshNetwork.m4 battery 800
 par MeshNetwork.m4 sendInterval 8s
 attr unit s
 par MeshNetwork.m4 routingMode 2
@@ -473,20 +486,23 @@ par MeshNetwork.m4 areaWidth 600
 par MeshNetwork.m4 areaHeight 400
 par MeshNetwork.m4 droneSpeed 0mps
 attr unit mps
-par MeshNetwork.m4 batteryThreshold 40
+par MeshNetwork.m4 batteryThreshold 45
 par MeshNetwork.m4 droneAltitude 0
 par MeshNetwork.m4 coverageRadius 0
-par MeshNetwork.m4 scenario "\"generic\""
+par MeshNetwork.m4 scenario "\"energy_critical\""
 scalar MeshNetwork.m4 generated 23
 scalar MeshNetwork.m4 delivered 18
 scalar MeshNetwork.m4 dropped 24
 scalar MeshNetwork.m4 stored 193
 scalar MeshNetwork.m4 PDR_% 38.867924528301884
-scalar MeshNetwork.m4 nodePDR_% 78.26086956521739
+scalar MeshNetwork.m4 nodePDR_% 17.391304347826086
+scalar MeshNetwork.m4 nodeEmerPDR_% 20
+scalar MeshNetwork.m4 srcDelivered 4
+scalar MeshNetwork.m4 srcEmerDelivered 1
 scalar MeshNetwork.m4 emergencyPDR_% 79.8076923076923
 scalar MeshNetwork.m4 avgDelay_s 7.989964911208004
 scalar MeshNetwork.m4 avgHops 1.6111111111111112
-scalar MeshNetwork.m4 batteryLeft 1933.7800000000198
+scalar MeshNetwork.m4 batteryLeft 733.7799999999999
 scalar MeshNetwork.m4 emergencyGen 5
 scalar MeshNetwork.m4 emergencyDel 6
 scalar MeshNetwork.m4 normalGen 18
@@ -506,7 +522,7 @@ attr interpolationmode none
 attr recordingmode last
 attr source altitudeSig
 attr title "Drone Altitude, last"
-scalar MeshNetwork.m4 batteryStat:last 1933.7800000000198
+scalar MeshNetwork.m4 batteryStat:last 733.7799999999999
 attr interpolationmode none
 attr recordingmode last
 attr source batterySig
@@ -565,7 +581,7 @@ par MeshNetwork.m5 typename "\"meshdtn.NetNode\""
 par MeshNetwork.m5 nodeId 5
 par MeshNetwork.m5 nodeType "\"mobile\""
 par MeshNetwork.m5 isDrone false
-par MeshNetwork.m5 battery 2000
+par MeshNetwork.m5 battery 800
 par MeshNetwork.m5 sendInterval 8s
 attr unit s
 par MeshNetwork.m5 routingMode 2
@@ -574,20 +590,23 @@ par MeshNetwork.m5 areaWidth 600
 par MeshNetwork.m5 areaHeight 400
 par MeshNetwork.m5 droneSpeed 0mps
 attr unit mps
-par MeshNetwork.m5 batteryThreshold 40
+par MeshNetwork.m5 batteryThreshold 45
 par MeshNetwork.m5 droneAltitude 0
 par MeshNetwork.m5 coverageRadius 0
-par MeshNetwork.m5 scenario "\"generic\""
+par MeshNetwork.m5 scenario "\"energy_critical\""
 scalar MeshNetwork.m5 generated 24
 scalar MeshNetwork.m5 delivered 12
 scalar MeshNetwork.m5 dropped 54
 scalar MeshNetwork.m5 stored 222
 scalar MeshNetwork.m5 PDR_% 38.867924528301884
-scalar MeshNetwork.m5 nodePDR_% 50
+scalar MeshNetwork.m5 nodePDR_% 25
+scalar MeshNetwork.m5 nodeEmerPDR_% 50
+scalar MeshNetwork.m5 srcDelivered 6
+scalar MeshNetwork.m5 srcEmerDelivered 1
 scalar MeshNetwork.m5 emergencyPDR_% 79.8076923076923
 scalar MeshNetwork.m5 avgDelay_s 10.259584876782332
 scalar MeshNetwork.m5 avgHops 1.75
-scalar MeshNetwork.m5 batteryLeft 1929.42000000002
+scalar MeshNetwork.m5 batteryLeft 729.4199999999985
 scalar MeshNetwork.m5 emergencyGen 2
 scalar MeshNetwork.m5 emergencyDel 4
 scalar MeshNetwork.m5 normalGen 22
@@ -607,7 +626,7 @@ attr interpolationmode none
 attr recordingmode last
 attr source altitudeSig
 attr title "Drone Altitude, last"
-scalar MeshNetwork.m5 batteryStat:last 1929.42000000002
+scalar MeshNetwork.m5 batteryStat:last 729.4199999999985
 attr interpolationmode none
 attr recordingmode last
 attr source batterySig
@@ -666,7 +685,7 @@ par MeshNetwork.m6 typename "\"meshdtn.NetNode\""
 par MeshNetwork.m6 nodeId 6
 par MeshNetwork.m6 nodeType "\"mobile\""
 par MeshNetwork.m6 isDrone false
-par MeshNetwork.m6 battery 2000
+par MeshNetwork.m6 battery 800
 par MeshNetwork.m6 sendInterval 8s
 attr unit s
 par MeshNetwork.m6 routingMode 2
@@ -675,20 +694,23 @@ par MeshNetwork.m6 areaWidth 600
 par MeshNetwork.m6 areaHeight 400
 par MeshNetwork.m6 droneSpeed 0mps
 attr unit mps
-par MeshNetwork.m6 batteryThreshold 40
+par MeshNetwork.m6 batteryThreshold 45
 par MeshNetwork.m6 droneAltitude 0
 par MeshNetwork.m6 coverageRadius 0
-par MeshNetwork.m6 scenario "\"generic\""
+par MeshNetwork.m6 scenario "\"energy_critical\""
 scalar MeshNetwork.m6 generated 24
 scalar MeshNetwork.m6 delivered 23
 scalar MeshNetwork.m6 dropped 55
 scalar MeshNetwork.m6 stored 228
 scalar MeshNetwork.m6 PDR_% 38.867924528301884
-scalar MeshNetwork.m6 nodePDR_% 95.83333333333333
+scalar MeshNetwork.m6 nodePDR_% 33.333333333333336
+scalar MeshNetwork.m6 nodeEmerPDR_% 100
+scalar MeshNetwork.m6 srcDelivered 8
+scalar MeshNetwork.m6 srcEmerDelivered 5
 scalar MeshNetwork.m6 emergencyPDR_% 79.8076923076923
 scalar MeshNetwork.m6 avgDelay_s 6.068714617401697
 scalar MeshNetwork.m6 avgHops 1.3478260869565217
-scalar MeshNetwork.m6 batteryLeft 1919.2100000000244
+scalar MeshNetwork.m6 batteryLeft 719.2099999999986
 scalar MeshNetwork.m6 emergencyGen 5
 scalar MeshNetwork.m6 emergencyDel 10
 scalar MeshNetwork.m6 normalGen 19
@@ -708,7 +730,7 @@ attr interpolationmode none
 attr recordingmode last
 attr source altitudeSig
 attr title "Drone Altitude, last"
-scalar MeshNetwork.m6 batteryStat:last 1919.2100000000244
+scalar MeshNetwork.m6 batteryStat:last 719.2099999999986
 attr interpolationmode none
 attr recordingmode last
 attr source batterySig
@@ -767,7 +789,7 @@ par MeshNetwork.m7 typename "\"meshdtn.NetNode\""
 par MeshNetwork.m7 nodeId 7
 par MeshNetwork.m7 nodeType "\"mobile\""
 par MeshNetwork.m7 isDrone false
-par MeshNetwork.m7 battery 2000
+par MeshNetwork.m7 battery 800
 par MeshNetwork.m7 sendInterval 8s
 attr unit s
 par MeshNetwork.m7 routingMode 2
@@ -776,20 +798,23 @@ par MeshNetwork.m7 areaWidth 600
 par MeshNetwork.m7 areaHeight 400
 par MeshNetwork.m7 droneSpeed 0mps
 attr unit mps
-par MeshNetwork.m7 batteryThreshold 40
+par MeshNetwork.m7 batteryThreshold 45
 par MeshNetwork.m7 droneAltitude 0
 par MeshNetwork.m7 coverageRadius 0
-par MeshNetwork.m7 scenario "\"generic\""
+par MeshNetwork.m7 scenario "\"energy_critical\""
 scalar MeshNetwork.m7 generated 23
 scalar MeshNetwork.m7 delivered 10
 scalar MeshNetwork.m7 dropped 117
 scalar MeshNetwork.m7 stored 294
 scalar MeshNetwork.m7 PDR_% 38.867924528301884
-scalar MeshNetwork.m7 nodePDR_% 43.47826086956522
+scalar MeshNetwork.m7 nodePDR_% 39.130434782608695
+scalar MeshNetwork.m7 nodeEmerPDR_% 60
+scalar MeshNetwork.m7 srcDelivered 9
+scalar MeshNetwork.m7 srcEmerDelivered 3
 scalar MeshNetwork.m7 emergencyPDR_% 79.8076923076923
 scalar MeshNetwork.m7 avgDelay_s 5.008468054858398
 scalar MeshNetwork.m7 avgHops 1.1
-scalar MeshNetwork.m7 batteryLeft 1910.610000000027
+scalar MeshNetwork.m7 batteryLeft 710.609999999995
 scalar MeshNetwork.m7 emergencyGen 5
 scalar MeshNetwork.m7 emergencyDel 2
 scalar MeshNetwork.m7 normalGen 18
@@ -809,7 +834,7 @@ attr interpolationmode none
 attr recordingmode last
 attr source altitudeSig
 attr title "Drone Altitude, last"
-scalar MeshNetwork.m7 batteryStat:last 1910.610000000027
+scalar MeshNetwork.m7 batteryStat:last 710.609999999995
 attr interpolationmode none
 attr recordingmode last
 attr source batterySig
@@ -868,7 +893,7 @@ par MeshNetwork.m8 typename "\"meshdtn.NetNode\""
 par MeshNetwork.m8 nodeId 8
 par MeshNetwork.m8 nodeType "\"mobile\""
 par MeshNetwork.m8 isDrone false
-par MeshNetwork.m8 battery 2000
+par MeshNetwork.m8 battery 800
 par MeshNetwork.m8 sendInterval 8s
 attr unit s
 par MeshNetwork.m8 routingMode 2
@@ -877,20 +902,23 @@ par MeshNetwork.m8 areaWidth 600
 par MeshNetwork.m8 areaHeight 400
 par MeshNetwork.m8 droneSpeed 0mps
 attr unit mps
-par MeshNetwork.m8 batteryThreshold 40
+par MeshNetwork.m8 batteryThreshold 45
 par MeshNetwork.m8 droneAltitude 0
 par MeshNetwork.m8 coverageRadius 0
-par MeshNetwork.m8 scenario "\"generic\""
+par MeshNetwork.m8 scenario "\"energy_critical\""
 scalar MeshNetwork.m8 generated 23
 scalar MeshNetwork.m8 delivered 17
 scalar MeshNetwork.m8 dropped 70
 scalar MeshNetwork.m8 stored 246
 scalar MeshNetwork.m8 PDR_% 38.867924528301884
-scalar MeshNetwork.m8 nodePDR_% 73.91304347826087
+scalar MeshNetwork.m8 nodePDR_% 39.130434782608695
+scalar MeshNetwork.m8 nodeEmerPDR_% 50
+scalar MeshNetwork.m8 srcDelivered 9
+scalar MeshNetwork.m8 srcEmerDelivered 2
 scalar MeshNetwork.m8 emergencyPDR_% 79.8076923076923
 scalar MeshNetwork.m8 avgDelay_s 4.621508756505356
 scalar MeshNetwork.m8 avgHops 1.1764705882352942
-scalar MeshNetwork.m8 batteryLeft 1919.5300000000254
+scalar MeshNetwork.m8 batteryLeft 719.5299999999982
 scalar MeshNetwork.m8 emergencyGen 4
 scalar MeshNetwork.m8 emergencyDel 8
 scalar MeshNetwork.m8 normalGen 19
@@ -910,7 +938,7 @@ attr interpolationmode none
 attr recordingmode last
 attr source altitudeSig
 attr title "Drone Altitude, last"
-scalar MeshNetwork.m8 batteryStat:last 1919.5300000000254
+scalar MeshNetwork.m8 batteryStat:last 719.5299999999982
 attr interpolationmode none
 attr recordingmode last
 attr source batterySig
@@ -969,7 +997,7 @@ par MeshNetwork.m9 typename "\"meshdtn.NetNode\""
 par MeshNetwork.m9 nodeId 9
 par MeshNetwork.m9 nodeType "\"mobile\""
 par MeshNetwork.m9 isDrone false
-par MeshNetwork.m9 battery 2000
+par MeshNetwork.m9 battery 800
 par MeshNetwork.m9 sendInterval 8s
 attr unit s
 par MeshNetwork.m9 routingMode 2
@@ -978,20 +1006,23 @@ par MeshNetwork.m9 areaWidth 600
 par MeshNetwork.m9 areaHeight 400
 par MeshNetwork.m9 droneSpeed 0mps
 attr unit mps
-par MeshNetwork.m9 batteryThreshold 40
+par MeshNetwork.m9 batteryThreshold 45
 par MeshNetwork.m9 droneAltitude 0
 par MeshNetwork.m9 coverageRadius 0
-par MeshNetwork.m9 scenario "\"generic\""
+par MeshNetwork.m9 scenario "\"energy_critical\""
 scalar MeshNetwork.m9 generated 23
 scalar MeshNetwork.m9 delivered 13
 scalar MeshNetwork.m9 dropped 32
 scalar MeshNetwork.m9 stored 188
 scalar MeshNetwork.m9 PDR_% 38.867924528301884
-scalar MeshNetwork.m9 nodePDR_% 56.52173913043478
+scalar MeshNetwork.m9 nodePDR_% 30.434782608695652
+scalar MeshNetwork.m9 nodeEmerPDR_% 80
+scalar MeshNetwork.m9 srcDelivered 7
+scalar MeshNetwork.m9 srcEmerDelivered 4
 scalar MeshNetwork.m9 emergencyPDR_% 79.8076923076923
 scalar MeshNetwork.m9 avgDelay_s 7.609645567449002
 scalar MeshNetwork.m9 avgHops 1.3076923076923077
-scalar MeshNetwork.m9 batteryLeft 1925.6700000000194
+scalar MeshNetwork.m9 batteryLeft 725.6699999999992
 scalar MeshNetwork.m9 emergencyGen 5
 scalar MeshNetwork.m9 emergencyDel 4
 scalar MeshNetwork.m9 normalGen 18
@@ -1011,7 +1042,7 @@ attr interpolationmode none
 attr recordingmode last
 attr source altitudeSig
 attr title "Drone Altitude, last"
-scalar MeshNetwork.m9 batteryStat:last 1925.6700000000194
+scalar MeshNetwork.m9 batteryStat:last 725.6699999999992
 attr interpolationmode none
 attr recordingmode last
 attr source batterySig
@@ -1070,7 +1101,7 @@ par MeshNetwork.m10 typename "\"meshdtn.NetNode\""
 par MeshNetwork.m10 nodeId 10
 par MeshNetwork.m10 nodeType "\"mobile\""
 par MeshNetwork.m10 isDrone false
-par MeshNetwork.m10 battery 2000
+par MeshNetwork.m10 battery 800
 par MeshNetwork.m10 sendInterval 8s
 attr unit s
 par MeshNetwork.m10 routingMode 2
@@ -1079,20 +1110,23 @@ par MeshNetwork.m10 areaWidth 600
 par MeshNetwork.m10 areaHeight 400
 par MeshNetwork.m10 droneSpeed 0mps
 attr unit mps
-par MeshNetwork.m10 batteryThreshold 40
+par MeshNetwork.m10 batteryThreshold 45
 par MeshNetwork.m10 droneAltitude 0
 par MeshNetwork.m10 coverageRadius 0
-par MeshNetwork.m10 scenario "\"generic\""
+par MeshNetwork.m10 scenario "\"energy_critical\""
 scalar MeshNetwork.m10 generated 24
 scalar MeshNetwork.m10 delivered 7
 scalar MeshNetwork.m10 dropped 3
 scalar MeshNetwork.m10 stored 117
 scalar MeshNetwork.m10 PDR_% 38.867924528301884
-scalar MeshNetwork.m10 nodePDR_% 29.166666666666668
+scalar MeshNetwork.m10 nodePDR_% 33.333333333333336
+scalar MeshNetwork.m10 nodeEmerPDR_% 62.5
+scalar MeshNetwork.m10 srcDelivered 8
+scalar MeshNetwork.m10 srcEmerDelivered 5
 scalar MeshNetwork.m10 emergencyPDR_% 79.8076923076923
 scalar MeshNetwork.m10 avgDelay_s 4.704170789134422
 scalar MeshNetwork.m10 avgHops 1.7142857142857142
-scalar MeshNetwork.m10 batteryLeft 1946.780000000003
+scalar MeshNetwork.m10 batteryLeft 746.7800000000025
 scalar MeshNetwork.m10 emergencyGen 8
 scalar MeshNetwork.m10 emergencyDel 4
 scalar MeshNetwork.m10 normalGen 16
@@ -1112,7 +1146,7 @@ attr interpolationmode none
 attr recordingmode last
 attr source altitudeSig
 attr title "Drone Altitude, last"
-scalar MeshNetwork.m10 batteryStat:last 1946.780000000003
+scalar MeshNetwork.m10 batteryStat:last 746.7800000000025
 attr interpolationmode none
 attr recordingmode last
 attr source batterySig
@@ -1171,7 +1205,7 @@ par MeshNetwork.m11 typename "\"meshdtn.NetNode\""
 par MeshNetwork.m11 nodeId 11
 par MeshNetwork.m11 nodeType "\"mobile\""
 par MeshNetwork.m11 isDrone false
-par MeshNetwork.m11 battery 2000
+par MeshNetwork.m11 battery 800
 par MeshNetwork.m11 sendInterval 8s
 attr unit s
 par MeshNetwork.m11 routingMode 2
@@ -1180,20 +1214,23 @@ par MeshNetwork.m11 areaWidth 600
 par MeshNetwork.m11 areaHeight 400
 par MeshNetwork.m11 droneSpeed 0mps
 attr unit mps
-par MeshNetwork.m11 batteryThreshold 40
+par MeshNetwork.m11 batteryThreshold 45
 par MeshNetwork.m11 droneAltitude 0
 par MeshNetwork.m11 coverageRadius 0
-par MeshNetwork.m11 scenario "\"generic\""
+par MeshNetwork.m11 scenario "\"energy_critical\""
 scalar MeshNetwork.m11 generated 24
 scalar MeshNetwork.m11 delivered 11
 scalar MeshNetwork.m11 dropped 7
 scalar MeshNetwork.m11 stored 138
 scalar MeshNetwork.m11 PDR_% 38.867924528301884
-scalar MeshNetwork.m11 nodePDR_% 45.833333333333336
+scalar MeshNetwork.m11 nodePDR_% 33.333333333333336
+scalar MeshNetwork.m11 nodeEmerPDR_% 100
+scalar MeshNetwork.m11 srcDelivered 8
+scalar MeshNetwork.m11 srcEmerDelivered 5
 scalar MeshNetwork.m11 emergencyPDR_% 79.8076923076923
 scalar MeshNetwork.m11 avgDelay_s 5.024882328987998
 scalar MeshNetwork.m11 avgHops 1.2727272727272727
-scalar MeshNetwork.m11 batteryLeft 1937.330000000012
+scalar MeshNetwork.m11 batteryLeft 737.3299999999994
 scalar MeshNetwork.m11 emergencyGen 5
 scalar MeshNetwork.m11 emergencyDel 6
 scalar MeshNetwork.m11 normalGen 19
@@ -1213,7 +1250,7 @@ attr interpolationmode none
 attr recordingmode last
 attr source altitudeSig
 attr title "Drone Altitude, last"
-scalar MeshNetwork.m11 batteryStat:last 1937.330000000012
+scalar MeshNetwork.m11 batteryStat:last 737.3299999999994
 attr interpolationmode none
 attr recordingmode last
 attr source batterySig
@@ -1272,7 +1309,7 @@ par MeshNetwork.m12 typename "\"meshdtn.NetNode\""
 par MeshNetwork.m12 nodeId 12
 par MeshNetwork.m12 nodeType "\"mobile\""
 par MeshNetwork.m12 isDrone false
-par MeshNetwork.m12 battery 2000
+par MeshNetwork.m12 battery 800
 par MeshNetwork.m12 sendInterval 8s
 attr unit s
 par MeshNetwork.m12 routingMode 2
@@ -1281,20 +1318,23 @@ par MeshNetwork.m12 areaWidth 600
 par MeshNetwork.m12 areaHeight 400
 par MeshNetwork.m12 droneSpeed 0mps
 attr unit mps
-par MeshNetwork.m12 batteryThreshold 40
+par MeshNetwork.m12 batteryThreshold 45
 par MeshNetwork.m12 droneAltitude 0
 par MeshNetwork.m12 coverageRadius 0
-par MeshNetwork.m12 scenario "\"generic\""
+par MeshNetwork.m12 scenario "\"energy_critical\""
 scalar MeshNetwork.m12 generated 22
 scalar MeshNetwork.m12 delivered 7
 scalar MeshNetwork.m12 dropped 1
 scalar MeshNetwork.m12 stored 134
 scalar MeshNetwork.m12 PDR_% 38.867924528301884
-scalar MeshNetwork.m12 nodePDR_% 31.818181818181817
+scalar MeshNetwork.m12 nodePDR_% 36.36363636363637
+scalar MeshNetwork.m12 nodeEmerPDR_% 85.71428571428571
+scalar MeshNetwork.m12 srcDelivered 8
+scalar MeshNetwork.m12 srcEmerDelivered 6
 scalar MeshNetwork.m12 emergencyPDR_% 79.8076923076923
 scalar MeshNetwork.m12 avgDelay_s 4.167314061378858
 scalar MeshNetwork.m12 avgHops 1
-scalar MeshNetwork.m12 batteryLeft 1936.9000000000133
+scalar MeshNetwork.m12 batteryLeft 736.8999999999997
 scalar MeshNetwork.m12 emergencyGen 7
 scalar MeshNetwork.m12 emergencyDel 3
 scalar MeshNetwork.m12 normalGen 15
@@ -1314,7 +1354,7 @@ attr interpolationmode none
 attr recordingmode last
 attr source altitudeSig
 attr title "Drone Altitude, last"
-scalar MeshNetwork.m12 batteryStat:last 1936.9000000000133
+scalar MeshNetwork.m12 batteryStat:last 736.8999999999997
 attr interpolationmode none
 attr recordingmode last
 attr source batterySig
@@ -1373,7 +1413,7 @@ par MeshNetwork.m13 typename "\"meshdtn.NetNode\""
 par MeshNetwork.m13 nodeId 13
 par MeshNetwork.m13 nodeType "\"mobile\""
 par MeshNetwork.m13 isDrone false
-par MeshNetwork.m13 battery 2000
+par MeshNetwork.m13 battery 800
 par MeshNetwork.m13 sendInterval 8s
 attr unit s
 par MeshNetwork.m13 routingMode 2
@@ -1382,20 +1422,23 @@ par MeshNetwork.m13 areaWidth 600
 par MeshNetwork.m13 areaHeight 400
 par MeshNetwork.m13 droneSpeed 0mps
 attr unit mps
-par MeshNetwork.m13 batteryThreshold 40
+par MeshNetwork.m13 batteryThreshold 45
 par MeshNetwork.m13 droneAltitude 0
 par MeshNetwork.m13 coverageRadius 0
-par MeshNetwork.m13 scenario "\"generic\""
+par MeshNetwork.m13 scenario "\"energy_critical\""
 scalar MeshNetwork.m13 generated 23
 scalar MeshNetwork.m13 delivered 5
 scalar MeshNetwork.m13 dropped 11
 scalar MeshNetwork.m13 stored 138
 scalar MeshNetwork.m13 PDR_% 38.867924528301884
-scalar MeshNetwork.m13 nodePDR_% 21.73913043478261
+scalar MeshNetwork.m13 nodePDR_% 52.17391304347826
+scalar MeshNetwork.m13 nodeEmerPDR_% 100
+scalar MeshNetwork.m13 srcDelivered 12
+scalar MeshNetwork.m13 srcEmerDelivered 5
 scalar MeshNetwork.m13 emergencyPDR_% 79.8076923076923
 scalar MeshNetwork.m13 avgDelay_s 3.9910616584670002
 scalar MeshNetwork.m13 avgHops 1.2
-scalar MeshNetwork.m13 batteryLeft 1942.1500000000117
+scalar MeshNetwork.m13 batteryLeft 742.1499999999995
 scalar MeshNetwork.m13 emergencyGen 5
 scalar MeshNetwork.m13 emergencyDel 3
 scalar MeshNetwork.m13 normalGen 18
@@ -1415,7 +1458,7 @@ attr interpolationmode none
 attr recordingmode last
 attr source altitudeSig
 attr title "Drone Altitude, last"
-scalar MeshNetwork.m13 batteryStat:last 1942.1500000000117
+scalar MeshNetwork.m13 batteryStat:last 742.1499999999995
 attr interpolationmode none
 attr recordingmode last
 attr source batterySig
@@ -1474,7 +1517,7 @@ par MeshNetwork.m14 typename "\"meshdtn.NetNode\""
 par MeshNetwork.m14 nodeId 14
 par MeshNetwork.m14 nodeType "\"mobile\""
 par MeshNetwork.m14 isDrone false
-par MeshNetwork.m14 battery 2000
+par MeshNetwork.m14 battery 800
 par MeshNetwork.m14 sendInterval 8s
 attr unit s
 par MeshNetwork.m14 routingMode 2
@@ -1483,20 +1526,23 @@ par MeshNetwork.m14 areaWidth 600
 par MeshNetwork.m14 areaHeight 400
 par MeshNetwork.m14 droneSpeed 0mps
 attr unit mps
-par MeshNetwork.m14 batteryThreshold 40
+par MeshNetwork.m14 batteryThreshold 45
 par MeshNetwork.m14 droneAltitude 0
 par MeshNetwork.m14 coverageRadius 0
-par MeshNetwork.m14 scenario "\"generic\""
+par MeshNetwork.m14 scenario "\"energy_critical\""
 scalar MeshNetwork.m14 generated 24
 scalar MeshNetwork.m14 delivered 2
 scalar MeshNetwork.m14 dropped 1
 scalar MeshNetwork.m14 stored 104
 scalar MeshNetwork.m14 PDR_% 38.867924528301884
-scalar MeshNetwork.m14 nodePDR_% 8.333333333333334
+scalar MeshNetwork.m14 nodePDR_% 20.833333333333332
+scalar MeshNetwork.m14 nodeEmerPDR_% 0
+scalar MeshNetwork.m14 srcDelivered 5
+scalar MeshNetwork.m14 srcEmerDelivered 0
 scalar MeshNetwork.m14 emergencyPDR_% 79.8076923076923
 scalar MeshNetwork.m14 avgDelay_s 4.115491159028501
 scalar MeshNetwork.m14 avgHops 1
-scalar MeshNetwork.m14 batteryLeft 1952.6500000000021
+scalar MeshNetwork.m14 batteryLeft 752.6500000000024
 scalar MeshNetwork.m14 emergencyGen 0
 scalar MeshNetwork.m14 emergencyDel 2
 scalar MeshNetwork.m14 normalGen 24
@@ -1516,7 +1562,7 @@ attr interpolationmode none
 attr recordingmode last
 attr source altitudeSig
 attr title "Drone Altitude, last"
-scalar MeshNetwork.m14 batteryStat:last 1952.6500000000021
+scalar MeshNetwork.m14 batteryStat:last 752.6500000000024
 attr interpolationmode none
 attr recordingmode last
 attr source batterySig
@@ -1575,7 +1621,7 @@ par MeshNetwork.drone0 typename "\"meshdtn.NetNode\""
 par MeshNetwork.drone0 nodeId 15
 par MeshNetwork.drone0 nodeType "\"mobile\""
 par MeshNetwork.drone0 isDrone true
-par MeshNetwork.drone0 battery 12000
+par MeshNetwork.drone0 battery 4000
 par MeshNetwork.drone0 sendInterval 1s
 attr unit s
 par MeshNetwork.drone0 routingMode 2
@@ -1584,20 +1630,23 @@ par MeshNetwork.drone0 areaWidth 600
 par MeshNetwork.drone0 areaHeight 400
 par MeshNetwork.drone0 droneSpeed 20mps
 attr unit mps
-par MeshNetwork.drone0 batteryThreshold 30
+par MeshNetwork.drone0 batteryThreshold 35
 par MeshNetwork.drone0 droneAltitude 1
 par MeshNetwork.drone0 coverageRadius 150
-par MeshNetwork.drone0 scenario "\"generic\""
+par MeshNetwork.drone0 scenario "\"energy_critical\""
 scalar MeshNetwork.drone0 generated 90
 scalar MeshNetwork.drone0 delivered 11
 scalar MeshNetwork.drone0 dropped 0
 scalar MeshNetwork.drone0 stored 257
 scalar MeshNetwork.drone0 PDR_% 38.867924528301884
-scalar MeshNetwork.drone0 nodePDR_% 12.222222222222221
+scalar MeshNetwork.drone0 nodePDR_% 50
+scalar MeshNetwork.drone0 nodeEmerPDR_% 89.47368421052632
+scalar MeshNetwork.drone0 srcDelivered 45
+scalar MeshNetwork.drone0 srcEmerDelivered 17
 scalar MeshNetwork.drone0 emergencyPDR_% 79.8076923076923
 scalar MeshNetwork.drone0 avgDelay_s 4.372639855105089
 scalar MeshNetwork.drone0 avgHops 1.1818181818181819
-scalar MeshNetwork.drone0 batteryLeft 11730.58000000013
+scalar MeshNetwork.drone0 batteryLeft 3730.579999999978
 scalar MeshNetwork.drone0 emergencyGen 19
 scalar MeshNetwork.drone0 emergencyDel 6
 scalar MeshNetwork.drone0 normalGen 71
@@ -1619,7 +1668,7 @@ attr interpolationmode none
 attr recordingmode last
 attr source altitudeSig
 attr title "Drone Altitude, last"
-scalar MeshNetwork.drone0 batteryStat:last 11730.58000000013
+scalar MeshNetwork.drone0 batteryStat:last 3730.579999999978
 attr interpolationmode none
 attr recordingmode last
 attr source batterySig
@@ -1678,7 +1727,7 @@ par MeshNetwork.drone1 typename "\"meshdtn.NetNode\""
 par MeshNetwork.drone1 nodeId 16
 par MeshNetwork.drone1 nodeType "\"mobile\""
 par MeshNetwork.drone1 isDrone true
-par MeshNetwork.drone1 battery 12000
+par MeshNetwork.drone1 battery 4000
 par MeshNetwork.drone1 sendInterval 1s
 attr unit s
 par MeshNetwork.drone1 routingMode 2
@@ -1687,20 +1736,23 @@ par MeshNetwork.drone1 areaWidth 600
 par MeshNetwork.drone1 areaHeight 400
 par MeshNetwork.drone1 droneSpeed 20mps
 attr unit mps
-par MeshNetwork.drone1 batteryThreshold 30
+par MeshNetwork.drone1 batteryThreshold 35
 par MeshNetwork.drone1 droneAltitude 1
 par MeshNetwork.drone1 coverageRadius 150
-par MeshNetwork.drone1 scenario "\"generic\""
+par MeshNetwork.drone1 scenario "\"energy_critical\""
 scalar MeshNetwork.drone1 generated 91
 scalar MeshNetwork.drone1 delivered 14
 scalar MeshNetwork.drone1 dropped 0
 scalar MeshNetwork.drone1 stored 276
 scalar MeshNetwork.drone1 PDR_% 38.867924528301884
-scalar MeshNetwork.drone1 nodePDR_% 15.384615384615385
+scalar MeshNetwork.drone1 nodePDR_% 45.05494505494506
+scalar MeshNetwork.drone1 nodeEmerPDR_% 87.5
+scalar MeshNetwork.drone1 srcDelivered 41
+scalar MeshNetwork.drone1 srcEmerDelivered 14
 scalar MeshNetwork.drone1 emergencyPDR_% 79.8076923076923
 scalar MeshNetwork.drone1 avgDelay_s 6.917168836638714
 scalar MeshNetwork.drone1 avgHops 1.0714285714285714
-scalar MeshNetwork.drone1 batteryLeft 11724.789999999977
+scalar MeshNetwork.drone1 batteryLeft 3724.790000000007
 scalar MeshNetwork.drone1 emergencyGen 16
 scalar MeshNetwork.drone1 emergencyDel 6
 scalar MeshNetwork.drone1 normalGen 75
@@ -1722,7 +1774,7 @@ attr interpolationmode none
 attr recordingmode last
 attr source altitudeSig
 attr title "Drone Altitude, last"
-scalar MeshNetwork.drone1 batteryStat:last 11724.789999999977
+scalar MeshNetwork.drone1 batteryStat:last 3724.790000000007
 attr interpolationmode none
 attr recordingmode last
 attr source batterySig

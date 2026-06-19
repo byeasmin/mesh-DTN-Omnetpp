@@ -1,8 +1,8 @@
 version 3
-run SprayAndWait-1-20260619-07:22:38-16432
+run SprayAndWait-1-20260619-19:04:24-7520
 attr configname SprayAndWait
-attr datetime 20260619-07:22:38
-attr datetimef 20260619-072238
+attr datetime 20260619-19:04:24
+attr datetimef 20260619-190424
 attr experiment SprayAndWait
 attr inifile omnetpp.ini
 attr iterationvars ""
@@ -10,7 +10,7 @@ attr iterationvarsd ""
 attr iterationvarsf ""
 attr measurement ""
 attr network meshdtn.MeshNetwork
-attr processid 16432
+attr processid 7520
 attr repetition 1
 attr replication #1
 attr resultdir results
@@ -72,6 +72,9 @@ scalar MeshNetwork.m0 dropped 2
 scalar MeshNetwork.m0 stored 137
 scalar MeshNetwork.m0 PDR_% 32.2992700729927
 scalar MeshNetwork.m0 nodePDR_% 25.925925925925927
+scalar MeshNetwork.m0 nodeEmerPDR_% 55.55555555555556
+scalar MeshNetwork.m0 srcDelivered 7
+scalar MeshNetwork.m0 srcEmerDelivered 5
 scalar MeshNetwork.m0 emergencyPDR_% 87.1559633027523
 scalar MeshNetwork.m0 avgDelay_s 11.367447790933426
 scalar MeshNetwork.m0 avgHops 1.4285714285714286
@@ -172,7 +175,10 @@ scalar MeshNetwork.m1 delivered 8
 scalar MeshNetwork.m1 dropped 22
 scalar MeshNetwork.m1 stored 161
 scalar MeshNetwork.m1 PDR_% 32.2992700729927
-scalar MeshNetwork.m1 nodePDR_% 30.76923076923077
+scalar MeshNetwork.m1 nodePDR_% 50
+scalar MeshNetwork.m1 nodeEmerPDR_% 83.33333333333333
+scalar MeshNetwork.m1 srcDelivered 13
+scalar MeshNetwork.m1 srcEmerDelivered 5
 scalar MeshNetwork.m1 emergencyPDR_% 87.1559633027523
 scalar MeshNetwork.m1 avgDelay_s 11.199279627489496
 scalar MeshNetwork.m1 avgHops 1.625
@@ -273,7 +279,10 @@ scalar MeshNetwork.m2 delivered 9
 scalar MeshNetwork.m2 dropped 48
 scalar MeshNetwork.m2 stored 194
 scalar MeshNetwork.m2 PDR_% 32.2992700729927
-scalar MeshNetwork.m2 nodePDR_% 33.333333333333336
+scalar MeshNetwork.m2 nodePDR_% 22.22222222222222
+scalar MeshNetwork.m2 nodeEmerPDR_% 100
+scalar MeshNetwork.m2 srcDelivered 6
+scalar MeshNetwork.m2 srcEmerDelivered 3
 scalar MeshNetwork.m2 emergencyPDR_% 87.1559633027523
 scalar MeshNetwork.m2 avgDelay_s 13.276518024390334
 scalar MeshNetwork.m2 avgHops 1.6666666666666667
@@ -374,7 +383,10 @@ scalar MeshNetwork.m3 delivered 13
 scalar MeshNetwork.m3 dropped 31
 scalar MeshNetwork.m3 stored 177
 scalar MeshNetwork.m3 PDR_% 32.2992700729927
-scalar MeshNetwork.m3 nodePDR_% 48.148148148148145
+scalar MeshNetwork.m3 nodePDR_% 22.22222222222222
+scalar MeshNetwork.m3 nodeEmerPDR_% 80
+scalar MeshNetwork.m3 srcDelivered 6
+scalar MeshNetwork.m3 srcEmerDelivered 4
 scalar MeshNetwork.m3 emergencyPDR_% 87.1559633027523
 scalar MeshNetwork.m3 avgDelay_s 14.022200586504997
 scalar MeshNetwork.m3 avgHops 2.076923076923077
@@ -475,7 +487,10 @@ scalar MeshNetwork.m4 delivered 4
 scalar MeshNetwork.m4 dropped 11
 scalar MeshNetwork.m4 stored 127
 scalar MeshNetwork.m4 PDR_% 32.2992700729927
-scalar MeshNetwork.m4 nodePDR_% 14.285714285714286
+scalar MeshNetwork.m4 nodePDR_% 28.571428571428573
+scalar MeshNetwork.m4 nodeEmerPDR_% 100
+scalar MeshNetwork.m4 srcDelivered 8
+scalar MeshNetwork.m4 srcEmerDelivered 5
 scalar MeshNetwork.m4 emergencyPDR_% 87.1559633027523
 scalar MeshNetwork.m4 avgDelay_s 31.814611807697744
 scalar MeshNetwork.m4 avgHops 2.25
@@ -576,7 +591,10 @@ scalar MeshNetwork.m5 delivered 8
 scalar MeshNetwork.m5 dropped 3
 scalar MeshNetwork.m5 stored 119
 scalar MeshNetwork.m5 PDR_% 32.2992700729927
-scalar MeshNetwork.m5 nodePDR_% 29.62962962962963
+scalar MeshNetwork.m5 nodePDR_% 25.925925925925927
+scalar MeshNetwork.m5 nodeEmerPDR_% 50
+scalar MeshNetwork.m5 srcDelivered 7
+scalar MeshNetwork.m5 srcEmerDelivered 2
 scalar MeshNetwork.m5 emergencyPDR_% 87.1559633027523
 scalar MeshNetwork.m5 avgDelay_s 33.2253516036715
 scalar MeshNetwork.m5 avgHops 2.375
@@ -677,7 +695,10 @@ scalar MeshNetwork.m6 delivered 6
 scalar MeshNetwork.m6 dropped 39
 scalar MeshNetwork.m6 stored 167
 scalar MeshNetwork.m6 PDR_% 32.2992700729927
-scalar MeshNetwork.m6 nodePDR_% 22.22222222222222
+scalar MeshNetwork.m6 nodePDR_% 29.62962962962963
+scalar MeshNetwork.m6 nodeEmerPDR_% 100
+scalar MeshNetwork.m6 srcDelivered 8
+scalar MeshNetwork.m6 srcEmerDelivered 7
 scalar MeshNetwork.m6 emergencyPDR_% 87.1559633027523
 scalar MeshNetwork.m6 avgDelay_s 10.952159810872834
 scalar MeshNetwork.m6 avgHops 1.5
@@ -778,7 +799,10 @@ scalar MeshNetwork.m7 delivered 21
 scalar MeshNetwork.m7 dropped 66
 scalar MeshNetwork.m7 stored 209
 scalar MeshNetwork.m7 PDR_% 32.2992700729927
-scalar MeshNetwork.m7 nodePDR_% 80.76923076923077
+scalar MeshNetwork.m7 nodePDR_% 30.76923076923077
+scalar MeshNetwork.m7 nodeEmerPDR_% 100
+scalar MeshNetwork.m7 srcDelivered 8
+scalar MeshNetwork.m7 srcEmerDelivered 5
 scalar MeshNetwork.m7 emergencyPDR_% 87.1559633027523
 scalar MeshNetwork.m7 avgDelay_s 15.519302510599621
 scalar MeshNetwork.m7 avgHops 1.5238095238095237
@@ -880,6 +904,9 @@ scalar MeshNetwork.m8 dropped 2
 scalar MeshNetwork.m8 stored 149
 scalar MeshNetwork.m8 PDR_% 32.2992700729927
 scalar MeshNetwork.m8 nodePDR_% 32
+scalar MeshNetwork.m8 nodeEmerPDR_% 75
+scalar MeshNetwork.m8 srcDelivered 8
+scalar MeshNetwork.m8 srcEmerDelivered 3
 scalar MeshNetwork.m8 emergencyPDR_% 87.1559633027523
 scalar MeshNetwork.m8 avgDelay_s 9.901654705763624
 scalar MeshNetwork.m8 avgHops 1.5
@@ -980,7 +1007,10 @@ scalar MeshNetwork.m9 delivered 9
 scalar MeshNetwork.m9 dropped 16
 scalar MeshNetwork.m9 stored 148
 scalar MeshNetwork.m9 PDR_% 32.2992700729927
-scalar MeshNetwork.m9 nodePDR_% 34.61538461538461
+scalar MeshNetwork.m9 nodePDR_% 38.46153846153846
+scalar MeshNetwork.m9 nodeEmerPDR_% 83.33333333333333
+scalar MeshNetwork.m9 srcDelivered 10
+scalar MeshNetwork.m9 srcEmerDelivered 5
 scalar MeshNetwork.m9 emergencyPDR_% 87.1559633027523
 scalar MeshNetwork.m9 avgDelay_s 9.933912755357223
 scalar MeshNetwork.m9 avgHops 1.6666666666666667
@@ -1081,7 +1111,10 @@ scalar MeshNetwork.m10 delivered 9
 scalar MeshNetwork.m10 dropped 22
 scalar MeshNetwork.m10 stored 141
 scalar MeshNetwork.m10 PDR_% 32.2992700729927
-scalar MeshNetwork.m10 nodePDR_% 34.61538461538461
+scalar MeshNetwork.m10 nodePDR_% 15.384615384615385
+scalar MeshNetwork.m10 nodeEmerPDR_% 100
+scalar MeshNetwork.m10 srcDelivered 4
+scalar MeshNetwork.m10 srcEmerDelivered 3
 scalar MeshNetwork.m10 emergencyPDR_% 87.1559633027523
 scalar MeshNetwork.m10 avgDelay_s 12.885954759169557
 scalar MeshNetwork.m10 avgHops 2.4444444444444446
@@ -1183,6 +1216,9 @@ scalar MeshNetwork.m11 dropped 16
 scalar MeshNetwork.m11 stored 155
 scalar MeshNetwork.m11 PDR_% 32.2992700729927
 scalar MeshNetwork.m11 nodePDR_% 36
+scalar MeshNetwork.m11 nodeEmerPDR_% 87.5
+scalar MeshNetwork.m11 srcDelivered 9
+scalar MeshNetwork.m11 srcEmerDelivered 7
 scalar MeshNetwork.m11 emergencyPDR_% 87.1559633027523
 scalar MeshNetwork.m11 avgDelay_s 12.679712210960004
 scalar MeshNetwork.m11 avgHops 1.5555555555555556
@@ -1283,7 +1319,10 @@ scalar MeshNetwork.m12 delivered 13
 scalar MeshNetwork.m12 dropped 45
 scalar MeshNetwork.m12 stored 197
 scalar MeshNetwork.m12 PDR_% 32.2992700729927
-scalar MeshNetwork.m12 nodePDR_% 46.42857142857143
+scalar MeshNetwork.m12 nodePDR_% 39.285714285714285
+scalar MeshNetwork.m12 nodeEmerPDR_% 83.33333333333333
+scalar MeshNetwork.m12 srcDelivered 11
+scalar MeshNetwork.m12 srcEmerDelivered 5
 scalar MeshNetwork.m12 emergencyPDR_% 87.1559633027523
 scalar MeshNetwork.m12 avgDelay_s 16.413708330711383
 scalar MeshNetwork.m12 avgHops 1.4615384615384615
@@ -1385,6 +1424,9 @@ scalar MeshNetwork.m13 dropped 27
 scalar MeshNetwork.m13 stored 158
 scalar MeshNetwork.m13 PDR_% 32.2992700729927
 scalar MeshNetwork.m13 nodePDR_% 40
+scalar MeshNetwork.m13 nodeEmerPDR_% 100
+scalar MeshNetwork.m13 srcDelivered 10
+scalar MeshNetwork.m13 srcEmerDelivered 5
 scalar MeshNetwork.m13 emergencyPDR_% 87.1559633027523
 scalar MeshNetwork.m13 avgDelay_s 10.737624273352804
 scalar MeshNetwork.m13 avgHops 1.5
@@ -1485,7 +1527,10 @@ scalar MeshNetwork.m14 delivered 14
 scalar MeshNetwork.m14 dropped 31
 scalar MeshNetwork.m14 stored 145
 scalar MeshNetwork.m14 PDR_% 32.2992700729927
-scalar MeshNetwork.m14 nodePDR_% 53.84615384615385
+scalar MeshNetwork.m14 nodePDR_% 38.46153846153846
+scalar MeshNetwork.m14 nodeEmerPDR_% 83.33333333333333
+scalar MeshNetwork.m14 srcDelivered 10
+scalar MeshNetwork.m14 srcEmerDelivered 5
 scalar MeshNetwork.m14 emergencyPDR_% 87.1559633027523
 scalar MeshNetwork.m14 avgDelay_s 19.32047083091771
 scalar MeshNetwork.m14 avgHops 1.6428571428571428
@@ -1586,7 +1631,10 @@ scalar MeshNetwork.drone0 delivered 17
 scalar MeshNetwork.drone0 dropped 0
 scalar MeshNetwork.drone0 stored 317
 scalar MeshNetwork.drone0 PDR_% 32.2992700729927
-scalar MeshNetwork.drone0 nodePDR_% 22.666666666666668
+scalar MeshNetwork.drone0 nodePDR_% 30.666666666666668
+scalar MeshNetwork.drone0 nodeEmerPDR_% 92.85714285714286
+scalar MeshNetwork.drone0 srcDelivered 23
+scalar MeshNetwork.drone0 srcEmerDelivered 13
 scalar MeshNetwork.drone0 emergencyPDR_% 87.1559633027523
 scalar MeshNetwork.drone0 avgDelay_s 9.028775512625238
 scalar MeshNetwork.drone0 avgHops 1.1764705882352942
@@ -1689,7 +1737,10 @@ scalar MeshNetwork.drone1 delivered 12
 scalar MeshNetwork.drone1 dropped 0
 scalar MeshNetwork.drone1 stored 286
 scalar MeshNetwork.drone1 PDR_% 32.2992700729927
-scalar MeshNetwork.drone1 nodePDR_% 15.584415584415584
+scalar MeshNetwork.drone1 nodePDR_% 37.66233766233766
+scalar MeshNetwork.drone1 nodeEmerPDR_% 100
+scalar MeshNetwork.drone1 srcDelivered 29
+scalar MeshNetwork.drone1 srcEmerDelivered 13
 scalar MeshNetwork.drone1 emergencyPDR_% 87.1559633027523
 scalar MeshNetwork.drone1 avgDelay_s 11.632139293882334
 scalar MeshNetwork.drone1 avgHops 1

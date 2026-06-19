@@ -1,8 +1,8 @@
 version 3
-run DroneAssisted-1-20260619-07:24:57-7388
+run DroneAssisted-1-20260619-19:14:51-4108
 attr configname DroneAssisted
-attr datetime 20260619-07:24:57
-attr datetimef 20260619-072457
+attr datetime 20260619-19:14:51
+attr datetimef 20260619-191451
 attr experiment DroneAssisted
 attr inifile omnetpp.ini
 attr iterationvars ""
@@ -10,7 +10,7 @@ attr iterationvarsd ""
 attr iterationvarsf ""
 attr measurement ""
 attr network meshdtn.MeshNetwork
-attr processid 7388
+attr processid 4108
 attr repetition 1
 attr replication #1
 attr resultdir results
