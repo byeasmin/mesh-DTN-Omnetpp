@@ -1,4 +1,4 @@
-# MeshDTN — Drone-Assisted Delay Tolerant Network Simulation
+# MeshDTN - Drone-Assisted Delay Tolerant Network Simulation
 
 **OMNeT++ 6.4.0 Project + Standalone Python Simulator**  
 **Windows / Linux / macOS compatible**  
