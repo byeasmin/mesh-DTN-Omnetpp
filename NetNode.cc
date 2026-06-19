@@ -70,6 +70,9 @@ int NetNode::globalTotalGenerated      = 0;
 int NetNode::globalTotalDelivered      = 0;
 int NetNode::globalEmergencyGenerated  = 0;
 int NetNode::globalEmergencyDelivered  = 0;
+std::map<int, NetNode::SrcRecord> NetNode::globalMsgSource;
+std::map<int, int> NetNode::globalSrcDelivered;
+std::map<int, int> NetNode::globalSrcEmerDelivered;
 
 // ================================================================
 //  INITIALIZE
@@ -95,8 +98,10 @@ void NetNode::initialize()
 
     totalGenerated = totalDelivered = totalDropped = totalStored = 0;
     totalDelay = totalHops = 0.0;
+    srcDelivered = srcEmergencyDelivered = 0;
     emergencyGenerated = emergencyDelivered = 0;
     normalGenerated = normalDelivered = 0;
+    initialBattery = battery;  // capture for correct % calculation later
 
     deliveredSig        = registerSignal("delivered");
     droppedSig          = registerSignal("dropped");
@@ -402,8 +407,7 @@ void NetNode::moveDrone()
 // ================================================================
 void NetNode::checkBatteryStatus()
 {
-    double initialBattery = isDrone ? 15000.0 : 3000.0;
-    double pct = (battery / initialBattery) * 100.0;
+    double pct = (initialBattery > 0) ? (battery / initialBattery) * 100.0 : 0.0;
     bool wasLow = isLowBattery;
     isLowBattery = (pct < batteryThreshold);
 
@@ -518,6 +522,9 @@ void NetNode::generateMsg()
 
     seenIds.insert(uid);
     drainBattery(1.0);
+
+    // === Register this packet's source so the destination node can credit us ===
+    globalMsgSource[uid] = SrcRecord{nodeId, pkt->isEmergency()};
 
     forwardNew(pkt, n);
 }
@@ -654,6 +661,16 @@ void NetNode::handleOppMsg(OppMessage *pkt)
             deliveredIds.insert(pkt->getMsgId());
             totalDelivered++;
             globalTotalDelivered++;
+
+            // === Credit the SOURCE node for per-node SOURCE PDR ===
+            // (was missing: this is why per-node PDR previously cloned the network-wide PDR)
+            auto it = globalMsgSource.find(pkt->getMsgId());
+            if (it != globalMsgSource.end()) {
+                int srcId = it->second.srcId;
+                bool emer = it->second.emergency;
+                globalSrcDelivered[srcId]++;
+                if (emer) globalSrcEmerDelivered[srcId]++;
+            }
 
             if (pkt->isEmergency()) {
                 emergencyDelivered++;
@@ -850,7 +867,20 @@ void NetNode::finish()
                         ? 100.0 * globalEmergencyDelivered / globalEmergencyGenerated
                         : 0.0;
 
-    double nodePDR   = totalGenerated > 0 ? 100.0*totalDelivered/totalGenerated : 0.0;
+    // === Per-node SOURCE PDR ===
+    // Old code computed 100.0*totalDelivered/totalGenerated which is meaningless
+    // because totalDelivered counts packets destined TO this node (destination-side),
+    // while totalGenerated counts packets this node created (source-side).
+    // We now read this node's source-side delivery count from the global registry
+    // that destination nodes have been crediting throughout the simulation.
+    int mySrcDelivered = 0, mySrcEmerDelivered = 0;
+    auto sit = globalSrcDelivered.find(nodeId);
+    if (sit != globalSrcDelivered.end()) mySrcDelivered = sit->second;
+    auto eit = globalSrcEmerDelivered.find(nodeId);
+    if (eit != globalSrcEmerDelivered.end()) mySrcEmerDelivered = eit->second;
+
+    double nodePDR = totalGenerated > 0 ? 100.0 * mySrcDelivered / totalGenerated : 0.0;
+    double nodeEmerPDR = emergencyGenerated > 0 ? 100.0 * mySrcEmerDelivered / emergencyGenerated : 0.0;
     double avgDelay  = totalDelivered  > 0 ? totalDelay/totalDelivered : 0.001;
     double avgHops   = totalDelivered  > 0 ? totalHops /totalDelivered : 0.0;
 
@@ -871,7 +901,8 @@ void NetNode::finish()
        << " Dropped         : " << totalDropped      << "\n"
        << " Stored          : " << totalStored       << "\n"
        << " --------------------------------------\n"
-       << " Node PDR        : " << nodePDR       << "%\n"
+       << " Node PDR (source-side) : " << nodePDR       << "%\n"
+       << " Node Emer PDR        : " << nodeEmerPDR  << "%\n"
        << " Global PDR      : " << globalPDR     << "%\n"
        << " Emergency PDR   : " << emergencyPDR  << "%\n"
        << " Avg Delay       : " << avgDelay      << "s\n"
@@ -892,6 +923,9 @@ void NetNode::finish()
     recordScalar("stored",            totalStored);
     recordScalar("PDR_%",             globalPDR);
     recordScalar("nodePDR_%",         nodePDR);
+    recordScalar("nodeEmerPDR_%",     nodeEmerPDR);
+    recordScalar("srcDelivered",      mySrcDelivered);
+    recordScalar("srcEmerDelivered",  mySrcEmerDelivered);
     recordScalar("emergencyPDR_%",    emergencyPDR);
     recordScalar("avgDelay_s",        avgDelay);
     recordScalar("avgHops",           avgHops);
@@ -928,7 +962,7 @@ void NetNode::finish()
                 totalGenerated, emergencyGenerated, normalGenerated,
                 totalDelivered, emergencyDelivered, normalDelivered,
                 totalDropped, totalStored,
-                globalPDR, emergencyPDR,
+                nodePDR, nodeEmerPDR,
                 avgDelay, avgHops, battery,
                 droneAltitude, coverageRadius);
 

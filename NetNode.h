@@ -78,15 +78,39 @@ class NetNode : public cSimpleModule
     int    totalGenerated, totalDelivered, totalDropped, totalStored;
     double totalDelay, totalHops;
 
+    // === Source-side delivery tracking (for meaningful per-node SOURCE PDR) ===
+    // totalDelivered counts packets destined TO this node (destination-side).
+    // For per-node PDR (of the packets I CREATED, how many reached destination?)
+    // we track srcDelivered via a global map that the destination node updates
+    // when a packet reaches it.
+    int    srcDelivered;
+    int    srcEmergencyDelivered;
+
     // === Feature 1: Priority-based stats ===
     int    emergencyGenerated, emergencyDelivered;
     int    normalGenerated, normalDelivered;
+
+    // === Initial battery captured at initialize() for correct % calc ===
+    double initialBattery;
 
     // Static (network-wide) counters
     static int globalTotalGenerated;
     static int globalTotalDelivered;
     static int globalEmergencyGenerated;
     static int globalEmergencyDelivered;
+
+    // === Source-delivery registry: msgId -> (srcId, isEmergency) ===
+    // Destination node looks up the source of a delivered packet and credits
+    // that source's srcDelivered counter. This makes per-node SOURCE PDR vary
+    // per node, instead of cloning the network-wide PDR.
+    struct SrcRecord { int srcId; bool emergency; };
+    static std::map<int, SrcRecord> globalMsgSource;
+
+    // === Per-node source-delivery counters (indexed by nodeId) ===
+    // Updated by the destination node when a packet is delivered.
+    // Read by the source node's finish() to compute its own SOURCE PDR.
+    static std::map<int, int> globalSrcDelivered;
+    static std::map<int, int> globalSrcEmerDelivered;
 
     // Signals
     simsignal_t deliveredSig, droppedSig, storedSig, hopCountSig, delaySig;
@@ -116,9 +140,6 @@ class NetNode : public cSimpleModule
     void epidemicSend(OppMessage *pkt, int n);
     void sprayAndWaitSend(OppMessage *pkt, int n);
     void droneAssistedSend(OppMessage *pkt, int n);
-
-    // === Feature 1: Priority-aware forwarding ===
-    void priorityAwareForward(OppMessage *pkt, int n);
 
     // Buffer (Feature 1: priority-based eviction)
     void storeMsg(OppMessage *pkt);

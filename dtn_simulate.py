@@ -185,23 +185,26 @@ class Packet:
 # ================================================================
 @dataclass
 class Stats:
-    generated:         int   = 0
-    delivered:         int   = 0
-    dropped:           int   = 0
-    stored:            int   = 0
-    emergency_gen:     int   = 0
-    emergency_del:     int   = 0
-    normal_gen:        int   = 0
-    normal_del:        int   = 0
-    total_delay:       float = 0.0
-    total_hops:        float = 0.0
+    generated:             int   = 0
+    delivered:             int   = 0   # packets destined TO this node that arrived
+    src_delivered:         int   = 0   # packets this node GENERATED that got delivered somewhere
+    dropped:               int   = 0
+    stored:                int   = 0
+    emergency_gen:         int   = 0
+    emergency_del:         int   = 0
+    emergency_src_delivered: int = 0
+    normal_gen:            int   = 0
+    normal_del:            int   = 0
+    total_delay:           float = 0.0
+    total_hops:            float = 0.0
 
     @property
     def pdr(self):
-        return 100.0 * self.delivered / self.generated if self.generated else 0.0
+        # Per-node SOURCE PDR: of the packets I created, what fraction reached their destination
+        return 100.0 * self.src_delivered / self.generated if self.generated else 0.0
     @property
     def emergency_pdr(self):
-        return 100.0 * self.emergency_del / self.emergency_gen if self.emergency_gen else 0.0
+        return 100.0 * self.emergency_src_delivered / self.emergency_gen if self.emergency_gen else 0.0
     @property
     def avg_delay(self):
         return self.total_delay / self.delivered if self.delivered else 0.0
@@ -559,6 +562,13 @@ class Simulator:
         dst.stats.total_delay += max(0.001, self.time - pkt.created)
         dst.stats.total_hops  += pkt.hops if pkt.hops > 0 else 1
 
+        # ---- SOURCE-SIDE tracking: credit the originating node that its packet was delivered ----
+        # This makes per-node PDR meaningful (varies per node) instead of cloning the network-wide PDR.
+        src_node = self.nodes[pkt.src]
+        src_node.stats.src_delivered += 1
+        if pkt.emergency:
+            src_node.stats.emergency_src_delivered += 1
+
     def _receive(self, dst: Node, pkt: Packet):
         if pkt.msg_id in dst.seen_ids:
             return
@@ -746,10 +756,12 @@ def run_config_averaged(cfg: dict, runs: int) -> List[Dict]:
                 "delivered":    n.stats.delivered,
                 "emergency_del":n.stats.emergency_del,
                 "normal_del":   n.stats.normal_del,
+                "src_delivered":          n.stats.src_delivered,
+                "emergency_src_delivered":n.stats.emergency_src_delivered,
                 "dropped":      n.stats.dropped,
                 "stored":       n.stats.stored,
-                "pdr":          GlobalStats.pdr(),         # network-wide
-                "emergency_pdr":GlobalStats.emergency_pdr(),
+                "pdr":          n.stats.pdr,                  # per-node SOURCE PDR (varies per node)
+                "emergency_pdr":n.stats.emergency_pdr,
                 "avg_delay":    n.stats.avg_delay,
                 "avg_hops":     n.stats.avg_hops,
                 "battery":      n.battery,
@@ -764,6 +776,14 @@ def run_config_averaged(cfg: dict, runs: int) -> List[Dict]:
     rows = []
     for nid, runs_list in sorted(node_runs.items()):
         first = runs_list[0]
+        # Per-node PDR computed from per-run source-side delivery (NOT the network-wide aggregate).
+        # This makes the per-node breakdown chart show real variation per node.
+        tot_gen = sum(r["generated"]             for r in runs_list)
+        tot_src_del = sum(r["src_delivered"]     for r in runs_list)
+        tot_egen = sum(r["emergency_gen"]        for r in runs_list)
+        tot_esrc_del = sum(r["emergency_src_delivered"] for r in runs_list)
+        node_pdr = 100.0 * tot_src_del / tot_gen if tot_gen else 0.0
+        node_emer_pdr = 100.0 * tot_esrc_del / tot_egen if tot_egen else 0.0
         avg = {
             "name":          first["name"],
             "is_drone":      first["is_drone"],
@@ -775,8 +795,8 @@ def run_config_averaged(cfg: dict, runs: int) -> List[Dict]:
             "normal_del":    sum(r["normal_del"]    for r in runs_list) // runs,
             "dropped":       sum(r["dropped"]       for r in runs_list) // runs,
             "stored":        sum(r["stored"]        for r in runs_list) // runs,
-            "pdr":           round(avg_global_pdr, 2),       # network-wide
-            "emergency_pdr": round(avg_global_emer, 2),
+            "pdr":           round(node_pdr, 2),       # per-node SOURCE PDR (varies per node)
+            "emergency_pdr": round(node_emer_pdr, 2),
             "avg_delay":     round(sum(r["avg_delay"] for r in runs_list) / runs, 4),
             "avg_hops":      round(sum(r["avg_hops"]  for r in runs_list) / runs, 2),
             "battery":       round(sum(r["battery"]   for r in runs_list) / runs, 1),
@@ -863,8 +883,15 @@ def main():
         tot_gen = sum(r["generated"] for r in rows)
         tot_dlv = sum(r["delivered"] for r in rows)
         tot_drop = sum(r["dropped"] for r in rows)
-        net_pdr = rows[0]["pdr"] if rows else 0
-        emer_pdr = rows[0]["emergency_pdr"] if rows else 0
+        # Network-wide PDR = total delivered / total generated (across ALL nodes in this config).
+        # NOTE: 'delivered' counts packets destined TO a node that arrived; 'generated' counts packets
+        # a node created. In DTN every generated packet has exactly one destination, so the network-wide
+        # ratio is meaningful even though the per-node ratio is not.
+        net_pdr = 100.0 * tot_dlv / tot_gen if tot_gen else 0.0
+        # Emergency network-wide PDR: sum emergency delivered / sum emergency generated
+        tot_egen = sum(r["emergency_gen"] for r in rows)
+        tot_edlv = sum(r["emergency_del"] for r in rows)
+        emer_pdr = 100.0 * tot_edlv / tot_egen if tot_egen else 0.0
         avg_delay = sum(r["avg_delay"] for r in rows if r["avg_delay"] > 0) / max(1, sum(1 for r in rows if r["avg_delay"] > 0))
         avg_hops = sum(r["avg_hops"] for r in rows if r["avg_hops"] > 0) / max(1, sum(1 for r in rows if r["avg_hops"] > 0))
         summary.append({

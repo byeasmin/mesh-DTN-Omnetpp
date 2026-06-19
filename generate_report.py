@@ -1316,7 +1316,17 @@ new Chart(document.getElementById('dropChart'),{
       if (metric==='pdr' || metric==='emergency'){ yLabel='Percent'; yMin=0; yMax=100; yTickCb=v=>v+'%'; }
       else if (metric==='delay'){ yLabel='Seconds'; yMin=0; yMax=undefined; yTickCb=v=>v+'s'; }
       else if (metric==='hops'){ yLabel='Hops'; yMin=0; yMax=undefined; yTickCb=undefined; }
-      else if (metric==='battery'){ yLabel='Battery (mAh)'; yMin=0; yMax=undefined; yTickCb=undefined; }
+      else if (metric==='battery'){
+        // Battery values across nodes are usually within a narrow band (e.g. 2845–2880 mAh).
+        // Anchoring Y-axis at 0 makes the bars look identical (visual flatline).
+        // Fix: dynamically compute a tight range that hugs the data so per-node variation is visible.
+        yLabel='Battery (mAh)';
+        const lo = Math.min(...arr), hi = Math.max(...arr);
+        if (hi - lo < 5) { yMin=0; yMax=undefined; }   // all (nearly) equal — fall back to default
+        else { yMin = Math.max(0, Math.floor((lo - (hi-lo)*0.5) / 10) * 10);
+               yMax = Math.ceil ((hi + (hi-lo)*0.5) / 10) * 10; }
+        yTickCb=undefined;
+      }
       else { yLabel='Value'; yMin=0; yMax=undefined; yTickCb=undefined; }
     }
 
