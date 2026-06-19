@@ -657,6 +657,33 @@ tbody tr:hover td { background: var(--brand-bg); }
     <!-- Detailed table -->
     <div id="table-section">
       <div class="section-title">Detailed Node Statistics</div>
+
+      <!-- Per-node breakdown chart -->
+      <div class="card" style="background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:20px;margin-bottom:20px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <div style="font-weight:600;color:#111827;font-size:1rem;">Per-Node Breakdown</div>
+            <div style="font-size:0.82rem;color:#6b7280;margin-top:2px;">Generated vs Delivered vs Dropped per node, per config (mobile nodes)</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <label style="font-size:0.78rem;color:#6b7280;">Config:</label>
+            <select id="nodeBreakdownCfg" style="padding:6px 10px;border:1px solid #d1d5db;border-radius:8px;background:#fff;font-size:0.82rem;cursor:pointer;"></select>
+            <label style="font-size:0.78rem;color:#6b7280;margin-left:6px;">Metric:</label>
+            <select id="nodeBreakdownMetric" style="padding:6px 10px;border:1px solid #d1d5db;border-radius:8px;background:#fff;font-size:0.82rem;cursor:pointer;">
+              <option value="gen_del_drop">Generated / Delivered / Dropped</option>
+              <option value="pdr">PDR %</option>
+              <option value="emergency">Emergency PDR %</option>
+              <option value="delay">Avg Delay (s)</option>
+              <option value="hops">Avg Hops</option>
+              <option value="battery">Battery Left</option>
+            </select>
+          </div>
+        </div>
+        <div style="position:relative;height:340px;">
+          <canvas id="nodeBreakdownChart"></canvas>
+        </div>
+      </div>
+
       <div class="table-wrap">
         <table>
           <thead>
@@ -784,22 +811,22 @@ const SUMMARY   = [
   },
   {
     "config": "DroneAssistedEnergyCrit",
-    "pdr": 39.35,
-    "emergency_pdr": 82.14,
-    "normal_pdr": 28.97,
-    "avg_delay": 9.34,
-    "avg_hops": 4.16,
-    "total_gen": 615,
-    "total_dlv": 242,
-    "total_drop": 4,
-    "total_stored": 4212,
-    "emergency_gen": 112,
-    "emergency_del": 92,
-    "normal_gen": 497,
-    "normal_del": 144,
-    "avg_battery": 3040.8,
-    "mobile_battery": 1878.2,
-    "drone_battery": 11760.0
+    "pdr": 32.31,
+    "emergency_pdr": 82.35,
+    "normal_pdr": 21.33,
+    "avg_delay": 8.976,
+    "avg_hops": 4.28,
+    "total_gen": 616,
+    "total_dlv": 199,
+    "total_drop": 218,
+    "total_stored": 3372,
+    "emergency_gen": 102,
+    "emergency_del": 84,
+    "normal_gen": 511,
+    "normal_del": 109,
+    "avg_battery": 563.6,
+    "mobile_battery": 262.3,
+    "drone_battery": 2823.3
   }
 ];
 const PER_NODE  = [
@@ -2592,19 +2619,19 @@ const PER_NODE  = [
     "node": "m0",
     "type": "mobile",
     "scenario": "",
-    "generated": 24,
-    "emergency_gen": 3,
+    "generated": 25,
+    "emergency_gen": 4,
     "normal_gen": 21,
-    "delivered": 18,
-    "emergency_del": 7,
-    "normal_del": 11,
-    "dropped": 0,
-    "stored": 268,
-    "pdr": 40.01,
-    "emergency_pdr": 83.21,
-    "avg_delay": 4.8028,
-    "avg_hops": 2.98,
-    "battery": 1878.7,
+    "delivered": 13,
+    "emergency_del": 6,
+    "normal_del": 6,
+    "dropped": 13,
+    "stored": 216,
+    "pdr": 33.19,
+    "emergency_pdr": 86.5,
+    "avg_delay": 6.2781,
+    "avg_hops": 3.92,
+    "battery": 256.6,
     "altitude": 0,
     "coverage": 0,
     "config": "DroneAssistedEnergyCrit"
@@ -2616,16 +2643,16 @@ const PER_NODE  = [
     "generated": 24,
     "emergency_gen": 4,
     "normal_gen": 20,
-    "delivered": 20,
-    "emergency_del": 7,
-    "normal_del": 13,
-    "dropped": 2,
-    "stored": 356,
-    "pdr": 40.01,
-    "emergency_pdr": 83.21,
-    "avg_delay": 5.44,
-    "avg_hops": 3.11,
-    "battery": 1845.0,
+    "delivered": 21,
+    "emergency_del": 8,
+    "normal_del": 12,
+    "dropped": 60,
+    "stored": 250,
+    "pdr": 33.19,
+    "emergency_pdr": 86.5,
+    "avg_delay": 4.67,
+    "avg_hops": 2.65,
+    "battery": 122.5,
     "altitude": 0,
     "coverage": 0,
     "config": "DroneAssistedEnergyCrit"
@@ -2636,17 +2663,17 @@ const PER_NODE  = [
     "scenario": "",
     "generated": 24,
     "emergency_gen": 5,
-    "normal_gen": 18,
-    "delivered": 17,
+    "normal_gen": 19,
+    "delivered": 16,
     "emergency_del": 5,
-    "normal_del": 12,
-    "dropped": 1,
-    "stored": 331,
-    "pdr": 40.01,
-    "emergency_pdr": 83.21,
-    "avg_delay": 4.6021,
-    "avg_hops": 2.6,
-    "battery": 1852.6,
+    "normal_del": 10,
+    "dropped": 33,
+    "stored": 240,
+    "pdr": 33.19,
+    "emergency_pdr": 86.5,
+    "avg_delay": 3.4893,
+    "avg_hops": 2.4,
+    "battery": 169.2,
     "altitude": 0,
     "coverage": 0,
     "config": "DroneAssistedEnergyCrit"
@@ -2656,18 +2683,18 @@ const PER_NODE  = [
     "type": "mobile",
     "scenario": "",
     "generated": 24,
-    "emergency_gen": 3,
-    "normal_gen": 21,
-    "delivered": 18,
+    "emergency_gen": 4,
+    "normal_gen": 20,
+    "delivered": 16,
     "emergency_del": 6,
-    "normal_del": 11,
-    "dropped": 0,
-    "stored": 264,
-    "pdr": 40.01,
-    "emergency_pdr": 83.21,
-    "avg_delay": 6.6182,
-    "avg_hops": 3.36,
-    "battery": 1872.9,
+    "normal_del": 10,
+    "dropped": 8,
+    "stored": 206,
+    "pdr": 33.19,
+    "emergency_pdr": 86.5,
+    "avg_delay": 5.3754,
+    "avg_hops": 3.06,
+    "battery": 240.1,
     "altitude": 0,
     "coverage": 0,
     "config": "DroneAssistedEnergyCrit"
@@ -2679,16 +2706,16 @@ const PER_NODE  = [
     "generated": 24,
     "emergency_gen": 4,
     "normal_gen": 20,
-    "delivered": 17,
-    "emergency_del": 8,
-    "normal_del": 8,
-    "dropped": 0,
-    "stored": 218,
-    "pdr": 40.01,
-    "emergency_pdr": 83.21,
-    "avg_delay": 8.8703,
-    "avg_hops": 4.36,
-    "battery": 1886.6,
+    "delivered": 11,
+    "emergency_del": 7,
+    "normal_del": 4,
+    "dropped": 2,
+    "stored": 186,
+    "pdr": 33.19,
+    "emergency_pdr": 86.5,
+    "avg_delay": 8.2184,
+    "avg_hops": 4.71,
+    "battery": 281.6,
     "altitude": 0,
     "coverage": 0,
     "config": "DroneAssistedEnergyCrit"
@@ -2697,19 +2724,19 @@ const PER_NODE  = [
     "node": "m5",
     "type": "mobile",
     "scenario": "",
-    "generated": 23,
-    "emergency_gen": 5,
-    "normal_gen": 18,
-    "delivered": 18,
+    "generated": 24,
+    "emergency_gen": 4,
+    "normal_gen": 20,
+    "delivered": 14,
     "emergency_del": 4,
-    "normal_del": 13,
-    "dropped": 0,
-    "stored": 282,
-    "pdr": 40.01,
-    "emergency_pdr": 83.21,
-    "avg_delay": 9.21,
-    "avg_hops": 4.15,
-    "battery": 1866.3,
+    "normal_del": 10,
+    "dropped": 21,
+    "stored": 222,
+    "pdr": 33.19,
+    "emergency_pdr": 86.5,
+    "avg_delay": 7.5105,
+    "avg_hops": 3.7,
+    "battery": 210.4,
     "altitude": 0,
     "coverage": 0,
     "config": "DroneAssistedEnergyCrit"
@@ -2718,19 +2745,19 @@ const PER_NODE  = [
     "node": "m6",
     "type": "mobile",
     "scenario": "",
-    "generated": 25,
+    "generated": 24,
     "emergency_gen": 4,
     "normal_gen": 20,
-    "delivered": 16,
-    "emergency_del": 4,
-    "normal_del": 12,
-    "dropped": 0,
-    "stored": 317,
-    "pdr": 40.01,
-    "emergency_pdr": 83.21,
-    "avg_delay": 5.8972,
-    "avg_hops": 2.93,
-    "battery": 1854.2,
+    "delivered": 14,
+    "emergency_del": 5,
+    "normal_del": 9,
+    "dropped": 30,
+    "stored": 235,
+    "pdr": 33.19,
+    "emergency_pdr": 86.5,
+    "avg_delay": 6.0144,
+    "avg_hops": 2.94,
+    "battery": 174.0,
     "altitude": 0,
     "coverage": 0,
     "config": "DroneAssistedEnergyCrit"
@@ -2739,19 +2766,19 @@ const PER_NODE  = [
     "node": "m7",
     "type": "mobile",
     "scenario": "",
-    "generated": 24,
-    "emergency_gen": 5,
-    "normal_gen": 19,
-    "delivered": 20,
-    "emergency_del": 8,
-    "normal_del": 12,
-    "dropped": 1,
-    "stored": 304,
-    "pdr": 40.01,
-    "emergency_pdr": 83.21,
-    "avg_delay": 7.2761,
-    "avg_hops": 3.43,
-    "battery": 1858.3,
+    "generated": 23,
+    "emergency_gen": 3,
+    "normal_gen": 20,
+    "delivered": 15,
+    "emergency_del": 5,
+    "normal_del": 9,
+    "dropped": 27,
+    "stored": 224,
+    "pdr": 33.19,
+    "emergency_pdr": 86.5,
+    "avg_delay": 6.5594,
+    "avg_hops": 3.17,
+    "battery": 201.6,
     "altitude": 0,
     "coverage": 0,
     "config": "DroneAssistedEnergyCrit"
@@ -2763,16 +2790,16 @@ const PER_NODE  = [
     "generated": 24,
     "emergency_gen": 3,
     "normal_gen": 20,
-    "delivered": 19,
-    "emergency_del": 7,
-    "normal_del": 11,
-    "dropped": 0,
-    "stored": 272,
-    "pdr": 40.01,
-    "emergency_pdr": 83.21,
-    "avg_delay": 7.8233,
-    "avg_hops": 3.62,
-    "battery": 1866.6,
+    "delivered": 15,
+    "emergency_del": 6,
+    "normal_del": 9,
+    "dropped": 16,
+    "stored": 210,
+    "pdr": 33.19,
+    "emergency_pdr": 86.5,
+    "avg_delay": 7.499,
+    "avg_hops": 3.38,
+    "battery": 221.0,
     "altitude": 0,
     "coverage": 0,
     "config": "DroneAssistedEnergyCrit"
@@ -2781,19 +2808,19 @@ const PER_NODE  = [
     "node": "m9",
     "type": "mobile",
     "scenario": "",
-    "generated": 25,
-    "emergency_gen": 6,
-    "normal_gen": 18,
-    "delivered": 14,
-    "emergency_del": 5,
-    "normal_del": 9,
-    "dropped": 0,
-    "stored": 209,
-    "pdr": 40.01,
-    "emergency_pdr": 83.21,
-    "avg_delay": 14.0239,
-    "avg_hops": 4.64,
-    "battery": 1886.7,
+    "generated": 24,
+    "emergency_gen": 5,
+    "normal_gen": 19,
+    "delivered": 11,
+    "emergency_del": 4,
+    "normal_del": 7,
+    "dropped": 4,
+    "stored": 177,
+    "pdr": 33.19,
+    "emergency_pdr": 86.5,
+    "avg_delay": 11.699,
+    "avg_hops": 4.89,
+    "battery": 288.5,
     "altitude": 0,
     "coverage": 0,
     "config": "DroneAssistedEnergyCrit"
@@ -2803,18 +2830,18 @@ const PER_NODE  = [
     "type": "mobile",
     "scenario": "",
     "generated": 24,
-    "emergency_gen": 4,
-    "normal_gen": 19,
-    "delivered": 8,
-    "emergency_del": 5,
-    "normal_del": 3,
+    "emergency_gen": 3,
+    "normal_gen": 20,
+    "delivered": 9,
+    "emergency_del": 6,
+    "normal_del": 2,
     "dropped": 0,
-    "stored": 180,
-    "pdr": 40.01,
-    "emergency_pdr": 83.21,
-    "avg_delay": 15.0278,
-    "avg_hops": 7.28,
-    "battery": 1907.2,
+    "stored": 148,
+    "pdr": 33.19,
+    "emergency_pdr": 86.5,
+    "avg_delay": 14.6779,
+    "avg_hops": 6.89,
+    "battery": 384.5,
     "altitude": 0,
     "coverage": 0,
     "config": "DroneAssistedEnergyCrit"
@@ -2824,18 +2851,18 @@ const PER_NODE  = [
     "type": "mobile",
     "scenario": "",
     "generated": 25,
-    "emergency_gen": 5,
-    "normal_gen": 20,
-    "delivered": 10,
-    "emergency_del": 3,
-    "normal_del": 7,
-    "dropped": 0,
-    "stored": 219,
-    "pdr": 40.01,
-    "emergency_pdr": 83.21,
-    "avg_delay": 14.439,
-    "avg_hops": 5.5,
-    "battery": 1884.9,
+    "emergency_gen": 3,
+    "normal_gen": 21,
+    "delivered": 8,
+    "emergency_del": 4,
+    "normal_del": 3,
+    "dropped": 2,
+    "stored": 174,
+    "pdr": 33.19,
+    "emergency_pdr": 86.5,
+    "avg_delay": 12.2002,
+    "avg_hops": 5.53,
+    "battery": 300.6,
     "altitude": 0,
     "coverage": 0,
     "config": "DroneAssistedEnergyCrit"
@@ -2845,18 +2872,18 @@ const PER_NODE  = [
     "type": "mobile",
     "scenario": "",
     "generated": 24,
-    "emergency_gen": 4,
-    "normal_gen": 20,
-    "delivered": 14,
-    "emergency_del": 7,
-    "normal_del": 6,
-    "dropped": 0,
-    "stored": 191,
-    "pdr": 40.01,
-    "emergency_pdr": 83.21,
-    "avg_delay": 14.8628,
-    "avg_hops": 5.89,
-    "battery": 1896.5,
+    "emergency_gen": 3,
+    "normal_gen": 21,
+    "delivered": 10,
+    "emergency_del": 6,
+    "normal_del": 4,
+    "dropped": 1,
+    "stored": 160,
+    "pdr": 33.19,
+    "emergency_pdr": 86.5,
+    "avg_delay": 14.5057,
+    "avg_hops": 5.8,
+    "battery": 333.9,
     "altitude": 0,
     "coverage": 0,
     "config": "DroneAssistedEnergyCrit"
@@ -2868,16 +2895,16 @@ const PER_NODE  = [
     "generated": 24,
     "emergency_gen": 5,
     "normal_gen": 19,
-    "delivered": 12,
-    "emergency_del": 7,
+    "delivered": 9,
+    "emergency_del": 5,
     "normal_del": 4,
-    "dropped": 0,
-    "stored": 180,
-    "pdr": 40.01,
-    "emergency_pdr": 83.21,
-    "avg_delay": 11.0382,
-    "avg_hops": 5.39,
-    "battery": 1896.9,
+    "dropped": 1,
+    "stored": 157,
+    "pdr": 33.19,
+    "emergency_pdr": 86.5,
+    "avg_delay": 12.1732,
+    "avg_hops": 5.3,
+    "battery": 329.3,
     "altitude": 0,
     "coverage": 0,
     "config": "DroneAssistedEnergyCrit"
@@ -2886,19 +2913,19 @@ const PER_NODE  = [
     "node": "m14",
     "type": "mobile",
     "scenario": "",
-    "generated": 25,
+    "generated": 24,
     "emergency_gen": 4,
     "normal_gen": 20,
     "delivered": 6,
     "emergency_del": 3,
     "normal_del": 3,
     "dropped": 0,
-    "stored": 134,
-    "pdr": 40.01,
-    "emergency_pdr": 83.21,
-    "avg_delay": 11.228,
-    "avg_hops": 3.82,
-    "battery": 1920.2,
+    "stored": 119,
+    "pdr": 33.19,
+    "emergency_pdr": 86.5,
+    "avg_delay": 14.8809,
+    "avg_hops": 6.25,
+    "battery": 421.0,
     "altitude": 0,
     "coverage": 0,
     "config": "DroneAssistedEnergyCrit"
@@ -2907,19 +2934,19 @@ const PER_NODE  = [
     "node": "drone0",
     "type": "drone",
     "scenario": "",
-    "generated": 128,
-    "emergency_gen": 22,
-    "normal_gen": 106,
-    "delivered": 8,
-    "emergency_del": 3,
-    "normal_del": 5,
+    "generated": 129,
+    "emergency_gen": 19,
+    "normal_gen": 110,
+    "delivered": 5,
+    "emergency_del": 2,
+    "normal_del": 3,
     "dropped": 0,
-    "stored": 244,
-    "pdr": 40.01,
-    "emergency_pdr": 83.21,
-    "avg_delay": 12.0279,
-    "avg_hops": 4.24,
-    "battery": 11759.3,
+    "stored": 225,
+    "pdr": 33.19,
+    "emergency_pdr": 86.5,
+    "avg_delay": 10.9779,
+    "avg_hops": 4.53,
+    "battery": 2824.8,
     "altitude": 0,
     "coverage": 100,
     "config": "DroneAssistedEnergyCrit"
@@ -2928,27 +2955,27 @@ const PER_NODE  = [
     "node": "drone1",
     "type": "drone",
     "scenario": "",
-    "generated": 124,
-    "emergency_gen": 26,
-    "normal_gen": 98,
-    "delivered": 7,
-    "emergency_del": 3,
+    "generated": 126,
+    "emergency_gen": 25,
+    "normal_gen": 101,
+    "delivered": 6,
+    "emergency_del": 2,
     "normal_del": 4,
     "dropped": 0,
-    "stored": 243,
-    "pdr": 40.01,
-    "emergency_pdr": 83.21,
-    "avg_delay": 5.5955,
-    "avg_hops": 3.4,
-    "battery": 11760.6,
+    "stored": 223,
+    "pdr": 33.19,
+    "emergency_pdr": 86.5,
+    "avg_delay": 5.8544,
+    "avg_hops": 3.56,
+    "battery": 2821.8,
     "altitude": 0,
     "coverage": 100,
     "config": "DroneAssistedEnergyCrit"
   }
 ];
 const METADATA  = {
-  "generated": "2026-06-19T08:40:43",
-  "csv_source": "C:/Users/ASUS/Downloads/omnetpp-6.4.0-windows-x86_64/omnetpp-6.4.0/samples/MeshDTN/results/dtn_results.csv",
+  "generated": "2026-06-19T03:06:30",
+  "csv_source": "/home/z/my-project/MeshDTN_Windows/results/dtn_results.csv",
   "total_configs": 6,
   "total_nodes": 102,
   "unique_nodes": 17
@@ -3359,6 +3386,102 @@ new Chart(document.getElementById('dropChart'),{
       <td>${r.battery.toFixed(0)}</td>
     </tr>`;
   }).join('');
+})();
+
+// ================================================================
+//  PER-NODE BREAKDOWN CHART (interactive, in Detailed Node Stats)
+// ================================================================
+(function buildNodeBreakdown(){
+  const cfgSelect  = document.getElementById('nodeBreakdownCfg');
+  const metSelect  = document.getElementById('nodeBreakdownMetric');
+  const canvas     = document.getElementById('nodeBreakdownChart');
+  if (!canvas || !cfgSelect || !metSelect) return;
+
+  // Populate config dropdown
+  const allCfgs = SUMMARY.map(c=>c.config);
+  allCfgs.forEach(c=>{
+    const o = document.createElement('option');
+    o.value = c; o.textContent = c;
+    cfgSelect.appendChild(o);
+  });
+
+  // Get all mobile nodes sorted
+  const mobileNodes = [...new Set(PER_NODE.filter(r=>r.type==='mobile').map(r=>r.node))]
+    .sort((a,b)=>parseInt(a.slice(1))-parseInt(b.slice(1)));
+
+  let chart = null;
+
+  function getData(cfg, metric){
+    return mobileNodes.map(n=>{
+      const r = PER_NODE.find(x=>x.config===cfg && x.node===n);
+      if (!r) return 0;
+      switch(metric){
+        case 'pdr':       return r.pdr;
+        case 'emergency': return r.emergency_pdr;
+        case 'delay':     return r.avg_delay;
+        case 'hops':      return r.avg_hops;
+        case 'battery':   return r.battery;
+        default:          return 0;  // handled separately
+      }
+    });
+  }
+
+  function render(){
+    const cfg    = cfgSelect.value;
+    const metric = metSelect.value;
+    const color  = colorFor(cfg);
+
+    if (chart) { chart.destroy(); chart = null; }
+
+    let datasets, yLabel, yMin, yMax, yTickCb;
+    if (metric === 'gen_del_drop'){
+      const gen  = mobileNodes.map(n=>{const r=PER_NODE.find(x=>x.config===cfg&&x.node===n); return r?r.generated:0;});
+      const dlv  = mobileNodes.map(n=>{const r=PER_NODE.find(x=>x.config===cfg&&x.node===n); return r?r.delivered:0;});
+      const drop = mobileNodes.map(n=>{const r=PER_NODE.find(x=>x.config===cfg&&x.node===n); return r?r.dropped:0;});
+      datasets = [
+        {label:'Generated', data:gen,  backgroundColor:'#3b82f6', borderRadius:4},
+        {label:'Delivered', data:dlv,  backgroundColor:'#10b981', borderRadius:4},
+        {label:'Dropped',   data:drop, backgroundColor:'#ef4444', borderRadius:4},
+      ];
+      yLabel='Packets'; yMin=0; yMax=undefined; yTickCb=undefined;
+    } else {
+      const arr = getData(cfg, metric);
+      datasets = [{
+        label: metric.toUpperCase(), data: arr,
+        backgroundColor: color, borderRadius:6
+      }];
+      if (metric==='pdr' || metric==='emergency'){ yLabel='Percent'; yMin=0; yMax=100; yTickCb=v=>v+'%'; }
+      else if (metric==='delay'){ yLabel='Seconds'; yMin=0; yMax=undefined; yTickCb=v=>v+'s'; }
+      else if (metric==='hops'){ yLabel='Hops'; yMin=0; yMax=undefined; yTickCb=undefined; }
+      else if (metric==='battery'){ yLabel='Battery (mAh)'; yMin=0; yMax=undefined; yTickCb=undefined; }
+      else { yLabel='Value'; yMin=0; yMax=undefined; yTickCb=undefined; }
+    }
+
+    chart = new Chart(canvas, {
+      type:'bar',
+      data:{ labels: mobileNodes, datasets: datasets },
+      options:{
+        responsive:true,
+        maintainAspectRatio:false,
+        interaction:{ mode:'index', intersect:false },
+        plugins:{
+          legend:{ position:'top', labels:{ usePointStyle:true, pointStyle:'circle', font:{size:11} } },
+          tooltip:{ backgroundColor:'#1f2937', padding:10, cornerRadius:8 }
+        },
+        scales:{
+          y:{ min:yMin, max:yMax,
+              title:{ display:true, text:yLabel, font:{size:11}, color:'#6b7280' },
+              ticks:yTickCb?{callback:yTickCb}:{} , grid:{color:'#f1f5f9'} },
+          x:{ title:{ display:true, text:'Mobile node ID', font:{size:11}, color:'#6b7280' },
+              grid:{display:false}, ticks:{font:{size:10}} }
+        }
+      }
+    });
+  }
+
+  cfgSelect.addEventListener('change', render);
+  metSelect.addEventListener('change', render);
+  render();
 })();
 </script>
 </body>

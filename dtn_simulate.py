@@ -138,16 +138,17 @@ CONFIGS = [
     {
         "name":            "DroneAssistedEnergyCrit",
         "routing_mode":    2,
-        "scenario":        "generic",
-        "mobile_battery":  2000,
-        "drone_battery":   12000,
+        "scenario":        "energy_critical",
+        "mobile_battery":  800,         # very constrained
+        "drone_battery":   4000,        # very constrained drone
         "drone_speed":     20.0,
         "drone_altitude":  1,
-        "mobile_thr":      40,
-        "drone_thr":       30,
+        "mobile_thr":      45,          # aggressive — enter power-save early
+        "drone_thr":       35,
         "coverage_radius": 150,
         "gen_interval":    8.0,
         "drone_gen":       1.0,
+        "drain_scale":     5.0,         # 5x energy cost — models harsh/cold environment
     },
 ]
 
@@ -246,6 +247,7 @@ class Node:
         self.battery_max = cfg["drone_battery"] if is_drone else cfg["mobile_battery"]
         self.battery     = self.battery_max
         self.battery_thr = cfg["drone_thr"]     if is_drone else cfg["mobile_thr"]
+        self.drain_scale = cfg.get("drain_scale", 1.0)   # energy-cost multiplier
         self.is_low_batt = False
 
         self.altitude       = cfg["drone_altitude"]  if is_drone else 0
@@ -349,7 +351,7 @@ class Node:
             self.ty = random.uniform(qy + margin, AREA_H - margin)
 
     def drain_battery(self, cost):
-        self.battery = max(0, self.battery - cost)
+        self.battery = max(0, self.battery - cost * self.drain_scale)
         pct = (self.battery / self.battery_max) * 100.0
         if pct < self.battery_thr:
             self.is_low_batt = True

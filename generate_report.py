@@ -784,6 +784,33 @@ tbody tr:hover td { background: var(--brand-bg); }
     <!-- Detailed table -->
     <div id="table-section">
       <div class="section-title">Detailed Node Statistics</div>
+
+      <!-- Per-node breakdown chart -->
+      <div class="card" style="background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:20px;margin-bottom:20px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <div style="font-weight:600;color:#111827;font-size:1rem;">Per-Node Breakdown</div>
+            <div style="font-size:0.82rem;color:#6b7280;margin-top:2px;">Generated vs Delivered vs Dropped per node, per config (mobile nodes)</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <label style="font-size:0.78rem;color:#6b7280;">Config:</label>
+            <select id="nodeBreakdownCfg" style="padding:6px 10px;border:1px solid #d1d5db;border-radius:8px;background:#fff;font-size:0.82rem;cursor:pointer;"></select>
+            <label style="font-size:0.78rem;color:#6b7280;margin-left:6px;">Metric:</label>
+            <select id="nodeBreakdownMetric" style="padding:6px 10px;border:1px solid #d1d5db;border-radius:8px;background:#fff;font-size:0.82rem;cursor:pointer;">
+              <option value="gen_del_drop">Generated / Delivered / Dropped</option>
+              <option value="pdr">PDR %</option>
+              <option value="emergency">Emergency PDR %</option>
+              <option value="delay">Avg Delay (s)</option>
+              <option value="hops">Avg Hops</option>
+              <option value="battery">Battery Left</option>
+            </select>
+          </div>
+        </div>
+        <div style="position:relative;height:340px;">
+          <canvas id="nodeBreakdownChart"></canvas>
+        </div>
+      </div>
+
       <div class="table-wrap">
         <table>
           <thead>
@@ -1222,6 +1249,102 @@ new Chart(document.getElementById('dropChart'),{
       <td>${r.battery.toFixed(0)}</td>
     </tr>`;
   }).join('');
+})();
+
+// ================================================================
+//  PER-NODE BREAKDOWN CHART (interactive, in Detailed Node Stats)
+// ================================================================
+(function buildNodeBreakdown(){
+  const cfgSelect  = document.getElementById('nodeBreakdownCfg');
+  const metSelect  = document.getElementById('nodeBreakdownMetric');
+  const canvas     = document.getElementById('nodeBreakdownChart');
+  if (!canvas || !cfgSelect || !metSelect) return;
+
+  // Populate config dropdown
+  const allCfgs = SUMMARY.map(c=>c.config);
+  allCfgs.forEach(c=>{
+    const o = document.createElement('option');
+    o.value = c; o.textContent = c;
+    cfgSelect.appendChild(o);
+  });
+
+  // Get all mobile nodes sorted
+  const mobileNodes = [...new Set(PER_NODE.filter(r=>r.type==='mobile').map(r=>r.node))]
+    .sort((a,b)=>parseInt(a.slice(1))-parseInt(b.slice(1)));
+
+  let chart = null;
+
+  function getData(cfg, metric){
+    return mobileNodes.map(n=>{
+      const r = PER_NODE.find(x=>x.config===cfg && x.node===n);
+      if (!r) return 0;
+      switch(metric){
+        case 'pdr':       return r.pdr;
+        case 'emergency': return r.emergency_pdr;
+        case 'delay':     return r.avg_delay;
+        case 'hops':      return r.avg_hops;
+        case 'battery':   return r.battery;
+        default:          return 0;  // handled separately
+      }
+    });
+  }
+
+  function render(){
+    const cfg    = cfgSelect.value;
+    const metric = metSelect.value;
+    const color  = colorFor(cfg);
+
+    if (chart) { chart.destroy(); chart = null; }
+
+    let datasets, yLabel, yMin, yMax, yTickCb;
+    if (metric === 'gen_del_drop'){
+      const gen  = mobileNodes.map(n=>{const r=PER_NODE.find(x=>x.config===cfg&&x.node===n); return r?r.generated:0;});
+      const dlv  = mobileNodes.map(n=>{const r=PER_NODE.find(x=>x.config===cfg&&x.node===n); return r?r.delivered:0;});
+      const drop = mobileNodes.map(n=>{const r=PER_NODE.find(x=>x.config===cfg&&x.node===n); return r?r.dropped:0;});
+      datasets = [
+        {label:'Generated', data:gen,  backgroundColor:'#3b82f6', borderRadius:4},
+        {label:'Delivered', data:dlv,  backgroundColor:'#10b981', borderRadius:4},
+        {label:'Dropped',   data:drop, backgroundColor:'#ef4444', borderRadius:4},
+      ];
+      yLabel='Packets'; yMin=0; yMax=undefined; yTickCb=undefined;
+    } else {
+      const arr = getData(cfg, metric);
+      datasets = [{
+        label: metric.toUpperCase(), data: arr,
+        backgroundColor: color, borderRadius:6
+      }];
+      if (metric==='pdr' || metric==='emergency'){ yLabel='Percent'; yMin=0; yMax=100; yTickCb=v=>v+'%'; }
+      else if (metric==='delay'){ yLabel='Seconds'; yMin=0; yMax=undefined; yTickCb=v=>v+'s'; }
+      else if (metric==='hops'){ yLabel='Hops'; yMin=0; yMax=undefined; yTickCb=undefined; }
+      else if (metric==='battery'){ yLabel='Battery (mAh)'; yMin=0; yMax=undefined; yTickCb=undefined; }
+      else { yLabel='Value'; yMin=0; yMax=undefined; yTickCb=undefined; }
+    }
+
+    chart = new Chart(canvas, {
+      type:'bar',
+      data:{ labels: mobileNodes, datasets: datasets },
+      options:{
+        responsive:true,
+        maintainAspectRatio:false,
+        interaction:{ mode:'index', intersect:false },
+        plugins:{
+          legend:{ position:'top', labels:{ usePointStyle:true, pointStyle:'circle', font:{size:11} } },
+          tooltip:{ backgroundColor:'#1f2937', padding:10, cornerRadius:8 }
+        },
+        scales:{
+          y:{ min:yMin, max:yMax,
+              title:{ display:true, text:yLabel, font:{size:11}, color:'#6b7280' },
+              ticks:yTickCb?{callback:yTickCb}:{} , grid:{color:'#f1f5f9'} },
+          x:{ title:{ display:true, text:'Mobile node ID', font:{size:11}, color:'#6b7280' },
+              grid:{display:false}, ticks:{font:{size:10}} }
+        }
+      }
+    });
+  }
+
+  cfgSelect.addEventListener('change', render);
+  metSelect.addEventListener('change', render);
+  render();
 })();
 </script>
 </body>

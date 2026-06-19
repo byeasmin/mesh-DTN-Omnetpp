@@ -6,6 +6,29 @@
 
 ---
 
+## Dashboard Preview
+
+![Dashboard — Best Performers](screenshots/dashboard_best_performers.png)
+
+![Dashboard — Charts & Analysis](screenshots/dashboard_charts.png)
+
+![Dashboard — Per-Node Breakdown (new)](screenshots/dashboard_node_breakdown.png)
+
+The interactive HTML dashboard (`DTN_Report.html`) contains:
+- **Network Overview** KPI cards (best PDR, lowest delay, total delivered, …)
+- **Best Performers** circular gauges (🏆 Best PDR, 🚑 Best Emergency PDR, ⚡ Lowest Delay, 🔋 Most Battery Left)
+- **PDR Comparison** bar + radar charts across all 6 algorithms
+- **Delay & Hops** per-config comparison
+- **Per-Node PDR**, **Generated vs Delivered**, **Stored Packets** charts
+- **Battery Consumption** chart
+- **Drone Performance** bar + animated topology map
+- **Per-Node Breakdown** (NEW) — interactive chart with Config + Metric dropdowns (Gen/Del/Drop, PDR, Emergency PDR, Delay, Hops, Battery)
+- **Detailed Node Statistics** table (sortable, with PDR badges)
+
+Open `DTN_Report.html` in any browser to explore the full dashboard.
+
+---
+
 ## What This Project Does
 
 This project simulates a **Delay Tolerant Network (DTN)** with **15 mobile
@@ -72,7 +95,7 @@ If you have OMNeT++ 6.4.0 installed:
 | 3 | `DroneAssisted` | Drones are super-relays. Emergency messages flood; normal messages spray. |
 | 4 | `DroneAssistedFlood` | Bangladesh flood scenario — 3 zones, SOS/MEDICAL/RESCUE message types. |
 | 5 | `DroneAssistedHighAlt` | Drone at HIGH altitude (200m), 250m coverage radius. |
-| 6 | `DroneAssistedEnergyCrit` | Low battery (mobile 2000 / drone 12000), aggressive power-save mode. |
+| 6 | `DroneAssistedEnergyCrit` | **Energy-critical scenario** — mobile battery 800mAh, drone 4000mAh, 45%/35% power-save threshold, 5× energy cost. Models a harsh/cold environment where batteries drain fast. Expect heavy packet drops and noticeable PDR degradation vs the base `DroneAssisted` config. |
 
 ---
 
@@ -168,14 +191,20 @@ Area: 600m × 400m. Drone coverage radius: 100m / 150m / 250m (altitude-dependen
 Run `python dtn_simulate.py --runs 3` and you should see numbers
 approximately in this range (varies per random seed):
 
-| Config                  | PDR % | Emergency PDR % | Avg Delay | Avg Hops |
-|-------------------------|-------|-----------------|-----------|----------|
-| Epidemic                | 50-55 | 88-92           | 6-8 s     | 2.5-3.2  |
-| SprayAndWait            | 38-42 | 84-88           | 9-12 s    | 4.0-4.5  |
-| DroneAssisted           | 38-42 | 80-85           | 8-10 s    | 3.8-4.2  |
-| DroneAssistedFlood      | 45-50 | 85-90           | 9-11 s    | 4.2-4.4  |
-| DroneAssistedHighAlt    | 42-46 | 86-92           | 8-9 s     | 3.7-4.0  |
-| DroneAssistedEnergyCrit | 38-42 | 80-85           | 8-10 s    | 3.8-4.2  |
+| Config                  | PDR % | Emergency PDR % | Avg Delay | Avg Hops | Drops |
+|-------------------------|-------|-----------------|-----------|----------|-------|
+| Epidemic                | 50-55 | 88-92           | 6-8 s     | 2.5-3.2  | 0-10  |
+| SprayAndWait            | 38-42 | 84-88           | 9-12 s    | 4.0-4.5  | 0-5   |
+| DroneAssisted           | 38-42 | 80-85           | 8-10 s    | 3.8-4.2  | 0-10  |
+| DroneAssistedFlood      | 45-50 | 85-90           | 9-11 s    | 4.2-4.4  | 50-150|
+| DroneAssistedHighAlt    | 42-46 | 86-92           | 8-9 s     | 3.7-4.0  | 0-20  |
+| DroneAssistedEnergyCrit | 30-35 | 80-87           | 8-10 s    | 4.1-4.4  | 200-250|
+
+> **Note on EnergyCrit**: with the new tuned parameters (800mAh mobile battery,
+> 45% threshold, 5× energy cost), nodes now actually enter power-save mode
+> during the 200s simulation. As a result, ~200 packets get dropped — a clear
+> contrast vs `DroneAssisted` which drops only ~4. This proves the
+> energy-aware routing logic (Feature 3) actually triggers in practice.
 
 ---
 
@@ -231,9 +260,19 @@ Edit the `CONFIGS` list in `dtn_simulate.py`:
     "routing_mode":   0,         # 0=Epidemic 1=SnW 2=Drone
     "mobile_battery": 3000,
     "drone_battery":  15000,
+    "mobile_thr":     30,        # % below which mobile enters power-save
+    "drone_thr":      25,        # % below which drone enters power-save
+    "drain_scale":    1.0,       # energy cost multiplier (5.0 in EnergyCrit)
     ...
 }
 ```
+
+The `drain_scale` parameter (default `1.0`) multiplies every battery-drain
+operation. The `DroneAssistedEnergyCrit` config sets it to `5.0` to model a
+harsh environment where batteries deplete ~5× faster than normal. Combined
+with a smaller battery (800mAh mobile) and higher threshold (45%), this
+forces nodes into power-save mode mid-simulation, triggering the
+energy-aware routing logic in Feature 3.
 
 ### Run only one config
 ```bat
