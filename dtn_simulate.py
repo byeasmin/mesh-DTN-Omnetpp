@@ -6,13 +6,15 @@
 ================================================================
 Pure-Python DTN simulator that mirrors the OMNeT++ MeshDTN project.
 
-It runs ALL 6 routing configurations that exist in omnetpp.ini:
+It runs ALL 8 routing configurations that exist in omnetpp.ini:
     1. Epidemic                (routingMode = 0)
     2. SprayAndWait            (routingMode = 1)
     3. DroneAssisted           (routingMode = 2)
     4. DroneAssistedFlood      (routingMode = 2, Bangladesh flood)
     5. DroneAssistedHighAlt    (routingMode = 2, high altitude)
     6. DroneAssistedEnergyCrit (routingMode = 2, low battery)
+    7. EpidemicEnergyCrit      (routingMode = 0, low battery — fair baseline)
+    8. SprayAndWaitEnergyCrit  (routingMode = 1, low battery — fair baseline)
 
 Each config is run with REPEAT repetitions, and the per-node stats
 (generated / delivered / dropped / stored / PDR / delay / hops /
@@ -22,7 +24,7 @@ written to results/dtn_results.csv  (real simulation data, NOT random).
 Works on Windows, Linux and macOS.  Uses only the standard library.
 
 Usage (Windows):
-    python dtn_simulate.py                # run all 6 configs
+    python dtn_simulate.py                # run all 8 configs
     python dtn_simulate.py --runs 5       # 5 repetitions per config
     python dtn_simulate.py --config Epidemic
 ================================================================
@@ -760,17 +762,19 @@ CSV_HEADER = [
 ]
 
 
-def run_config_averaged(cfg: dict, runs: int) -> List[Dict]:
+def run_config_averaged(cfg: dict, runs: int, seed_base: int = 1000) -> List[Dict]:
     """
     Run a config `runs` times and average per-node stats.
     Returns list of dicts (one per node) with averaged metrics.
+    seed_base: starting seed (each run uses seed_base + r).
+               Use timestamp-based seed for fresh data every invocation.
     """
     # node_id -> list of per-run dicts
     node_runs = defaultdict(list)
     global_runs = []
 
     for r in range(runs):
-        sim = Simulator(cfg, seed=1000 + r)
+        sim = Simulator(cfg, seed=seed_base + r)
         sim.run()
 
         # Capture global PDR for this run
@@ -886,7 +890,13 @@ def main():
                         help="Run only this config (e.g. Epidemic)")
     parser.add_argument("--out", type=str, default=os.path.join("results", "dtn_results.csv"),
                         help="Output CSV path (default results/dtn_results.csv)")
+    parser.add_argument("--seed", type=int, default=None,
+                        help="Random seed base (default: current timestamp — different every run)")
     args = parser.parse_args()
+
+    # Default seed: current epoch seconds → different every run.
+    # Use --seed N for reproducible runs (e.g. for academic verification).
+    seed_base = args.seed if args.seed is not None else int(datetime.datetime.now().timestamp())
 
     configs = CONFIGS if not args.config else [c for c in CONFIGS if c["name"] == args.config]
     if not configs:
@@ -901,6 +911,7 @@ def main():
     print(f"  Runs/config  : {args.runs}")
     print(f"  Sim time     : {SIM_TIME}s per run")
     print(f"  Topology     : {N_MOBILE} mobile + {N_DRONE} drones  ({AREA_W}x{AREA_H} m)")
+    print(f"  Seed base    : {seed_base}  ({'reproducible' if args.seed is not None else 'random — different every run'})")
     print(f"  Output CSV   : {os.path.abspath(args.out)}")
     print("=" * 76)
     print()
@@ -911,7 +922,7 @@ def main():
 
     for cfg in configs:
         print(f"  Running {cfg['name']:<25} ...", end=" ", flush=True)
-        rows = run_config_averaged(cfg, args.runs)
+        rows = run_config_averaged(cfg, args.runs, seed_base=seed_base)
         all_rows[cfg["name"]] = rows
 
         # Aggregate for console summary

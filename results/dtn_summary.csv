@@ -1,9 +1,9 @@
 config,pdr,emergency_pdr,avg_delay,avg_hops,total_generated,total_delivered,total_dropped
-Epidemic,51.21,88.12,7.2968,3.07,535,274,4
-SprayAndWait,38.73,87.18,11.0904,4.44,581,225,0
-DroneAssisted,39.35,82.14,9.3402,4.16,615,242,4
-DroneAssistedFlood,46.81,85.96,9.9539,4.32,722,338,96
-DroneAssistedHighAlt,42.97,89.08,8.7505,3.97,612,263,8
-DroneAssistedEnergyCrit,32.31,82.35,8.9755,4.28,616,199,218
-EpidemicEnergyCrit,37.52,83.62,6.6288,3.13,621,233,314
-SprayAndWaitEnergyCrit,33.28,82.57,10.4527,4.35,580,193,135
+Epidemic,49.24,84.00,6.8817,3.07,528,260,1
+SprayAndWait,38.93,81.36,9.9945,4.22,578,225,2
+DroneAssisted,41.24,87.74,8.9647,3.97,611,252,6
+DroneAssistedFlood,44.97,85.41,9.9544,4.32,725,326,98
+DroneAssistedHighAlt,43.27,93.91,8.6299,3.93,624,270,6
+DroneAssistedEnergyCrit,34.97,85.71,8.4241,3.95,612,214,207
+EpidemicEnergyCrit,36.97,84.43,6.4114,3.13,614,227,298
+SprayAndWaitEnergyCrit,32.53,82.08,10.5287,4.44,578,188,132
