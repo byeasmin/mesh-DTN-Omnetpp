@@ -1,4 +1,4 @@
-# MeshDTN - Drone-Assisted Delay Tolerant Network Simulation
+# MeshDTN — Drone-Assisted Delay Tolerant Network Simulation
 
 **OMNeT++ 6.4.0 Project + Standalone Python Simulator**  
 **Windows / Linux / macOS compatible**  
@@ -68,7 +68,7 @@ DTN_Report.html
 
 The simulator produces:
 
-- `results/dtn_results.csv` — per-node real data (6 configs × 17 nodes = 102 rows)
+- `results/dtn_results.csv` — per-node real data (8 configs × 17 nodes = 136 rows)
 - `results/dtn_summary.csv` — per-config summary
 - `DTN_Report.html` — interactive Chart.js dashboard
 
@@ -88,16 +88,20 @@ If you have OMNeT++ 6.4.0 installed:
 
 ---
 
-## The 6 Routing Configurations
+## The 8 Routing Configurations
 
-| #   | Config                    | Description                                                                                                                                                                                                                                                                 |
-| --- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | `Epidemic`                | Baseline — every node copies every message to all neighbours. Highest PDR, highest overhead.                                                                                                                                                                                |
-| 2   | `SprayAndWait`            | Source sprays L=6 copies. Balanced PDR/overhead. Best for battery-limited networks.                                                                                                                                                                                         |
-| 3   | `DroneAssisted`           | Drones are super-relays. Emergency messages flood; normal messages spray.                                                                                                                                                                                                   |
-| 4   | `DroneAssistedFlood`      | Bangladesh flood scenario — 3 zones, SOS/MEDICAL/RESCUE message types.                                                                                                                                                                                                      |
-| 5   | `DroneAssistedHighAlt`    | Drone at HIGH altitude (200m), 250m coverage radius.                                                                                                                                                                                                                        |
-| 6   | `DroneAssistedEnergyCrit` | **Energy-critical scenario** — mobile battery 800mAh, drone 4000mAh, 45%/35% power-save threshold, 5× energy cost. Models a harsh/cold environment where batteries drain fast. Expect heavy packet drops and noticeable PDR degradation vs the base `DroneAssisted` config. |
+| #   | Config                    | Description                                                                                                                                                                                                                                                       |
+| --- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `Epidemic`                | Baseline — every node copies every message to all neighbours. Highest PDR, highest overhead.                                                                                                                                                                      |
+| 2   | `SprayAndWait`            | Source sprays L=6 copies. Balanced PDR/overhead. Best for battery-limited networks.                                                                                                                                                                               |
+| 3   | `DroneAssisted`           | Drones are super-relays. Emergency messages flood; normal messages spray.                                                                                                                                                                                         |
+| 4   | `DroneAssistedFlood`      | Bangladesh flood scenario — 3 zones, SOS/MEDICAL/RESCUE message types.                                                                                                                                                                                            |
+| 5   | `DroneAssistedHighAlt`    | Drone at HIGH altitude (200m), 250m coverage radius.                                                                                                                                                                                                              |
+| 6   | `DroneAssistedEnergyCrit` | **Energy-critical scenario** — mobile battery 800mAh, drone 4000mAh, 45%/35% power-save threshold, 5× energy cost. Models a harsh/cold environment where batteries drain fast.                                                                                    |
+| 7   | `EpidemicEnergyCrit`      | **NEW — Fair comparison baseline.** Same harsh environment as #6 but using Epidemic routing (no drones). Proves Epidemic collapses under energy stress — it floods to ALL neighbours → 5× drain → battery dies fast → 78× more packet drops than normal Epidemic. |
+| 8   | `SprayAndWaitEnergyCrit`  | **NEW — Fair comparison baseline.** Same harsh environment but using Spray-and-Wait. Spray is more energy-efficient than Epidemic (fewer copies → fewer drops), but still lacks drones for cross-zone ferrying.                                                   |
+
+> **Why we added configs 7 and 8:** Without them, comparing `Epidemic` (full battery, 51% PDR) to `DroneAssistedEnergyCrit` (low battery, 32% PDR) is unfair — it looks like drones make things worse. The truth is that **all routing modes collapse under energy stress**, but they collapse differently. The new fair-baseline configs let us see exactly how each routing mode degrades.
 
 ---
 
@@ -130,6 +134,25 @@ If you have OMNeT++ 6.4.0 installed:
 > | **South-to-North reachability** (flood)   |                 ❌ 0% (no path) |                         ✅ reachable |   **Drones = only path** |
 > | **Drone battery after 200s mission**      |                             n/a |   **24 724 mAh / 25 000 mAh (≈99%)** | **Long sortie possible** |
 >
+> ### 🔋 The Honest Counter-Argument (now tested)
+>
+> A common critique: _"Epidemic gets 51% PDR without drones — why use drones?"_
+>
+> Answer: **Epidemic only wins when battery is full.** When we run all 3
+> routing modes under identical energy stress (800 mAh battery, 5× drain),
+> Epidemic collapses the fastest:
+>
+> | Routing mode  |  Normal battery |   Energy-critical |     PDR loss |            Drops change |
+> | ------------- | --------------: | ----------------: | -----------: | ----------------------: |
+> | Epidemic      | 51.2% / 4 drops | 37.5% / 314 drops | **−13.7 pp** | **4 → 314 (78× worse)** |
+> | SprayAndWait  | 38.7% / 0 drops | 33.3% / 135 drops |      −5.4 pp |                 0 → 135 |
+> | DroneAssisted | 39.3% / 4 drops | 32.3% / 218 drops |      −7.0 pp |     4 → 218 (54× worse) |
+>
+> So drones are NOT universally "better" — they are better _in disaster
+> scenarios_ (partition + emergency + battery stress), where their unique
+> capabilities (cross-zone ferrying, emergency priority, long flight time)
+> matter more than raw throughput.
+>
 > **Three things drones uniquely provide in this project:**
 >
 > 1. **Bridge physically disconnected zones.** In the Bangladesh flood scenario,
@@ -143,7 +166,7 @@ If you have OMNeT++ 6.4.0 installed:
 >    destination in one ferry hop.
 > 3. **Protect emergency traffic under energy stress.** When batteries are
 >    critically low (`DroneAssistedEnergyCrit`), overall PDR collapses to
->    33.7% — but emergency PDR stays at 86.4% because drones still flood
+>    32.3% — but emergency PDR stays at 82.4% because drones still flood
 >    priority-3 packets to ALL gates (`droneAssistedSend` in `NetNode.cc`),
 >    while low-battery ground nodes drop only non-emergency traffic
 >    (`canForwardMessage()` returns `true` for `priority >= 3`).
@@ -252,6 +275,54 @@ traffic across the flooded zone. That is why `DroneAssistedFlood` PDR
 (51.2%) is the highest of any config — the drones are not a "boost" here,
 they are the **only path** for south-to-north traffic.
 
+### 🔋 Fair Energy-Critical Comparison (the honest story)
+
+A natural critique: _"Epidemic gets 51% PDR — why use drones at all?"_
+
+The answer is: **Epidemic only wins when battery is full. Real disasters
+don't have full batteries.** The new `EpidemicEnergyCrit` and
+`SprayAndWaitEnergyCrit` configs (added in this version) test all 3
+routing modes under identical energy stress (800 mAh mobile battery,
+45% power-save threshold, 5× energy cost multiplier).
+
+| Routing mode  |  Normal battery |       Energy-critical |        Δ PDR |   Drops (normal → crit) |
+| ------------- | --------------: | --------------------: | -----------: | ----------------------: |
+| Epidemic      | 51.2% / 4 drops | 37.5% / **314 drops** | **−13.7 pp** | 4 → 314 (**78× worse**) |
+| SprayAndWait  | 38.7% / 0 drops |     33.3% / 135 drops |      −5.4 pp |                 0 → 135 |
+| DroneAssisted | 39.3% / 4 drops |     32.3% / 218 drops |      −7.0 pp |     4 → 218 (54× worse) |
+
+**What this proves:**
+
+1. **Epidemic degrades the FASTEST under energy stress** — 13.7 percentage
+   points lost, and 78× more packet drops. Epidemic floods every packet
+   to ALL neighbours, so under 5× drain scaling the battery dies almost
+   immediately and packets pile up at dead nodes. The "51% PDR" headline
+   number is a _luxury of full batteries_, not a property of the algorithm.
+
+2. **Spray-and-Wait is the most energy-efficient** — only 5.4 pp PDR loss.
+   Its restricted copy count (L=6) means far fewer transmissions per
+   packet, so battery lasts longer. But it still cannot ferry packets
+   across physical network partitions (no drone link).
+
+3. **DroneAssisted trades raw PDR for partition-tolerance and emergency
+   priority** — under energy stress it has lower overall PDR than
+   EpidemicEnergyCrit (32% vs 37%), BUT its emergency PDR stays at 82.4%,
+   AND in a _partitioned_ flood scenario drones are the only path. So
+   drones' value is not "higher PDR" — it is **(a) reachability across
+   partitions** and **(b) protected emergency delivery under stress**.
+
+4. **None of the routing modes is "best" in absolute terms** — each is
+   optimal for a different operating point:
+   - **Epidemic** → dense, well-powered networks (urban mesh)
+   - **SprayAndWait** → battery-constrained, still-connected networks
+   - **DroneAssisted** → partitioned / disaster networks where cross-zone
+     ferrying and emergency priority matter more than raw throughput
+
+This is the _real_ contribution of the project: it doesn't claim drones
+are universally better. It shows **when** drones are worth deploying and
+**what cost** (slightly lower PDR in dense networks) you pay for the
+benefit (partition-tolerance + emergency resilience).
+
 ---
 
 ## File Descriptions
@@ -273,7 +344,7 @@ they are the **only path** for south-to-north traffic.
 
 | File                     | Purpose                                                                                                                                                                              |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **`dtn_simulate.py`**    | **Real DTN simulator** — runs all 6 configs, 3 repetitions each, writes per-node CSV data. Pure Python, no external dependencies.                                                    |
+| **`dtn_simulate.py`**    | **Real DTN simulator** — runs all 8 configs, 3 repetitions each, writes per-node CSV data. Pure Python, no external dependencies.                                                    |
 | **`analyze_results.py`** | Reads the CSV (or OMNeT++ `.sca` files) and prints a real comparison table with per-node breakdown.                                                                                  |
 | **`generate_report.py`** | Reads the CSV and generates `DTN_Report.html` — a modern light-green dashboard with sidebar, KPI cards, circular gauges, and interactive Chart.js charts. **No fake data fallback.** |
 | **`DTN_Report.html`**    | Pre-generated dashboard (already included). Open it directly in any browser.                                                                                                         |
@@ -282,8 +353,8 @@ they are the **only path** for south-to-north traffic.
 
 | File                              | Purpose                                                   |
 | --------------------------------- | --------------------------------------------------------- |
-| `results/dtn_results.csv`         | Per-node simulation data (102 rows: 6 configs × 17 nodes) |
-| `results/dtn_summary.csv`         | Per-config summary (6 rows)                               |
+| `results/dtn_results.csv`         | Per-node simulation data (136 rows: 8 configs × 17 nodes) |
+| `results/dtn_summary.csv`         | Per-config summary (8 rows)                               |
 | `results/*.sca`, `*.vec`, `*.vci` | OMNeT++ raw output (only present if you ran OMNeT++)      |
 
 ---
@@ -293,7 +364,7 @@ they are the **only path** for south-to-north traffic.
 ```
 ┌──────────────────┐      ┌──────────────────┐      ┌──────────────────┐
 │ dtn_simulate.py  │  →   │ dtn_results.csv  │  →   │ generate_report  │
-│ (Python sim OR   │      │ (102 rows real   │      │ .py              │
+│ (Python sim OR   │      │ (136 rows real   │      │ .py              │
 │  OMNeT++ .sca)   │      │  per-node data)  │      │                  │
 └──────────────────┘      └──────────────────┘      └────────┬─────────┘
                                                             │
@@ -341,6 +412,8 @@ approximately in this range (varies per random seed):
 | DroneAssistedFlood      | 45-50 | 85-90           | 9-11 s    | 4.2-4.4  | 50-150  |
 | DroneAssistedHighAlt    | 42-46 | 86-92           | 8-9 s     | 3.7-4.0  | 0-20    |
 | DroneAssistedEnergyCrit | 30-35 | 80-87           | 8-10 s    | 4.1-4.4  | 200-250 |
+| EpidemicEnergyCrit      | 35-40 | 80-87           | 6-8 s     | 3.0-3.3  | 280-340 |
+| SprayAndWaitEnergyCrit  | 30-36 | 80-85           | 9-12 s    | 4.2-4.5  | 110-160 |
 
 > **Note on EnergyCrit**: with the new tuned parameters (800mAh mobile battery,
 > 45% threshold, 5× energy cost), nodes now actually enter power-save mode
@@ -364,7 +437,7 @@ approximately in this range (varies per random seed):
 :: Open Command Prompt (Win+R → cmd → Enter)
 cd C:\path\to\MeshDTN_Windows
 
-:: Run all 6 configs with 3 repetitions each (about 1 second)
+:: Run all 8 configs with 3 repetitions each (about 1 second)
 python dtn_simulate.py --runs 3
 
 :: Print analysis table

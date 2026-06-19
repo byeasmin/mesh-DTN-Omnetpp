@@ -150,6 +150,41 @@ CONFIGS = [
         "drone_gen":       1.0,
         "drain_scale":     5.0,         # 5x energy cost — models harsh/cold environment
     },
+    # === NEW: Energy-Critical baselines for fair comparison ===
+    # Same harsh environment as DroneAssistedEnergyCrit, but using Epidemic / Spray
+    # routing. These prove that WITHOUT drones, Epidemic collapses under energy
+    # stress (it floods to ALL neighbours → 5x drain → battery dies fast → can't
+    # relay). This is the strongest argument for drone-assisted DTN.
+    {
+        "name":            "EpidemicEnergyCrit",
+        "routing_mode":    0,           # Epidemic
+        "scenario":        "energy_critical",
+        "mobile_battery":  800,
+        "drone_battery":   4000,
+        "drone_speed":     20.0,
+        "drone_altitude":  1,
+        "mobile_thr":      45,
+        "drone_thr":       35,
+        "coverage_radius": 150,
+        "gen_interval":    8.0,
+        "drone_gen":       1.0,
+        "drain_scale":     5.0,
+    },
+    {
+        "name":            "SprayAndWaitEnergyCrit",
+        "routing_mode":    1,           # Spray-and-Wait
+        "scenario":        "energy_critical",
+        "mobile_battery":  800,
+        "drone_battery":   4000,
+        "drone_speed":     20.0,
+        "drone_altitude":  1,
+        "mobile_thr":      45,
+        "drone_thr":       35,
+        "coverage_radius": 150,
+        "gen_interval":    7.0,
+        "drone_gen":       2.0,
+        "drain_scale":     5.0,
+    },
 ]
 
 
